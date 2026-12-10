@@ -1,0 +1,18 @@
+# Konfiguration des Supplierplan-Workers (Cloudflare)
+# Geheime Werte (VAPID_PRIVATE) stehen NICHT hier, sondern nur als Secret auf Cloudflare.
+name = "supplierplan"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+kv_namespaces = [
+  { binding = "SYNC", id = "ab777463eadf4363b1ee98b9b80799be" }
+]
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Öffentliche Variablen (bei Bedarf eintragen):
+# [vars]
+# VAPID_PUBLIC = "..."
+# VAPID_SUBJECT = "mailto:..."
+# ALLOWED_ORIGIN = "https://sebko5959.github.io"
