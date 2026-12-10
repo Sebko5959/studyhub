@@ -1,17 +1,14 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Schul-Hub</title>
-<meta name="theme-color" content="#181825" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101226" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#E8EAF3" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Schul-Hub">
 <script>try{var t=localStorage.getItem('schulhub_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--bg:#1e1e2e;--side:#181825;--card:#2b2b3d;--acc:#89b4fa;--tx:#cdd6f4;--dim:#a6adc8;--red:#f38ba8;--grn:#a6e3a1;--yel:#f9e2af;--org:#fab387;--pur:#cba6f7;--bd:#45475a;
---hov:#313244;--head:#fff;--on-acc:#11111b;--mute:#7f849c;--cl:#2a2a40;--ce:#3e1f28;--cs:#3d2f22;--cv:#33283f;--cr:#22333f;--csa:#3d3a22;--help:#262637;--qs1:#2b2b3d;--qs2:#29304d;--shade:rgba(0,0,0,.6);--tagtx:#11111b;color-scheme:dark;
---fs-xs:.72rem;--fs-sm:.8rem;--fs-md:.9rem;--fs-lg:1.05rem;--fs-xl:1.35rem;--fs-2xl:1.6rem;--fs-3xl:3.6rem;
---gap:16px;--gap-s:8px;--pad:20px}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eff1f5;--side:#e6e9ef;--card:#fff;--acc:#1e66f5;--tx:#4c4f69;--dim:#5c5f77;--red:#be0d33;--grn:#2f7d1f;--yel:#8c5208;--org:#c64a06;--pur:#8839ef;--bd:#ccd0da;
---hov:#dce0e8;--head:#232634;--on-acc:#fff;--mute:#8c8fa1;--cl:#eef1fb;--ce:#fde2e7;--cs:#fdebdc;--cv:#efe4fb;--cr:#e1ecfd;--csa:#fbf1d9;--help:#f4f6fb;--qs1:#fff;--qs2:#e8efff;--shade:rgba(30,30,46,.35);--tagtx:#fff;color-scheme:light}}
-:root[data-theme="light"]{--bg:#eff1f5;--side:#e6e9ef;--card:#fff;--acc:#1e66f5;--tx:#4c4f69;--dim:#5c5f77;--red:#be0d33;--grn:#2f7d1f;--yel:#8c5208;--org:#c64a06;--pur:#8839ef;--bd:#ccd0da;
---hov:#dce0e8;--head:#232634;--on-acc:#fff;--mute:#8c8fa1;--cl:#eef1fb;--ce:#fde2e7;--cs:#fdebdc;--cv:#efe4fb;--cr:#e1ecfd;--csa:#fbf1d9;--help:#f4f6fb;--qs1:#fff;--qs2:#e8efff;--shade:rgba(30,30,46,.35);--tagtx:#fff;color-scheme:light}
+:root{--bg:#14162B;--side:#101226;--card:#1C1F38;--acc:#F4B740;--tx:#E6E4F0;--dim:#A9A8C3;--red:#FF8E8E;--grn:#8FD9A8;--yel:#F4D06F;--org:#F5A262;--pur:#B9A6FF;--bd:#2E3254;--hov:#262A48;--head:#FFFFFF;--on-acc:#1A1406;--mute:#80809F;--cl:#22264A;--ce:#3A1E2E;--cs:#3A2C1C;--cv:#2C2448;--cr:#1E2C48;--csa:#3A3320;--help:#191C34;--qs1:#1C1F38;--qs2:#232747;--shade:rgba(6,7,18,.66);--tagtx:#14162B;--info:#8EA2FF;--glow:rgba(244,183,64,.22);--dusk1:#2B2D55;--dusk2:#14162B;--lit:rgba(244,183,64,.16);--litb:rgba(244,183,64,.55);color-scheme:dark;
+--fs-xs:.74rem;--fs-sm:.82rem;--fs-md:.93rem;--fs-lg:1.08rem;--fs-xl:1.4rem;--fs-2xl:1.7rem;--fs-3xl:3.8rem;--gap:16px;--gap-s:8px;--pad:22px}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F1F2F7;--side:#E8EAF3;--card:#FFFFFF;--acc:#A15F00;--tx:#262842;--dim:#565876;--red:#C0263A;--grn:#23794A;--yel:#8A5A00;--org:#B4520F;--pur:#6B4FD8;--bd:#D5D8E6;--hov:#E2E5F1;--head:#141629;--on-acc:#FFFFFF;--mute:#7C7E9B;--cl:#EEF0FA;--ce:#FDE2E7;--cs:#FCEBD6;--cv:#EFE8FC;--cr:#E3EBFC;--csa:#FBF1D9;--help:#F5F6FB;--qs1:#FFFFFF;--qs2:#EEF1FA;--shade:rgba(20,22,41,.35);--tagtx:#FFFFFF;--info:#4D63D8;--glow:rgba(214,140,20,.22);--dusk1:#FFE9C2;--dusk2:#E3E6F6;--lit:rgba(255,255,255,.85);--litb:rgba(161,95,0,.45);color-scheme:light}}
+:root[data-theme="light"]{--bg:#F1F2F7;--side:#E8EAF3;--card:#FFFFFF;--acc:#A15F00;--tx:#262842;--dim:#565876;--red:#C0263A;--grn:#23794A;--yel:#8A5A00;--org:#B4520F;--pur:#6B4FD8;--bd:#D5D8E6;--hov:#E2E5F1;--head:#141629;--on-acc:#FFFFFF;--mute:#7C7E9B;--cl:#EEF0FA;--ce:#FDE2E7;--cs:#FCEBD6;--cv:#EFE8FC;--cr:#E3EBFC;--csa:#FBF1D9;--help:#F5F6FB;--qs1:#FFFFFF;--qs2:#EEF1FA;--shade:rgba(20,22,41,.35);--tagtx:#FFFFFF;--info:#4D63D8;--glow:rgba(214,140,20,.22);--dusk1:#FFE9C2;--dusk2:#E3E6F6;--lit:rgba(255,255,255,.85);--litb:rgba(161,95,0,.45);color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
 body{background:var(--bg);color:var(--tx);display:flex;height:100vh;height:100dvh;overflow:hidden}
 nav{width:215px;background:var(--side);border-right:1px solid var(--bd);padding:18px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;flex-shrink:0}
@@ -138,6 +135,118 @@ nav .lg{display:none}nav .sm{display:inline}
 .wnav{grid-template-columns:auto 1fr auto}.wnav b{font-size:var(--fs-md)}.wnav .lg{display:none}#wk-now{grid-column:1/-1;justify-self:center;min-width:8rem}
 .tt th,.tt td{font-size:var(--fs-xs);padding:5px 2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Abendlicht: Design-Schicht über den Grundstilen ===== */
+body,input,select,textarea,button{font-family:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{font-family:inherit}
+body{font-family:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+h1,h2,h3,.big,.stk .n,.disp{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;font-optical-sizing:auto}
+h1{font-size:clamp(1.75rem,2.4vw + 1rem,2.5rem);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin-bottom:22px}
+h3{font-weight:650;letter-spacing:-.01em;color:var(--head)}
+.card h3{font-size:1.02rem}
+main{padding:30px clamp(14px,3vw,40px)}
+main>section{max-width:1320px}
+/* Navigation: Lampe als Markenzeichen, aktiver Bereich mit Lichtkante */
+nav{padding:20px 12px;gap:2px}
+nav h2{display:flex;align-items:center;gap:10px;color:var(--head);font-size:1.15rem;letter-spacing:-.01em;border-bottom:0;padding:2px 10px 18px}
+nav h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--glow),0 0 18px 4px var(--glow);flex:none}
+nav button,nav a{border-radius:10px;padding:9px 12px;transition:background .15s,color .15s}
+nav button:hover,nav a:hover{background:var(--hov);color:var(--head)}
+nav button.on{background:var(--hov);color:var(--head);box-shadow:inset 3px 0 0 var(--acc);font-weight:700}
+nav .grp{font-size:var(--fs-xs);color:var(--mute);padding:14px 12px 4px}
+#cp-open{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--bd);margin-bottom:10px;color:var(--dim)}
+#cp-open{white-space:nowrap;gap:8px}#cp-open kbd{white-space:nowrap;font-size:var(--fs-xs);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;color:var(--mute);font-family:inherit}
+/* Flächen: Hierarchie über Ton statt Schatten */
+.card{border-radius:16px;padding:22px}
+li.it,.blk,.qs-i,.ex,.sa-r{border-radius:10px}
+.btn{border-radius:10px;padding:9px 15px;transition:filter .12s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.btn.g:hover{background:var(--hov);filter:none}
+.btn.s{border-radius:8px}
+input,select,textarea{border-radius:10px;padding:10px 11px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.bd{border-radius:6px}
+.big{font-weight:700;letter-spacing:-.03em}
+.view.on{animation:vin .22s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#dash .grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+@media(min-width:1180px){#dash [data-t="exam"],#dash [data-t="review"]{grid-column:span 2}}
+/* Startseite: Abendstreifen */
+.eve{border-radius:24px;padding:22px 24px 20px;margin-bottom:var(--gap);background:var(--card);border:1px solid var(--bd);position:relative;overflow:hidden}
+.eve-top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.eve-top .disp{font-size:clamp(1.2rem,1.2vw + .9rem,1.6rem);font-weight:650;color:var(--head);letter-spacing:-.02em}
+.eve-trk{position:relative;height:74px;border-radius:14px;background:linear-gradient(90deg,var(--dusk1),var(--dusk2));overflow:hidden}
+.eve-l{position:absolute;top:12px;bottom:12px;border-radius:9px;background:var(--lit);border:1px solid var(--litb);padding:6px 9px;overflow:hidden;min-width:6px;color:var(--head)}
+.eve-l b{display:block;font-size:var(--fs-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eve-l span{display:block;font-size:var(--fs-xs);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eve-l.past{opacity:.45}
+.eve-l.e{background:transparent;border-style:dashed;border-color:var(--red)}.eve-l.e b{text-decoration:line-through;color:var(--red)}
+.eve-now{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);box-shadow:0 0 14px 2px var(--glow)}
+.eve-now::before{content:"";position:absolute;top:-1px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 4px var(--glow)}
+.eve-tk{position:relative;height:18px;margin-top:5px;font-size:var(--fs-xs);color:var(--mute)}
+.eve-tk span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.eve-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.eve-chips button{background:var(--side);border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:7px 13px;font-size:var(--fs-sm);cursor:pointer}
+.eve-chips button:hover{border-color:var(--acc)}
+.eve-chips b{color:var(--head);font-variant-numeric:tabular-nums}
+.eve-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:var(--fs-sm)}
+/* Befehlspalette */
+#cp-dlg{width:min(560px,94vw);padding:0;top:12vh;margin:0 auto;border-radius:16px}
+#cp-dlg input{border:0;border-bottom:1px solid var(--bd);border-radius:0;margin:0;padding:16px 18px;font-size:var(--fs-lg);background:transparent}
+#cp-dlg input:focus-visible{outline:0}
+#cp-l{max-height:55vh;overflow:auto;padding:6px}
+#cp-l li{padding:10px 12px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#cp-l li span{color:var(--mute);font-size:var(--fs-sm)}
+#cp-l li.on{background:var(--hov);color:var(--head);box-shadow:inset 3px 0 0 var(--acc)}
+/* Module */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+.bcol{background:var(--side);border:1px dashed transparent;border-radius:12px;padding:10px;min-height:120px;transition:border-color .12s,background .12s}
+.bcol.over{border-color:var(--acc);background:var(--hov)}
+.bcol h4{display:flex;justify-content:space-between;gap:6px;font-size:var(--fs-sm);margin-bottom:8px;color:var(--head)}
+.bcol h4 span{font-weight:400;color:var(--dim)}.bcol h4 span.red{color:var(--red)}
+.mchip{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--info);border-radius:9px;padding:7px 9px;margin-bottom:6px;font-size:var(--fs-sm);cursor:grab;width:100%;text-align:left;color:var(--tx)}
+.mchip.fertig{border-left-color:var(--grn);opacity:.8}.mchip.fertig b{text-decoration:line-through}
+.mchip.laufend{border-left-color:var(--acc)}.mchip.angerechnet{border-left-color:var(--mute);opacity:.6}
+.mchip small{color:var(--dim);white-space:nowrap}
+.hgauge{height:14px;border-radius:7px;background:var(--side);position:relative;overflow:hidden;margin:10px 0 6px}
+.hgauge i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:7px;transition:width .3s}
+.hgauge.low i{background:var(--red)}
+.hgauge u{position:absolute;top:0;bottom:0;width:2px;background:var(--head);opacity:.6}
+.hnum{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
+/* Matura */
+.cnt{display:flex;gap:14px;align-items:center;background:var(--side);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.cnt .n{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:700;color:var(--acc);min-width:3.2rem;text-align:right;line-height:1;font-variant-numeric:tabular-nums}
+.tp{display:flex;align-items:center;gap:10px;background:var(--side);border-radius:10px;padding:9px 11px;margin-bottom:6px}
+.tp .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.tp .st{border:0;border-radius:999px;padding:4px 10px;font-size:var(--fs-xs);font-weight:700;cursor:pointer;flex:none}
+.st0{background:var(--hov);color:var(--dim)}.st1{background:var(--cs);color:var(--yel)}.st2{background:color-mix(in srgb,var(--grn) 22%,var(--card));color:var(--grn)}
+.draw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.draw>div{border:1px solid var(--acc);border-radius:14px;padding:16px;background:var(--side)}
+.draw b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem;color:var(--head)}
+.hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:8px}
+.hm div{border-radius:9px;padding:9px 8px;background:var(--side);font-size:var(--fs-xs);color:var(--dim);border:1px solid transparent}
+.hm div b{display:block;font-size:var(--fs-md);color:var(--head)}
+.hm .h1{background:color-mix(in srgb,var(--red) 24%,var(--card))}.hm .h2{background:color-mix(in srgb,var(--yel) 22%,var(--card))}.hm .h3{background:color-mix(in srgb,var(--grn) 24%,var(--card))}
+.res-ok{color:var(--grn)}.res-uns{color:var(--yel)}.res-x{color:var(--red)}
+/* Karteikarten */
+.fc-stage{perspective:1200px;margin:6px 0 14px}
+.fc-card{position:relative;min-height:230px;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.fc-card.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--bd);background:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:1.3rem;line-height:1.4;white-space:pre-wrap;overflow:auto}
+.fc-face.bk{transform:rotateY(180deg);border-color:var(--acc)}
+.fc-face small{position:absolute;top:12px;left:16px;font-size:var(--fs-xs);color:var(--mute)}
+.fc-rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fc-rate .btn{display:flex;flex-direction:column;align-items:center;gap:2px}
+.fc-rate .btn small{font-weight:400;opacity:.8;font-size:var(--fs-xs)}
+.fc-opt{display:block;width:100%;text-align:left;margin-bottom:8px;background:var(--side);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:12px 14px;font-size:var(--fs-md);cursor:pointer}
+.fc-opt:hover{border-color:var(--acc)}.fc-opt.ok{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 18%,var(--card))}.fc-opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--card))}
+.decks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.decks button{background:var(--side);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;font-size:var(--fs-md)}
+.decks button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.decks button small{display:block;color:var(--dim);font-size:var(--fs-xs)}
+.kb{font-size:var(--fs-xs);color:var(--mute);margin-top:8px}
+@media(max-width:760px){nav h2{display:none}nav button.on{box-shadow:inset 0 2px 0 var(--acc)}.eve{padding:16px}.eve-trk{height:64px}.draw{grid-template-columns:1fr}.fc-rate{grid-template-columns:1fr 1fr}#cp-open{display:none}.fc-face{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){.fc-card{transition:none}}
 </style></head><body>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Anmeldung"><div class="box">
 <h1 id="au-name">Schul-Hub</h1><p class="sub" id="au-sub">Melde dich an, um deine Daten auf allen Geräten zu haben.</p>
@@ -154,12 +263,14 @@ nav .lg{display:none}nav .sm{display:inline}
 </div></div>
 <nav>
 <h2>Schul-Hub</h2>
-<button data-v="dash" class="on pri" aria-current="page">Start</button><button data-v="plan" class="pri" aria-label="Stundenplan"><span class="lg">Stundenplan</span><span class="sm">Plan</span></button><button data-v="todo" class="pri">To-Dos</button><button data-v="test">Tests</button><button data-v="cal">Kalender</button><button data-v="grade" class="pri">Noten</button><button data-v="note">Zusammenfassungen</button><button data-v="timer">Lerntimer</button><button data-v="ai">KI-Prompts</button><button data-v="links">Links</button>
+<button type="button" id="cp-open" onclick="cpOpen()">Suchen <kbd>Strg K</kbd></button>
+<button data-v="dash" class="on pri" aria-current="page">Start</button><button data-v="plan" class="pri" aria-label="Stundenplan"><span class="lg">Stundenplan</span><span class="sm">Plan</span></button><button data-v="todo" class="pri">To-Dos</button><button data-v="test">Tests</button><button data-v="cal">Kalender</button><button data-v="grade" class="pri">Noten</button><button data-v="fc">Karteikarten</button><button data-v="mod">Module</button><button data-v="mat">Matura</button><button data-v="note">Zusammenfassungen</button><button data-v="timer">Lerntimer</button><button data-v="ai">KI-Prompts</button><button data-v="links">Links</button>
 <div class="sp"></div><button data-v="set">Einstellungen</button><a href="#" id="nav-help" onclick="tourStart();return false">Hilfe und Rundgang</a><a href="#" id="nav-out" style="display:none" onclick="acOut();return false">Abmelden</a>
 <button id="nav-more" type="button" onclick="moreOpen()" aria-haspopup="dialog">Mehr</button>
 </nav>
 <main>
 <section id="dash" class="view on"><h1 id="hello">Start</h1>
+<div class="eve" id="eve"></div>
 <div class="card row"><span class="dim" id="sync">…</span><button class="btn s supb" onclick="fetchSup()">Supplierplan aktualisieren</button><button class="btn s g supb" onclick="resetSup()">Zurücksetzen &amp; neu laden</button><button class="btn s g" onclick="goView('set')">Start anpassen</button></div>
 <div class="card row" id="bk-hint" style="display:none"><span class="dim">Deine Daten liegen nur in diesem Browser und sind länger nicht gesichert.</span><button class="btn s" onclick="exportData()">Backup erstellen</button><button class="btn s g" onclick="bkLater()">Später</button></div>
 <div class="card qs" id="qs" style="display:none"><div class="qs-h"><h3>Schnellstart</h3><span class="dim" id="qs-n"></span><button class="btn s g" onclick="tourStart()">Rundgang starten</button><button class="btn s g" id="qs-col" onclick="qsCol()">Einklappen</button><button class="btn s g" onclick="qsHide()">Ausblenden</button></div><div id="qs-body"></div></div>
@@ -171,7 +282,8 @@ nav .lg{display:none}nav .sm{display:inline}
 <div class="card" data-t="todos"><h3>Offene To-Dos</h3><div id="d-todos"></div></div>
 <div class="card" data-t="exam"><h3>Prüfungs-Countdown</h3><div id="d-exam"></div></div>
 <div class="card" data-t="streak"><h3>Lern-Streak und Fokus</h3><div id="d-streak"></div></div>
-<div class="card" data-t="study"><h3>Lernzeit diese Woche</h3><div id="d-study"></div></div></div>
+<div class="card" data-t="study"><h3>Lernzeit diese Woche</h3><div id="d-study"></div></div>
+<div class="card" data-t="review"><h3>Wochenrückblick</h3><div id="d-review"></div></div></div>
 <p class="dim" id="dash-empty" style="display:none;margin-top:var(--gap)">Alle Kacheln sind ausgeblendet. Unter Einstellungen → „Startseite anpassen“ kannst du sie wieder einschalten.</p></section>
 
 <section id="plan" class="view"><h1>Stundenplan</h1>
@@ -190,7 +302,7 @@ nav .lg{display:none}nav .sm{display:inline}
 
 <section id="cal" class="view"><h1>Kalender</h1>
 <div class="card"><h3>Meine Kalender</h3><p class="dim" id="cal-st" style="margin-bottom:8px"></p><ul id="cal-all"></ul></div>
-<div class="card"><h3>Kalender hinzufügen</h3><input id="cal-name" placeholder="Name (z. B. Schule, Privat)"><input id="cal-url" placeholder="iCal-Link (https://… oder webcal://…)"><div class="row"><button class="btn" onclick="calConnect()">Verbinden</button><label class="btn g" style="cursor:pointer">.ics-Datei importieren<input type="file" accept=".ics,text/calendar" hidden onchange="calFile(this)"></label><button class="btn g" onclick="calFetch()">Alle aktualisieren</button></div>
+<div class="card"><h3>Kalender hinzufügen</h3><input id="cal-name" placeholder="Name (z. B. Schule, Privat)"><input id="cal-url" placeholder="iCal-Link (https://… oder webcal://…)"><div class="row"><button class="btn" onclick="calConnect()">Verbinden</button><label class="btn g" style="cursor:pointer">.ics-Datei importieren<input type="file" accept=".ics,text/calendar" hidden onchange="calFile(this)"></label><button class="btn g" onclick="calFetch()">Alle aktualisieren</button><button class="btn g" onclick="icsExport()">Tests und To-Dos exportieren</button></div>
 <label class="dim" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="cal-hw" style="width:auto;margin:0" onchange="S.autoHw=this.checked;save()"> Abgaben und Hausübungen aus dem Kalender automatisch als To-Do übernehmen</label>
 <label class="dim" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="cal-tst" style="width:auto;margin:0" onchange="S.autoTest=this.checked;save()"> Einträge wie „D-SA“, „GWB-Test“ oder „INF-Test“ automatisch unter Tests eintragen</label>
 <details style="margin-top:10px"><summary class="dim">Wo finde ich den Link / die Datei?</summary><div class="dim" style="margin-top:6px;line-height:1.5"><b>Google:</b> Einstellungen → dein Kalender → „Geheime Adresse im iCal-Format“.<br><b>Apple (iCloud):</b> Kalender teilen → „Öffentlicher Kalender“ → Link kopieren (webcal://).<br><b>Outlook:</b> Einstellungen → Kalender → Freigegebene Kalender → Veröffentlichen → ICS-Link.<br><b>Eduvidual / Moodle:</b> Kalender → „Kalender importieren oder exportieren“ → „Kalender exportieren“ → „Kalender-URL holen“ (Bezeichnungen können je nach Version leicht abweichen).<br><b>Ohne Link:</b> Kalender als .ics exportieren und oben importieren (nicht automatisch aktuell).<br><b>Datenschutz:</b> Der Link wird ausschließlich über deinen eigenen Cloudflare-Worker geladen (per POST, nicht in der Adresszeile) und nie an öffentliche Proxy-Dienste weitergegeben. Ist der Worker nicht erreichbar, hilft der Datei-Import.</div></details></div>
@@ -209,7 +321,7 @@ nav .lg{display:none}nav .sm{display:inline}
 <button class="btn s g" onclick="clearDone()">Erledigte löschen</button></div></div></section>
 
 <section id="test" class="view"><h1>Tests & Prüfungen</h1><div class="grid">
-<div class="card"><h3 id="x-h">Neuer Termin</h3><select id="x-type"><option>Test</option><option>Schularbeit</option><option>Klausur</option><option>Präsentation</option><option>Mündliche Prüfung</option><option>Abgabe</option></select><select id="x-subj" class="ss"></select>
+<div class="card"><h3 id="x-h">Neuer Termin</h3><select id="x-type"><option>Test</option><option>Schularbeit</option><option>Klausur</option><option>Präsentation</option><option>Mündliche Prüfung</option><option>Abgabe</option><option>Modulprüfung</option><option>Matura schriftlich</option><option>Matura mündlich</option></select><select id="x-subj" class="ss"></select>
 <input id="x-topic" placeholder="Themengebiet"><input type="date" id="x-date"><div class="row"><button class="btn" id="x-btn" onclick="saveTest()">Speichern</button><button class="btn g" id="x-cancel" style="display:none" onclick="cancelTest()">Abbrechen</button></div></div>
 <div class="card"><h3>Kommende Termine</h3><ul id="tests"></ul><h3 style="margin-top:14px">Vergangen</h3><ul id="tests-old"></ul></div></div></section>
 
@@ -281,6 +393,44 @@ nav .lg{display:none}nav .sm{display:inline}
 <div class="row"><button class="btn" onclick="copyPrompt()">Kopieren</button><button class="btn g" onclick="copyPrompt('https://copilot.microsoft.com/')">Kopieren &amp; Copilot</button><button class="btn g" onclick="copyPrompt('https://chatgpt.com/')">Kopieren &amp; ChatGPT</button><button class="btn g" onclick="copyPrompt('https://claude.ai/new')">Kopieren &amp; Claude</button><button class="btn g" onclick="copyPrompt('https://gemini.google.com/app')">Kopieren &amp; Gemini</button></div>
 <p class="dim" id="a-msg" style="margin-top:8px"></p></div></section>
 
+<section id="mod" class="view"><h1>Module und Semester</h1>
+<div class="grid">
+<div class="card"><h3>Wochenstunden-Check</h3>
+<div class="row"><select id="md-sem" onchange="rMod()" aria-label="Semester"></select></div>
+<div id="md-h"></div></div>
+<div class="card"><h3>Fortschritt je Fach</h3><div id="md-prog"></div></div></div>
+<div class="card"><div class="qs-h"><h3>Semesterplan</h3><button class="btn s" onclick="mdEdit()">Modul hinzufügen</button><button class="btn s g" onclick="mdImport()">Aus Fächerliste übernehmen</button><button class="btn s g" onclick="mdSemAdd()">Semester hinzufügen</button><button class="btn s g" onclick="mdCfg()">Mindeststunden</button></div>
+<p class="dim" style="margin-bottom:12px">Ziehe Module in ein anderes Semester oder tippe darauf, um Status, Stunden und Note zu ändern.</p>
+<div class="board" id="md-board"></div></div></section>
+
+<section id="mat" class="view"><h1>Matura</h1>
+<div class="grid">
+<div class="card"><div class="qs-h"><h3>Teilprüfungen</h3><button class="btn s g" onclick="matAdd()">Teilprüfung eintragen</button></div><div id="mat-cnt"></div></div>
+<div class="card"><h3>Themenpool für die Mündliche</h3>
+<div class="row"><select id="mt-subj" class="ss" onchange="rMat()" aria-label="Fach"></select><button class="btn" onclick="mtDraw()">Zwei Themen ziehen</button></div>
+<div id="mt-draw"></div>
+<div class="row"><input id="mt-new" placeholder="Neues Thema, z. B. Wirtschaftskreislauf" onkeydown="if(event.key=='Enter')mtAdd()"><button class="btn g" onclick="mtAdd()">Hinzufügen</button></div>
+<div id="mt-prog"></div><div id="mt-list"></div></div></div>
+<div class="card"><h3>Mathe-Aufgabenpool</h3>
+<p class="dim" style="margin-bottom:10px">Trag jede gerechnete Aufgabe ein. Die Übersicht zeigt, bei welchen Grundkompetenzen du noch unsicher bist.</p>
+<div class="row"><input id="pl-nr" placeholder="Aufgabe (z. B. 1234 Lineare Funktion)"><input id="pl-gk" list="pl-gks" placeholder="Grundkompetenz (z. B. FA 2.1)"><datalist id="pl-gks"></datalist>
+<select id="pl-teil" aria-label="Teil"><option value="1">Teil 1</option><option value="2">Teil 2</option></select>
+<select id="pl-res" aria-label="Ergebnis"><option value="ok">Richtig</option><option value="uns">Unsicher</option><option value="x">Falsch</option></select><button class="btn" onclick="plAdd()">Eintragen</button></div>
+<div id="pl-hm"></div><h3 style="margin-top:16px;font-size:var(--fs-md)">Zuletzt gerechnet</h3><ul id="pl-list"></ul></div></section>
+
+<section id="fc" class="view"><h1>Karteikarten</h1>
+<div class="decks" id="fc-decks"></div>
+<div class="grid">
+<div class="card" id="fc-main"></div>
+<div class="card"><h3>Karten hinzufügen</h3>
+<input id="fc-f" placeholder="Vorderseite (z. B. la boulangerie)"><textarea id="fc-b" placeholder="Rückseite (z. B. die Bäckerei)" style="min-height:60px"></textarea>
+<div class="row"><button class="btn" onclick="fcAdd()">Karte speichern</button><button class="btn g" onclick="fcNewDeck()">Neuer Stapel</button></div>
+<details style="margin-top:12px"><summary class="dim" style="cursor:pointer">Viele Karten auf einmal (z. B. aus Knowt oder Quizlet)</summary>
+<p class="dim" style="margin:8px 0;line-height:1.5">Eine Karte pro Zeile. Vorder- und Rückseite mit Tabulator, Strichpunkt oder „ - “ trennen.</p>
+<textarea id="fc-imp" placeholder="la boulangerie;die Bäckerei&#10;le boucher;der Fleischer"></textarea><button class="btn g" onclick="fcImport()">Importieren</button></details>
+<div class="row" style="margin-top:12px"><button class="btn g" onclick="fcShare()">Stapel per Link teilen</button><button class="btn g" onclick="fcList()">Alle Karten des Stapels</button><button class="btn r" onclick="fcDelDeck()">Stapel löschen</button></div>
+<div id="fc-all"></div></div></div></section>
+
 <section id="set" class="view"><h1>Einstellungen</h1><div class="grid">
 <div class="card"><h3>Darstellung</h3>
 <label class="lbl" for="me-name">Dein Vorname (optional, für die Begrüßung)</label><input id="me-name" placeholder="z. B. Sebastian" autocomplete="given-name" onchange="S.me=this.value.trim();save();render()">
@@ -289,6 +439,7 @@ nav .lg{display:none}nav .sm{display:inline}
 <div class="card"><h3>Benachrichtigungen</h3><p class="dim" id="pu-st" style="margin-bottom:10px;line-height:1.5"></p>
 <div class="row"><button class="btn" id="pu-on" onclick="puOn()">Bei Änderungen benachrichtigen</button><button class="btn g" id="pu-off" onclick="puOff()" style="display:none">Ausschalten</button><button class="btn g" id="pu-test" onclick="puTest()" style="display:none">Test senden</button></div>
 <p class="dim" style="margin-top:10px;line-height:1.5">Du bekommst eine Meldung, sobald im Supplierplan ein Entfall, eine Supplierung oder eine Raumänderung für eines deiner Fächer auftaucht, auch wenn der Hub geschlossen ist. Dafür braucht es den Cloudflare-Worker mit eingerichteten Push-Schlüsseln. Übermittelt werden nur die Kürzel deiner Fächer, keine Noten oder sonstigen Daten. Auf dem iPhone geht das nur, wenn der Hub über „Zum Home-Bildschirm“ installiert ist.</p></div>
+<div class="card"><h3>Erinnerungen</h3><p class="dim" id="rem-st" style="margin-bottom:10px;line-height:1.5"></p><div class="row"><button class="btn" id="rem-on" onclick="remOn()">Erinnerungen einschalten</button><button class="btn g" id="rem-off" onclick="remOff()" style="display:none">Ausschalten</button></div><p class="dim" style="margin-top:10px;line-height:1.5">Erinnert an Tests in ein bis zwei Tagen, fällige To-Dos und wartende Karteikarten, höchstens einmal pro Tag und Eintrag. Das funktioniert, solange der Hub im Browser oder als App geöffnet ist.</p></div>
 <div class="card"><h3>Schule und Unterrichtszeiten</h3>
 <label class="lbl" for="sch-name">Name der Schule (optional)</label><input id="sch-name" placeholder="z. B. BG Musterstadt" onchange="schSet('name',this.value)">
 <label class="lbl" for="sch-mode">Art der Einrichtung</label><select id="sch-mode" onchange="schMode(this.value)"><option value="school">Schule (feste Unterrichtseinheiten)</option><option value="uni">Uni oder Hochschule (freie Zeiten, ECTS)</option></select>
@@ -340,6 +491,7 @@ create policy "hub_delete" on public.hub_data for delete to authenticated using 
 <dialog id="ui-dlg" aria-labelledby="ui-h"><form method="dialog" id="ui-form"><h3 id="ui-h"></h3><p id="ui-p"></p><div id="ui-f"></div><div class="row" id="ui-b"></div></form></dialog>
 <dialog id="more-dlg" aria-label="Weitere Bereiche"><div class="row" style="margin-bottom:12px"><h3 style="margin:0">Weitere Bereiche</h3><button class="btn s g" style="flex:0 0 auto" onclick="$('#more-dlg').close()">Schließen</button></div><div class="mgrid" id="more-g"></div></dialog>
 <div id="toasts" aria-live="polite"></div>
+<dialog id="cp-dlg" aria-label="Suchen und springen"><input id="cp-q" placeholder="Bereich, Aktion oder Aufgabe suchen" oninput="cpRun()" onkeydown="cpKey(event)" autocomplete="off" aria-label="Suchen"><ul id="cp-l" role="listbox"></ul></dialog>
 <dialog id="tour-dlg"><div class="dim" id="tour-n" style="margin-bottom:4px"></div><h3 id="tour-h" style="font-size:var(--fs-xl)"></h3><p id="tour-p" style="line-height:1.6;margin-bottom:10px"></p><ul id="tour-l" class="dim" style="line-height:1.6;margin:0 0 14px 18px;list-style:disc"></ul><div class="pbar"><i id="tour-bar"></i></div><div class="row" style="margin-top:14px"><button class="btn g" id="tour-prev" onclick="tourGo(-1)">Zurück</button><button class="btn" id="tour-next" onclick="tourGo(1)">Weiter</button><button class="btn g" onclick="tourStop()">Beenden</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -399,7 +551,7 @@ tt:[[0,0,L('E3','SCH','301'),L('E3','SCH','301'),L('M6','EIB','205'),L('M6','EIB
 [0,0,L('GPB2','STE','403'),L('GPB2','STE','403'),0,0],
 [L('GPB2','STE','403'),L('GPB2','STE','403'),L('F4','EBN','403'),L('F4','EBN','403'),0,0],
 [L('D5f','LAS','208'),L('D5f','LAS','208'),L('M6','EIB','205'),L('M6','EIB','205'),0,0]],
-dash:{order:['now','exam','day','chg','cal','tests','todos','streak','study'],hide:{}},guide:{chk:{},hide:false,col:false},sync:{},del:{},imp:{},autoHw:true,todos:[],tests:[],notes:[],grades:[],cards:[],study:[],sa:{sel:'e-ob',tpl:SAD()},links:LKD(),school:{mode:'school',name:'',level:'',supUrl:'',worker:'',times:TM_TAG},lv:[],sup:{rows:[],ts:0}};
+dash:{order:['now','exam','day','chg','cal','tests','todos','streak','study'],hide:{}},guide:{chk:{},hide:false,col:false},sync:{},del:{},imp:{},autoHw:true,todos:[],tests:[],notes:[],grades:[],cards:[],study:[],sa:{sel:'e-ob',tpl:SAD()},links:LKD(),school:{mode:'school',name:'',level:'',supUrl:'',worker:'',times:TM_TAG},lv:[],mods:[],mtop:[],pool:[],fc:[],fcLog:{},sup:{rows:[],ts:0}};
 let S,RAW={};try{RAW=JSON.parse(localStorage.getItem('schulhub')||'{}')||{}}catch(e){}
 try{S={...structuredClone(DEF),...RAW}}catch(e){S=structuredClone(DEF)}
 /* Neue Nutzer starten neutral, bestehende Daten ohne Schuleinstellung behalten ihre bisherigen Werte */
@@ -524,7 +676,7 @@ const syncReq=(method,body)=>sbIn()?sbReq(method,body):workerReq(method,body);
 /* Dateien (Base64) bleiben auf dem Gerät und werden nicht in die Cloud geladen */
 const strip=o=>({...o,notes:(o.notes||[]).map(n=>n.file?{...n,file:{name:n.file.name}}:n)});
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
-const IDK=['todos','tests','notes','grades','links','lv','study'];
+const IDK=['todos','tests','notes','grades','links','lv','study','mods','mtop','pool','fc'];
 /* Lernzeit-Einträge ohne ID (ältere Versionen) bekommen eine aus dem Inhalt berechnete ID, damit alle Geräte dieselbe vergeben */
 function migStudy(o){if(o&&Array.isArray(o.study))o.study.forEach((x,i)=>{if(x&&x.id==null)x.id=hashId('st:'+x.d+'|'+x.s+'|'+x.m+'|'+i)});return o}
 /* Zusammenführen: Listen mit ID werden pro Eintrag vereinigt, Löschungen über Grabsteine (S.del), alles andere übernimmt die neuere Seite */
@@ -692,7 +844,7 @@ function editTodo(id){const t=S.todos.find(x=>x.id==id);E.todo=id;$('#t-title').
 function rTodos(){const st=$('#f-st').value,sj=$('#f-sj').value,P={Hoch:0,Mittel:1,Niedrig:2};
 const l=S.todos.filter(t=>(!st||(st=='open')==!t.done)&&(!sj||t.subj==sj)).sort((a,b)=>(a.done-b.done)||(a.due||'9').localeCompare(b.due||'9')||P[a.prio]-P[b.prio]);
 $('#todos').innerHTML=l.map(t=>`<li class="it ${t.prio} ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="togTodo(${t.id})"><div><b>${esc(t.title)}</b><br><span class="bd">${esc(t.subj)}</span><span class="bd">${t.prio}</span><span class="${!t.done&&t.due&&dUntil(t.due)<0?'red':'dim'}">${t.due?fmtD(t.due)+' · '+dTxt(t.due):''}</span>${t.desc?`<div class="dim">${esc(t.desc)}</div>`:''}</div><div class="acts">${S.subjects.includes(t.subj)?bt('aiTodo('+t.id+')','KI-Einstieg','a'):''}${bt('editTodo('+t.id+')','Bearbeiten')}${bt('delTodo('+t.id+')','Löschen','r')}</div></li>`).join('')||'<p class="dim">Nichts gefunden.</p>'}
-const togTodo=id=>{const t=S.todos.find(x=>x.id==id);t.done=!t.done;save();render()},delTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;if(E.todo==id)cancelTodo();undoDel('todos',t,'Aufgabe')},
+const togTodo=id=>{const t=S.todos.find(x=>x.id==id);t.done=!t.done;if(t.done)t.doneAt=iso(new Date());else delete t.doneAt;save();render()},delTodo=id=>{const t=S.todos.find(x=>x.id==id);if(!t)return;if(E.todo==id)cancelTodo();undoDel('todos',t,'Aufgabe')},
 clearDone=()=>{const old=S.todos.filter(t=>t.done);if(!old.length)return toast('Keine erledigten Aufgaben.');old.forEach(t=>tomb(t.id));S.todos=S.todos.filter(t=>!t.done);save();render();
 toast(old.length+(old.length==1?' erledigte Aufgabe':' erledigte Aufgaben')+' gelöscht.',{act:'Rückgängig',fn:()=>{old.forEach(t=>{if(S.del)delete S.del[t.id]});S.todos.push(...old);save();render()}})};
 /* Tests */
@@ -700,7 +852,7 @@ function saveTest(){const date=$('#x-date').value;if(!date)return warn('Bitte Da
 if(E.test)Object.assign(S.tests.find(x=>x.id==E.test),o);else S.tests.push({id:uid(),...o});save();cancelTest()}
 function cancelTest(){E.test=null;$('#x-topic').value=$('#x-date').value='';$('#x-btn').textContent='Speichern';$('#x-cancel').style.display='none';$('#x-h').textContent='Neuer Termin';render()}
 function editTest(id){const t=S.tests.find(x=>x.id==id);E.test=id;setSel($('#x-type'),t.type);setSel($('#x-subj'),t.subj);$('#x-topic').value=t.topic||'';$('#x-date').value=t.date;$('#x-btn').textContent='Änderung speichern';$('#x-cancel').style.display='';$('#x-h').textContent='Termin bearbeiten';$('main').scrollTop=0}
-function rTests(){const li=t=>`<li class="it"><div><b>${esc(t.type)} · ${esc(t.subj)}</b><br><span class="dim">${esc(t.topic)}</span></div><div class="dt"><span class="${dUntil(t.date)>=0&&dUntil(t.date)<=3?'red':'dim'}">${fmtD(t.date)}<br>${dTxt(t.date)}</span></div><div class="acts">${bt('editTest('+t.id+')','Bearbeiten')}${bt('delTest('+t.id+')','Löschen','r')}</div></li>`;
+function rTests(){const li=t=>`<li class="it"><div><b>${esc(t.type)} · ${esc(t.subj)}</b><br><span class="dim">${esc(t.topic)}</span></div><div class="dt"><span class="${dUntil(t.date)>=0&&dUntil(t.date)<=3?'red':'dim'}">${fmtD(t.date)}<br>${dTxt(t.date)}</span></div><div class="acts">${dUntil(t.date)>0?bt('lpMake('+t.id+')','Lernplan'):''}${bt('editTest('+t.id+')','Bearbeiten')}${bt('delTest('+t.id+')','Löschen','r')}</div></li>`;
 const a=[...S.tests].sort((x,y)=>x.date.localeCompare(y.date));$('#tests').innerHTML=a.filter(t=>dUntil(t.date)>=0).map(li).join('')||'<p class="dim">Keine Termine</p>';$('#tests-old').innerHTML=a.filter(t=>dUntil(t.date)<0).reverse().slice(0,10).map(li).join('')}
 const delTest=id=>{const t=S.tests.find(x=>x.id==id);if(!t)return;if(E.test==id)cancelTest();undoDel('tests',t,'Termin')};
 /* Zusammenfassungen */
@@ -947,7 +1099,7 @@ $('#cal-all').innerHTML=S.cals.map(c=>{const col=colOk(c.color),st=calBusy[c.id]
 return `<li class="it" style="border-color:${col}"><input type="color" value="${col}" title="Farbe" aria-label="Farbe von ${esc(c.name)}" onchange="calColor(${c.id},this.value)" style="width:34px;height:34px;padding:2px;margin:0;flex:none;cursor:pointer"><div><b>${esc(c.name)}</b><br><span class="${calErr[c.id]?'red':'dim'}">${esc(st)}</span><label class="dim" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" ${c.home!==false?'checked':''} onchange="calHome(${c.id},this.checked)"> Auf Start zeigen</label></div><div class="acts">${c.url?bt('calFetch('+c.id+')','Aktualisieren'):''}${bt('calRename('+c.id+')','Umbenennen')}${bt('calDel('+c.id+')','Entfernen','r')}</div></li>`}).join('');
 const up=calEv().filter(x=>dUntil(x.d)>=0&&dUntil(x.d)<=30);$('#cal-list').innerHTML=up.length?calLi(up):'<p class="dim">Keine Termine in den nächsten 30 Tagen.</p>'}
 /* ===== Startseite anpassen ===== */
-const TILES=[['now','Jetzt'],['exam','Prüfungs-Countdown und Lernplan'],['day','Heute / Nächster Schultag'],['chg','Änderungen für dich'],['cal','Kalender'],['tests','Nächste Tests'],['todos','Offene To-Dos'],['streak','Lern-Streak und Fokus'],['study','Lernzeit diese Woche']];
+const TILES=[['now','Jetzt'],['exam','Prüfungs-Countdown und Lernplan'],['day','Heute / Nächster Schultag'],['chg','Änderungen für dich'],['cal','Kalender'],['tests','Nächste Tests'],['todos','Offene To-Dos'],['streak','Lern-Streak und Fokus'],['study','Lernzeit diese Woche'],['review','Wochenrückblick']];
 function dashOrder(){const d=S.dash=S.dash||{order:[],hide:{}};d.hide=d.hide||{};const o=(d.order||[]).filter(k=>TILES.some(t=>t[0]==k));TILES.forEach(t=>{if(!o.includes(t[0]))o.push(t[0])});d.order=o;return o}
 function applyDash(){const o=dashOrder();let vis=0;$$('.supb').forEach(b=>b.style.display=supOn()?'':'none');o.forEach((k,i)=>{const el=$('[data-t="'+k+'"]');if(!el)return;const h=!!S.dash.hide[k]||(k=='chg'&&!supOn());el.style.order=i;el.style.display=h?'none':'';if(!h)vis++});$('#dash-empty').style.display=vis?'none':''}
 function rDashCfg(){const o=dashOrder();$('#dashcfg').innerHTML=o.map(k=>`<li class="it"><label class="nm" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" ${S.dash.hide[k]?'':'checked'} onchange="dashTog('${k}',this.checked)">${esc(TILES.find(t=>t[0]==k)[1])}</label><div class="acts">${bt("dashMove('"+k+"',-1)",'↑')}${bt("dashMove('"+k+"',1)",'↓')}</div></li>`).join('')}
@@ -1051,7 +1203,7 @@ $('#tour-bar').style.width=((tourI+1)/TOUR.length*100)+'%';$('#tour-prev').style
 function tourGo(d){if(tourI+d>=TOUR.length)return tourStop();tourI=Math.max(0,tourI+d);tourDraw()}
 function tourStop(){guideMark();$('#tour-dlg').close();goView('dash')}
 /* ===== Prüfungs-Countdown und Lernplan ===== */
-const EXT={Schularbeit:300,Klausur:360,Test:150,'Mündliche Prüfung':180,'Präsentation':150,Abgabe:120};
+const EXT={'Matura schriftlich':900,'Matura mündlich':600,'Modulprüfung':300,Schularbeit:300,Klausur:360,Test:150,'Mündliche Prüfung':180,'Präsentation':150,Abgabe:120};
 const addD=n=>{const d=today0();d.setDate(d.getDate()+n);return iso(d)};
 const studyMin=(sj,a,b)=>S.study.filter(x=>x.s==sj&&x.d>=a&&x.d<=b).reduce((t,x)=>t+(+x.m||0),0);
 function exAll(){const a=S.tests.filter(t=>t.date&&dUntil(t.date)>=0&&dUntil(t.date)<=60).map(t=>({...t}));
@@ -1166,10 +1318,170 @@ else if(Notification.permission=='denied')m='Benachrichtigungen sind für diese 
 else{sub=await puSub();m=sub?'Eingeschaltet für: '+(puCodes().join(', ')||'keine Fächer'):'Ausgeschaltet.'}
 st.textContent=m;on.style.display=sub?'none':'';on.disabled=!puOk();off.style.display=sub?'':'none';te.style.display=sub?'':'none'}
 /* Render */
-function render(){const v=$('.view.on').id;({dash:rDash,plan:rPlan,todo:rTodos,test:rTests,note:rNotes,grade:()=>{rGrades();rSA();rWI()},links:rLinks,timer:rStats,cal:rCal,ai:rAi,set:rSet})[v]();setSync();puSyncCodes()}
+function render(){const v=$('.view.on').id;({dash:rDash,plan:rPlan,todo:rTodos,test:rTests,note:rNotes,grade:()=>{rGrades();rSA();rWI()},links:rLinks,timer:rStats,cal:rCal,ai:rAi,set:rSet,mod:rMod,mat:rMat,fc:rFc})[v]();rExtra(v);setSync();puSyncCodes()}
+/* ===================== Erweiterungen Dezember 2026 ===================== */
+let _u2=0;const uid2=()=>{_u2=Math.max(_u2+1,uid());return _u2};
+['mods','mtop','pool','fc'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+if(!S.fcLog||typeof S.fcLog!='object')S.fcLog={};
+/* ---------- Semester ---------- */
+const semOf=d=>{const y=d.getFullYear(),m=d.getMonth()+1;return m>=9?`WS ${y}/${String((y+1)%100).padStart(2,'0')}`:m<=1?`WS ${y-1}/${String(y%100).padStart(2,'0')}`:`SS ${y}`};
+const semNext=s=>{let m=s.match(/^WS (\d{4})/);if(m)return 'SS '+(+m[1]+1);m=s.match(/^SS (\d{4})/);return m?`WS ${m[1]}/${String((+m[1]+1)%100).padStart(2,'0')}`:s+' +1'};
+function mdC(){const c=S.modCfg=S.modCfg||{};if(!(c.minH>0))c.minH=20;if(!Array.isArray(c.sems)||!c.sems.length){let s=semOf(new Date());c.sems=[s];for(let i=0;i<3;i++){s=semNext(s);c.sems.push(s)}}return c}
+const mstL=s=>(MST.find(x=>x[0]==s)||MST[0])[1];
+const MST=[['offen','Offen'],['laufend','Läuft'],['fertig','Abgeschlossen'],['angerechnet','Angerechnet']];
+const mdCount=s=>{let n=0;(S.tt||[]).forEach(d=>(d||[]).forEach(l=>{if(l&&l.s==s)n++}));(S.lv||[]).forEach(l=>{if(l.name==s)n++});return n};
+function mdImport(){const c=mdC(),cur=semOf(new Date());let n=0;S.subjects.forEach(s=>{if(S.mods.some(m=>m.code==s))return;const m=s.match(/^([A-Za-zÄÖÜäöü]+?)(\d+)(f?)$/);S.mods.push({id:uid2(),code:s,subj:m?m[1].toUpperCase():s,sem:cur,status:'laufend',h:mdCount(s)||2,fern:!!(m&&m[3]),grade:''});n++});
+if(!c.sems.includes(cur))c.sems.unshift(cur);save();rMod();toast(n?n+(n==1?' Modul übernommen.':' Module übernommen.'):'Alle Fächer sind schon als Modul eingetragen.')}
+async function mdEdit(id){const c=mdC(),m=id?S.mods.find(x=>x.id==id):null;
+const v=await form(m?'Modul bearbeiten':'Modul hinzufügen',[{label:'Modul (z. B. E4)',value:m?m.code:'',placeholder:'E4'},{label:'Fach',value:m?m.subj:'',placeholder:'E',list:[...new Set(S.mods.map(x=>x.subj))]},{label:'Semester',type:'select',options:[...c.sems,'Ohne Semester'],value:m?(m.sem||'Ohne Semester'):($('#md-sem').value||c.sems[0])},{label:'Status',type:'select',options:MST.map(x=>x[1]),value:m?mstL(m.status):'Offen'},{label:'Wochenstunden',type:'number',min:0,value:m?m.h:2},{label:'Note (falls abgeschlossen)',value:m?m.grade:'',placeholder:'z. B. 2'},{type:'check',label:'Fernmodul',value:m?m.fern:false}],m?'Speichern':'Hinzufügen');
+if(!v)return;const code=v[0].trim();if(!code)return warn('Bitte einen Modulnamen eingeben.');const o={code,subj:(v[1].trim()||code.replace(/\d.*$/,'')).toUpperCase(),sem:v[2]=='Ohne Semester'?'':v[2],status:MST.find(x=>x[1]==v[3])[0],h:Math.max(0,+v[4]||0),grade:v[5].trim(),fern:v[6]};
+if(m)Object.assign(m,o);else S.mods.push({id:uid2(),...o});save();rMod()}
+async function mdSemAdd(){const c=mdC(),v=await form('Semester hinzufügen',[{label:'Name',value:semNext(c.sems[c.sems.length-1])}],'Hinzufügen');if(!v||!v[0].trim())return;if(!c.sems.includes(v[0].trim()))c.sems.push(v[0].trim());save();rMod()}
+async function mdCfg(){const c=mdC(),v=await form('Mindeststunden pro Semester',[{label:'Wochenstunden (z. B. 20 für die Familienbeihilfe)',type:'number',min:0,value:c.minH}],'Speichern');if(!v)return;c.minH=Math.max(0,+v[0]||0);save();rMod()}
+const mdHours=s=>S.mods.filter(m=>m.sem==s&&(m.status=='laufend'||m.status=='fertig'||m.status=='offen')).reduce((t,m)=>t+(+m.h||0),0);
+let mdDrag=null;
+function mdDrop(e,sem){e.preventDefault();e.currentTarget.classList.remove('over');const m=S.mods.find(x=>x.id==mdDrag);if(!m)return;m.sem=sem;save();rMod()}
+function mdDel(id){const m=S.mods.find(x=>x.id==id);if(m)undoDel('mods',m,'Modul')}
+function rMod(){const c=mdC(),sel=$('#md-sem'),v=sel.value||semOf(new Date());sel.innerHTML=c.sems.map(s=>`<option>${esc(s)}</option>`).join('');sel.value=c.sems.includes(v)?v:c.sems[0];
+const s=sel.value,h=mdHours(s),fern=S.mods.filter(m=>m.sem==s&&m.fern&&m.status!='angerechnet').length,low=h<c.minH,pct=Math.min(100,c.minH?h/c.minH*100:100),mx=Math.max(c.minH,h)||1;
+$('#md-h').innerHTML=S.mods.length?`<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px"><span class="hnum">${h}</span><span class="dim">von mindestens ${c.minH} Wochenstunden</span></div>
+<div class="hgauge ${low?'low':''}"><i style="width:${Math.round(h/mx*100)}%"></i><u style="left:calc(${Math.round(c.minH/mx*100)}% - 1px)"></u></div>
+<p class="${low?'red':'grn'}" style="font-size:var(--fs-sm)">${low?`Es fehlen noch ${c.minH-h} Wochenstunden. Plane ein weiteres Modul ein.`:'Die Mindeststunden sind erfüllt.'+(h-c.minH>=4?` Du hast ${h-c.minH} Stunden Puffer.`:' Fällt ein Modul weg, wird es knapp.')}</p>
+<p class="dim" style="margin-top:6px">${fern?fern+(fern==1?' Fernmodul':' Fernmodule')+' in diesem Semester. ':''}Angerechnete Module zählen nicht mit.</p>`:'<p class="dim">Noch keine Module. Übernimm sie mit einem Klick aus deiner Fächerliste.</p><button class="btn" style="margin-top:10px" onclick="mdImport()">Aus Fächerliste übernehmen</button>';
+const by={};S.mods.forEach(m=>{(by[m.subj]=by[m.subj]||[]).push(m)});const open=S.mods.filter(m=>m.status=='offen'||m.status=='laufend'),last=c.sems.filter(x=>open.some(m=>m.sem==x)).pop();
+$('#md-prog').innerHTML=Object.keys(by).length?Object.entries(by).sort().map(([sj,a])=>{const d=a.filter(m=>m.status=='fertig'||m.status=='angerechnet').length;return`<div style="margin-bottom:10px"><span style="font-size:var(--fs-sm)"><b>${esc(sj)}</b> <span class="dim">${d} von ${a.length} abgeschlossen</span></span><div class="pbar"><i style="width:${Math.round(d/a.length*100)}%"></i></div></div>`}).join('')+(last?`<p class="dim" style="margin-top:8px">Nach aktuellem Plan bist du im <b style="color:var(--head)">${esc(last)}</b> fertig.</p>`:''):'<p class="dim">Hier erscheint dein Fortschritt, sobald Module eingetragen sind.</p>';
+const cols=[...c.sems,''];$('#md-board').innerHTML=cols.map(sem=>{const a=S.mods.filter(m=>(m.sem||'')==sem&&(sem||!c.sems.includes(m.sem))),hh=mdHours(sem);if(!sem&&!a.length)return'';
+return`<div class="bcol" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="mdDrop(event,'${esc(sem)}')"><h4>${sem?esc(sem):'Ohne Semester'}${sem?`<span class="${hh<c.minH?'red':''}">${hh} Std.</span>`:''}</h4>${a.sort((x,y)=>x.code.localeCompare(y.code)).map(m=>`<button type="button" class="mchip ${m.status}" draggable="true" ondragstart="mdDrag=${m.id}" onclick="mdEdit(${m.id})"><span><b>${esc(m.code)}</b>${m.fern?' <small>Fern</small>':''}</span><small>${m.status=='fertig'&&m.grade?'Note '+esc(m.grade):mstL(m.status)+' · '+(+m.h||0)+' h'}</small></button>`).join('')||'<p class="dim" style="font-size:var(--fs-sm)">Hierher ziehen</p>'}</div>`}).join('')}
+/* ---------- Matura ---------- */
+const isMat=t=>/Matura|Modulprüfung/.test(t.type||'');
+function matAdd(){goView('test');setSel($('#x-type'),'Matura schriftlich');$('#x-date').focus()}
+function rMat(){const a=S.tests.filter(t=>isMat(t)&&dUntil(t.date)>=0).sort((x,y)=>x.date.localeCompare(y.date));
+$('#mat-cnt').innerHTML=a.length?a.map(t=>{const n=dUntil(t.date);return`<div class="cnt"><span class="n">${n}</span><div><b>${esc(t.type)} ${esc(t.subj)}</b><div class="dim">${n==0?'heute':n==1?'morgen':'Tage bis '+fmtD(t.date)}${t.topic?' · '+esc(t.topic):''}</div></div></div>`}).join(''):'<p class="dim">Noch keine Teilprüfung eingetragen. Unter Tests gibt es dafür die Arten „Matura schriftlich“, „Matura mündlich“ und „Modulprüfung“.</p>';
+const sj=$('#mt-subj').value,l=S.mtop.filter(x=>x.subj==sj),d=l.filter(x=>x.st==2).length,w=l.filter(x=>x.st==1).length;
+$('#mt-prog').innerHTML=l.length?`<p class="dim" style="font-size:var(--fs-sm)">${d} von ${l.length} Themen sitzen, ${w} in Arbeit</p><div class="pbar" style="margin-bottom:12px"><i style="width:${Math.round(d/l.length*100)}%"></i></div>`:'';
+const SL=['Neu','In Arbeit','Sitzt'];$('#mt-list').innerHTML=l.map(x=>`<div class="tp"><button class="st st${x.st||0}" onclick="mtSt(${x.id})" title="Status wechseln">${SL[x.st||0]}</button><span class="nm">${esc(x.title)}</span>${bt('mtDel('+x.id+')','Löschen','r')}</div>`).join('')||'<p class="dim">Lege die Themenbereiche aus der Themenliste deiner Schule an.</p>';
+const gk=[];[['AG',[2,5,5,2]],['FA',[9,6,4,4,6,6]],['AN',[4,1,3,3]],['WS',[4,4,4,1]]].forEach(([p,a])=>a.forEach((n,i)=>{for(let j=1;j<=n;j++)gk.push(`${p} ${i+1}.${j}`)}));$('#pl-gks').innerHTML=gk.map(g=>`<option value="${g}">`).join('');
+const g={};S.pool.forEach(p=>{const m=String(p.gk||'').toUpperCase().replace(/\s/g,'').match(/^(AG|FA|AN|WS)(\d)/),k=m?m[1]+' '+m[2]:'Sonstige';const o=g[k]=g[k]||{ok:0,uns:0,x:0,n:0};o[p.res]++;o.n++});
+const ks=Object.keys(g).sort(),weak=ks.filter(k=>g[k].n>=2).map(k=>[k,(g[k].ok+g[k].uns/2)/g[k].n]).sort((a,b)=>a[1]-b[1]).filter(x=>x[1]<.75).slice(0,3);
+$('#pl-hm').innerHTML=ks.length?`<div class="hm">${ks.map(k=>{const o=g[k],s=(o.ok+o.uns/2)/o.n;return`<div class="${s<.5?'h1':s<.75?'h2':'h3'}" title="${o.ok} richtig, ${o.uns} unsicher, ${o.x} falsch"><b>${esc(k)}</b>${Math.round(s*100)} % · ${o.n}×</div>`}).join('')}</div>`+(weak.length?`<p class="yel" style="font-size:var(--fs-sm);margin-top:10px">Als Nächstes üben: ${weak.map(w=>esc(w[0])).join(', ')}</p>`:''):'<p class="dim">Noch keine Aufgaben eingetragen.</p>';
+const RL={ok:['Richtig','res-ok'],uns:['Unsicher','res-uns'],x:['Falsch','res-x']};
+$('#pl-list').innerHTML=[...S.pool].sort((a,b)=>b.id-a.id).slice(0,15).map(p=>`<li class="it"><div><b>${esc(p.nr)}</b><br><span class="bd">${esc(p.gk||'ohne GK')}</span><span class="bd">Teil ${p.teil}</span><span class="dim">${fmtD(p.d)}</span></div><span class="${RL[p.res][1]}">${RL[p.res][0]}</span><div class="acts">${bt('plDel('+p.id+')','Löschen','r')}</div></li>`).join('')}
+function mtAdd(){const t=$('#mt-new').value.trim(),sj=$('#mt-subj').value;if(!t||!sj)return;S.mtop.push({id:uid2(),subj:sj,title:t,st:0});$('#mt-new').value='';save();rMat();$('#mt-new').focus()}
+function mtSt(id){const x=S.mtop.find(y=>y.id==id);x.st=((x.st||0)+1)%3;save();rMat()}
+function mtDel(id){const x=S.mtop.find(y=>y.id==id);if(x)undoDel('mtop',x,'Thema')}
+function mtDraw(){const sj=$('#mt-subj').value,l=S.mtop.filter(x=>x.subj==sj);if(l.length<2)return warn('Für die Ziehung braucht es mindestens zwei Themen in diesem Fach.');
+const a=[...l].sort(()=>Math.random()-.5).slice(0,2);$('#mt-draw').innerHTML=`<div class="draw">${a.map(x=>`<div><span class="dim" style="font-size:var(--fs-xs)">Gezogen</span><br><b>${esc(x.title)}</b></div>`).join('')}</div><p class="dim" style="margin-bottom:10px">Wie bei der echten Matura: Entscheide dich für eines der beiden Themen.</p><div class="row" style="margin-bottom:14px"><button class="btn" onclick="exStart('${esc(sj).replace(/'/g,"\\'")}',20)">20 Minuten Vorbereitung starten</button><button class="btn g" onclick="$('#mt-draw').innerHTML=''">Schließen</button></div>`}
+function plAdd(){const nr=$('#pl-nr').value.trim();if(!nr)return warn('Bitte die Aufgabe angeben.');S.pool.push({id:uid2(),nr,gk:$('#pl-gk').value.trim().toUpperCase().replace(/^(AG|FA|AN|WS)\s*/,'$1 '),teil:$('#pl-teil').value,res:$('#pl-res').value,d:iso(new Date())});$('#pl-nr').value='';save();rMat();toast('Aufgabe eingetragen.')}
+function plDel(id){const x=S.pool.find(y=>y.id==id);if(x)undoDel('pool',x,'Eintrag')}
+/* ---------- Karteikarten (Wiederholen nach SM-2) ---------- */
+const FC={deck:null,q:[],flip:false,mode:'learn',quiz:null,done:0};
+const fcDecks=()=>[...new Set([...S.fc.map(c=>c.deck),...(FC.pend?[FC.pend]:[])])].sort();
+const fcDue=c=>!c.due||c.due<=iso(today0());
+const fcIn=d=>S.fc.filter(c=>c.deck==d);
+function fcDeck(){const d=fcDecks();if(!d.includes(FC.deck))FC.deck=d[0]||null;return FC.deck}
+function fcPick(d){FC.deck=d;FC.q=[];FC.flip=false;FC.quiz=null;FC.mode='learn';$('#fc-all').innerHTML='';rFc()}
+function fcStart(){const d=fcDeck();if(!d)return;const due=fcIn(d).filter(fcDue);const nw=due.filter(c=>!c.reps),old=due.filter(c=>c.reps);FC.q=[...old.sort((a,b)=>(a.due||'').localeCompare(b.due||'')),...nw.slice(0,20)].map(c=>c.id);FC.flip=false;FC.mode='learn';FC.done=0;rFc()}
+function fcFlip(){FC.flip=!FC.flip;const el=$('.fc-card');if(el)el.classList.toggle('flip',FC.flip);const r=$('#fc-r');if(r)r.style.visibility=FC.flip?'visible':'hidden'}
+const fcIv=(c,q)=>{const r=(c.reps||0)+1;if(q==0)return 0;if(r==1)return q==3?4:1;if(r==2)return q==1?3:q==2?6:8;return Math.max(1,Math.round((c.iv||1)*(q==1?1.2:q==2?(c.ef||2.5):(c.ef||2.5)*1.3)))};
+function fcRate(q){const c=S.fc.find(x=>x.id==FC.q[0]);if(!c)return;FC.q.shift();c.ef=Math.max(1.3,(c.ef||2.5)+[-.2,-.15,0,.15][q]);
+if(q==0){c.reps=0;c.iv=0;c.lapses=(c.lapses||0)+1;c.due=iso(today0());FC.q.splice(Math.min(3,FC.q.length),0,c.id)}else{c.iv=fcIv(c,q);c.reps=(c.reps||0)+1;c.due=addD(c.iv)}
+const T0=iso(today0());S.fcLog[T0]=(S.fcLog[T0]||0)+1;const cut=addD(-60);for(const k in S.fcLog)if(k<cut)delete S.fcLog[k];FC.done++;FC.flip=false;save();rFc()}
+const ivTxt=n=>n==0?'gleich':n==1?'1 Tag':n<30?n+' Tage':Math.round(n/30)+' Mon.';
+function fcQuiz(){const d=fcDeck(),a=fcIn(d);if(a.length<4)return warn('Für den Quiz-Modus braucht der Stapel mindestens vier Karten.');FC.mode='quiz';FC.done=0;fcQNext()}
+function fcQNext(){const a=fcIn(FC.deck),c=a[Math.floor(Math.random()*a.length)],w=a.filter(x=>x.id!=c.id&&x.b!=c.b).sort(()=>Math.random()-.5).slice(0,3);FC.quiz={c,o:[c,...w].sort(()=>Math.random()-.5),pick:null};rFc()}
+function fcQPick(i){if(!FC.quiz||FC.quiz.pick!=null)return;FC.quiz.pick=i;if(FC.quiz.o[i].id==FC.quiz.c.id)FC.done++;rFc()}
+function rFc(){const ds=fcDecks(),d=fcDeck(),T0=iso(today0());
+$('#fc-decks').innerHTML=ds.map(x=>{const a=fcIn(x),n=a.filter(fcDue).length;return`<button type="button" class="${x==d?'on':''}" onclick="fcPick(this.dataset.d)" data-d="${esc(x)}"><b>${esc(x)}</b><small>${a.length} Karten · ${n} fällig</small></button>`}).join('');
+const el=$('#fc-main');if(!d){el.innerHTML='<h3>Noch keine Karten</h3><p class="dim" style="line-height:1.5">Leg rechts einen Stapel an, zum Beispiel „Französisch Unité 5“, und füge Karten hinzu. Fällige Karten erscheinen hier, und das System merkt sich, welche du schon gut kannst.</p>';return}
+if(FC.mode=='quiz'&&FC.quiz){const z=FC.quiz;el.innerHTML=`<div class="qs-h"><h3>Quiz · ${esc(d)}</h3><span class="dim">${FC.done} richtig</span><button class="btn s g" onclick="FC.mode='learn';FC.quiz=null;rFc()">Beenden</button></div><div class="fc-face" style="position:relative;min-height:130px;margin-bottom:12px">${esc(z.c.f)}</div>${z.o.map((o,i)=>`<button class="fc-opt ${z.pick==null?'':o.id==z.c.id?'ok':i==z.pick?'no':''}" onclick="fcQPick(${i})">${esc(o.b)}</button>`).join('')}${z.pick!=null?'<button class="btn" onclick="fcQNext()">Nächste Frage</button>':''}<p class="kb">Tasten 1 bis 4 wählen eine Antwort, Enter geht weiter.</p>`;return}
+const cur=FC.q.length?S.fc.find(x=>x.id==FC.q[0]):null;if(cur){const prev=[0,1,2,3].map(q=>ivTxt(fcIv(cur,q)));
+el.innerHTML=`<div class="qs-h"><h3>${esc(d)}</h3><span class="dim">noch ${FC.q.length} · ${FC.done} geschafft</span><button class="btn s g" onclick="FC.q=[];rFc()">Pause</button></div>
+<div class="fc-stage"><div class="fc-card ${FC.flip?'flip':''}" onclick="fcFlip()" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="fc-face"><small>Vorderseite</small>${esc(cur.f)}</div><div class="fc-face bk"><small>Rückseite</small>${esc(cur.b)}</div></div></div>
+<div class="fc-rate" id="fc-r" style="visibility:${FC.flip?'visible':'hidden'}">${['Nochmal','Schwer','Gut','Leicht'].map((l,q)=>`<button class="btn ${q==0?'r':q==2?'':'g'}" onclick="fcRate(${q})">${l}<small>${prev[q]}</small></button>`).join('')}</div>
+<p class="kb">Leertaste dreht um, 1 bis 4 bewerten.</p>`;return}
+const a=fcIn(d),due=a.filter(fcDue).length,learned=a.filter(c=>(c.iv||0)>=21).length,rev7=Array.from({length:7},(_,i)=>S.fcLog[addD(-i)]||0).reduce((x,y)=>x+y,0);
+el.innerHTML=`<h3>${esc(d)}</h3>${FC.done?`<p class="grn" style="margin-bottom:10px">Runde fertig: ${FC.done} Karten wiederholt.</p>`:''}
+<div style="display:flex;align-items:baseline;gap:10px;margin:4px 0 6px"><span class="hnum">${due}</span><span class="dim">${due==1?'Karte ist':'Karten sind'} heute fällig</span></div>
+<p class="dim" style="margin-bottom:14px">${a.length} Karten im Stapel, ${learned} langfristig gelernt, ${rev7} Wiederholungen in den letzten 7 Tagen.</p>
+<div class="row"><button class="btn" onclick="fcStart()" ${due?'':'disabled'}>${due?'Jetzt lernen':'Für heute alles wiederholt'}</button><button class="btn g" onclick="fcQuiz()">Quiz-Modus</button></div>`}
+function fcAdd(){let d=fcDeck();const f=$('#fc-f').value.trim(),b=$('#fc-b').value.trim();if(!f||!b)return warn('Bitte Vorder- und Rückseite ausfüllen.');if(!d){d='Mein Stapel';FC.deck=d}S.fc.push({id:uid2(),deck:d,f,b});$('#fc-f').value=$('#fc-b').value='';save();rFc();$('#fc-f').focus()}
+async function fcNewDeck(){const v=await form('Neuer Stapel',[{label:'Name',placeholder:'z. B. Französisch Unité 5'}],'Anlegen');if(!v||!v[0].trim())return;FC.pend=FC.deck=v[0].trim();FC.q=[];FC.mode='learn';rFc();$('#fc-f').focus()}
+const fcSplit=l=>{let p=l.split('\t');if(p.length<2)p=l.split(';');if(p.length<2)p=l.split(/\s[-–]\s/);if(p.length<2)return null;return[p[0].trim(),p.slice(1).join(' ').trim()]};
+function fcImport(){const d=fcDeck()||'Mein Stapel';FC.deck=d;let n=0;$('#fc-imp').value.split(/\r?\n/).forEach(l=>{const p=fcSplit(l);if(p&&p[0]&&p[1]){S.fc.push({id:uid2(),deck:d,f:p[0],b:p[1]});n++}});if(!n)return warn('Keine Karte erkannt. Trenne Vorder- und Rückseite mit Tabulator oder Strichpunkt.');$('#fc-imp').value='';save();rFc();toast(n+' Karten importiert.')}
+const fcEnc=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),fcDec=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+async function fcShare(){const d=fcDeck();if(!d)return warn('Leg zuerst einen Stapel an.');const u=location.origin+location.pathname+'#deck='+fcEnc(JSON.stringify({n:d,c:fcIn(d).map(c=>[c.f,c.b])}));
+if(u.length>60000)return warn('Der Stapel ist zu groß für einen Link. Teile ihn über ein Backup.');try{await navigator.clipboard.writeText(u);toast('Link kopiert. Wer ihn öffnet, kann den Stapel übernehmen.')}catch(e){await form('Link zum Stapel',[{label:'Link kopieren',value:u}],'Fertig')}}
+async function fcHash(){const h=location.hash;if(!h.startsWith('#deck='))return;let o;try{o=JSON.parse(fcDec(h.slice(6)))}catch(e){return}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+if(!o||!Array.isArray(o.c))return;if(!await ask('Stapel übernehmen?',`„${o.n}“ mit ${o.c.length} Karten wurde mit dir geteilt.`,'Übernehmen'))return;let n=o.n,i=2;while(fcDecks().includes(n))n=o.n+' ('+i+++')';o.c.forEach(p=>{if(p[0]&&p[1])S.fc.push({id:uid2(),deck:n,f:String(p[0]),b:String(p[1])})});FC.deck=n;save();goView('fc');toast('Stapel übernommen.')}
+function fcList(){const d=fcDeck();if(!d)return;const el=$('#fc-all');if(el.innerHTML){el.innerHTML='';return}el.innerHTML='<ul style="margin-top:12px">'+fcIn(d).map(c=>`<li class="it"><div><b>${esc(c.f)}</b><div class="dim">${esc(c.b)}</div></div><span class="dim">${c.due?'fällig '+fmtD(c.due):'neu'}</span><div class="acts">${bt('fcDel('+c.id+')','Löschen','r')}</div></li>`).join('')+'</ul>'}
+function fcDel(id){const c=S.fc.find(x=>x.id==id);if(c){undoDel('fc',c,'Karte');$('#fc-all').innerHTML='';fcList()}}
+async function fcDelDeck(){const d=fcDeck();if(!d)return;const a=fcIn(d);if(!await ask('Stapel löschen?',`„${d}“ mit ${a.length} Karten wird gelöscht.`,'Löschen',1))return;a.forEach(c=>tomb(c.id));S.fc=S.fc.filter(c=>c.deck!=d);FC.deck=null;FC.q=[];save();rFc()}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,dialog'))return;
+if((e.key=='k'&&(e.metaKey||e.ctrlKey))||(e.key=='/'&&!e.metaKey&&!e.ctrlKey)){e.preventDefault();cpOpen();return}
+if(!$('#fc').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
+if(FC.mode=='quiz'&&FC.quiz){if(/^[1-4]$/.test(e.key))fcQPick(+e.key-1);else if(e.key=='Enter'&&FC.quiz.pick!=null)fcQNext();return}
+if(!FC.q.length)return;if(e.key==' '){e.preventDefault();fcFlip()}else if(FC.flip&&/^[1-4]$/.test(e.key))fcRate(+e.key-1)});
+/* ---------- Lernplan aus einem Test ---------- */
+async function lpMake(id){const t=S.tests.find(x=>x.id==id);if(!t)return;const n=dUntil(t.date);if(n<1)return warn('Der Termin ist zu nah für einen Lernplan.');
+const v=await form('Lernplan für '+t.type+' '+t.subj,[{label:'Themen, mit Komma oder Strichpunkt getrennt',value:t.topic||'',placeholder:'z. B. Lineare Funktionen, Steigung, Textaufgaben'},{label:'Minuten pro Lerneinheit',type:'number',min:5,value:30},{label:'Lerntage pro Woche',type:'number',min:1,value:5}],'Plan anlegen',`Bis ${fmtD(t.date)} sind es ${n} Tage. Jedes Thema bekommt einen eigenen Tag, am Tag vor dem Termin kommt eine Gesamtwiederholung dazu. Die Einheiten landen als To-Dos.`);
+if(!v)return;const tp=v[0].split(/[,;]/).map(x=>x.trim()).filter(Boolean),min=Math.max(5,+v[1]||30),pw=Math.min(7,Math.max(1,+v[2]||5));if(!tp.length)return warn('Bitte mindestens ein Thema angeben.');
+const old=S.todos.filter(x=>x.lp==t.id&&!x.done);if(old.length){if(!await ask('Lernplan ersetzen?','Für diesen Termin gibt es schon '+old.length+' offene Lerneinheiten. Sie werden durch den neuen Plan ersetzt.','Ersetzen'))return;old.forEach(x=>tomb(x.id));S.todos=S.todos.filter(x=>!old.includes(x))}
+const skip=pw>=7?[]:pw==6?[6]:[5,6],days=[];for(let i=0;i<n;i++){const d=new Date(today0());d.setDate(d.getDate()+i);if(!skip.includes((d.getDay()+6)%7)||i==n-1)days.push(iso(d))}
+const last=days.pop(),slots=days.length||1,items=[];tp.forEach((x,i)=>{const di=days.length?Math.min(days.length-1,Math.floor(i*slots/tp.length)):-1;items.push({due:di<0?last:days[di],title:`${t.subj}: ${x} lernen (${min} Min.)`})});items.push({due:last,title:`${t.subj}: Gesamtwiederholung und Probetest (${min} Min.)`});
+items.forEach(x=>S.todos.push({id:uid2(),done:false,subj:t.subj,prio:dUntil(x.due)<=2?'Hoch':'Mittel',desc:'Lernplan für '+t.type+' am '+fmtD(t.date),lp:t.id,...x}));save();render();toast(items.length+' Lerneinheiten als To-Dos angelegt.',{act:'Ansehen',fn:()=>goView('todo')})}
+/* ---------- Kalenderdatei (ICS) exportieren ---------- */
+function icsExport(){const ie=s=>String(s||'').replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),dd=s=>s.replace(/-/g,''),nx=s=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+1);return dd(iso(d))},st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+ev=[];S.tests.filter(t=>t.date).forEach(t=>ev.push(['test-'+t.id,t.date,`${t.type} ${t.subj}${t.topic?': '+t.topic:''}`]));S.todos.filter(t=>t.due&&!t.done).forEach(t=>ev.push(['todo-'+t.id,t.due,'To-Do: '+t.title]));
+if(!ev.length)return warn('Es gibt noch keine Tests oder To-Dos mit Datum.');
+const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Schul-Hub//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Schul-Hub',...ev.flatMap(([u,d,s])=>['BEGIN:VEVENT','UID:'+u+'@schul-hub','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+dd(d),'DTEND;VALUE=DATE:'+nx(d),'SUMMARY:'+ie(s),'END:VEVENT']),'END:VCALENDAR'].join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/calendar'}));a.download='schul-hub-termine.ics';a.click();toast(ev.length+' Termine exportiert. Öffne die Datei, um sie in deinen Kalender zu übernehmen.')}
+/* ---------- Erinnerungen ---------- */
+async function remOn(){if(!('Notification' in window))return warn('Dieser Browser kann keine Benachrichtigungen anzeigen.');const p=await Notification.requestPermission();S.rem=p=='granted';save();remDraw();if(S.rem){toast('Erinnerungen sind eingeschaltet.');remCheck()}else warn('Benachrichtigungen wurden im Browser blockiert.')}
+function remOff(){S.rem=false;save();remDraw()}
+function remDraw(){const el=$('#rem-st');if(!el)return;const ok='Notification' in window&&Notification.permission=='granted'&&S.rem!==false&&S.rem;el.textContent=ok?'Eingeschaltet: Du wirst an Tests in zwei Tagen, fällige To-Dos und offene Karteikarten erinnert.':'Ausgeschaltet.';$('#rem-on').style.display=ok?'none':'';$('#rem-off').style.display=ok?'':'none'}
+function remCheck(){if(!S.rem||!('Notification' in window)||Notification.permission!='granted')return;let seen={};try{seen=JSON.parse(localStorage.getItem('schulhub_rem')||'{}')}catch(e){}
+const T0=iso(today0()),hr=new Date().getHours(),once=(k,f)=>{if(seen[k]==T0)return;seen[k]=T0;f()};
+S.tests.filter(t=>{const n=dUntil(t.date);return n>=1&&n<=2}).forEach(t=>once('t'+t.id,()=>notify(`${t.type} ${t.subj} ${dTxt(t.date)}`,t.topic||'Zeit für eine letzte Wiederholung.','rem-t'+t.id)));
+const td=S.todos.filter(t=>!t.done&&t.due&&dUntil(t.due)<=1);if(td.length)once('todos',()=>notify(td.length==1?'1 To-Do ist fällig':td.length+' To-Dos sind fällig',td.slice(0,3).map(t=>t.title).join(', '),'rem-todo'));
+const fd=S.fc.filter(fcDue).length;if(fd>=10&&hr>=16)once('fc',()=>notify(fd+' Karteikarten warten','Ein paar Minuten reichen, um sie zu wiederholen.','rem-fc'));
+for(const k in seen)if(seen[k]<addD(-7))delete seen[k];try{localStorage.setItem('schulhub_rem',JSON.stringify(seen))}catch(e){}}
+/* ---------- Wochenrückblick ---------- */
+function rReview(){const el=$('#d-review');if(!el)return;const m=today0();m.setDate(m.getDate()-((m.getDay()+6)%7));const ms=iso(m),pm=new Date(m);pm.setDate(pm.getDate()-7);const ps=iso(pm),ne=new Date(m);ne.setDate(ne.getDate()+13);
+const mn=(a,b)=>S.study.filter(x=>x.d>=a&&x.d<b).reduce((t,x)=>t+(+x.m||0),0),cur=mn(ms,'9999'),prev=mn(ps,ms),dn=S.todos.filter(t=>t.done&&t.doneAt&&t.doneAt>=ms).length,
+cards=Object.entries(S.fcLog||{}).filter(([k])=>k>=ms).reduce((t,[,v])=>t+v,0),nx=S.tests.filter(t=>dUntil(t.date)>=0&&t.date<=iso(ne)).sort((a,b)=>a.date.localeCompare(b.date)),pool=S.pool.filter(p=>p.d>=ms).length,
+h=x=>x>=60?Math.floor(x/60)+' Std. '+(x%60?x%60+' Min.':''):x+' Min.',dif=cur-prev;
+el.innerHTML=`<div class="board" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Gelernt</span><div class="hnum" style="font-size:1.7rem">${h(cur)}</div><span class="${dif>=0?'grn':'yel'}" style="font-size:var(--fs-xs)">${prev||cur?(dif>=0?'+':'−')+h(Math.abs(dif))+' zur Vorwoche':'noch nichts'}</span></div>
+<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Erledigt</span><div class="hnum" style="font-size:1.7rem">${dn}</div><span class="dim" style="font-size:var(--fs-xs)">To-Dos diese Woche</span></div>
+<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Wiederholt</span><div class="hnum" style="font-size:1.7rem">${cards}</div><span class="dim" style="font-size:var(--fs-xs)">Karteikarten${pool?', '+pool+' Poolaufgaben':''}</span></div></div>
+<p class="dim" style="margin-top:12px;font-size:var(--fs-sm)">${nx.length?'Bis Ende nächster Woche: '+nx.slice(0,4).map(t=>`<b style="color:var(--head)">${esc(t.type)} ${esc(t.subj)}</b> ${dTxt(t.date)}`).join(', '):'In den nächsten zwei Wochen stehen keine Prüfungen an.'}</p>`}
+/* ---------- Abendstreifen auf der Startseite ---------- */
+function eveDraw(){const el=$('#eve');if(!el)return;const n=new Date(),wd=(n.getDay()+6)%7,tm=s=>{const p=String(s).split(':');return +p[0]*60+ +p[1]},mins=n.getHours()*60+n.getMinutes();
+let b=[];try{b=wd>=nDays()?[]:blocks(wd,iso(n)).map(x=>({...x,s:tm(x.st||TM[x.from-1][0]),e:tm(x.en||TM[x.to-1][1])}))}catch(e){}
+const ts=(TM||[]).map(x=>tm(x[0])),te=(TM||[]).map(x=>tm(x[1]));let a=Math.min(...(b.length?b.map(x=>x.s):ts.length?ts:[17*60])),z=Math.max(...(b.length?b.map(x=>x.e):te.length?te:[22*60]));a=Math.floor((a-15)/60)*60;z=Math.ceil((z+15)/60)*60;const sp=z-a||1,P=v=>((v-a)/sp*100).toFixed(2)+'%';
+const ticks=[];for(let t=a;t<=z;t+=60)ticks.push(t);const due=S.todos.filter(t=>!t.done&&t.due&&dUntil(t.due)<=0).length,fd=S.fc.filter(fcDue).length,nt=S.tests.filter(t=>dUntil(t.date)>=0).sort((x,y)=>x.date.localeCompare(y.date))[0],k=streakInfo();
+const dl=n.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'}),cur=b.find(x=>mins>=x.s&&mins<x.e),nxt=b.find(x=>x.s>mins);
+const sub=cur?`Gerade ${cur.l.s}${cur.c&&cur.c.x=='E'?' (entfällt)':''}, noch ${cur.e-mins} Min.`:nxt?`Als Nächstes ${nxt.l.s} um ${String(Math.floor(nxt.s/60)).padStart(2,'0')}:${String(nxt.s%60).padStart(2,'0')}`:b.length?'Für heute ist der Unterricht vorbei':'Heute kein Unterricht';
+el.innerHTML=`<div class="eve-top"><span class="disp">${esc(dl)}</span><span class="dim">${esc(sub)}</span></div>
+<div class="eve-trk">${b.map(x=>`<div class="eve-l ${x.e<=mins?'past':''} ${x.c&&x.c.x=='E'?'e':''}" style="left:${P(x.s)};width:calc(${((x.e-x.s)/sp*100).toFixed(2)}% - 3px)" title="${esc(x.l.s)} ${esc(x.l.r||'')}"><b>${esc(x.l.s)}</b><span>${esc(x.c&&x.c.r?x.c.r:x.l.r||'')}</span></div>`).join('')}${b.length?'':'<div class="eve-empty">Frei. Zeit zum Lernen?</div>'}${mins>=a&&mins<=z?`<div class="eve-now" style="left:${P(mins)}" aria-label="Jetzt"></div>`:''}</div>
+<div class="eve-tk" aria-hidden="true">${ticks.map(t=>`<span style="left:${P(t)}">${t/60}</span>`).join('')}</div>
+<div class="eve-chips"><button onclick="goView('todo')"><b>${due}</b> ${due==1?'To-Do fällig':'To-Dos fällig'}</button><button onclick="goView('fc')"><b>${fd}</b> ${fd==1?'Karte':'Karten'} zu wiederholen</button>${nt?`<button onclick="goView('test')">${esc(nt.type)} ${esc(nt.subj)} <b>${dTxt(nt.date)}</b></button>`:''}<button onclick="goView('timer')"><b>${k.cur}</b> ${k.cur==1?'Tag':'Tage'} Lernserie</button></div>`}
+/* ---------- Befehlspalette (Strg+K oder /) ---------- */
+const CPA=[['Neue Aufgabe','To-Dos',()=>{goView('todo');setTimeout(()=>$('#t-title').focus(),60)}],['Test oder Prüfung eintragen','Tests',()=>{goView('test');setTimeout(()=>$('#x-date').focus(),60)}],['Karteikarten lernen','Karteikarten',()=>{goView('fc');fcStart()}],['Lerntimer starten','Lerntimer',()=>{goView('timer');tStart()}],['Maturathemen ziehen','Matura',()=>{goView('mat');mtDraw()}],['Poolaufgabe eintragen','Matura',()=>{goView('mat');setTimeout(()=>$('#pl-nr').focus(),60)}],['Modul hinzufügen','Module',()=>{goView('mod');mdEdit()}],['Termine als Kalenderdatei exportieren','Kalender',icsExport],['Supplierplan aktualisieren','Start',()=>fetchSup()],['Backup erstellen','Einstellungen',exportData],['Hell oder dunkel umschalten','Darstellung',()=>{const d=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');thSet(d=='dark'?'light':'dark')}]];
+let cpI=0,cpL=[];
+function cpOpen(){const d=$('#cp-dlg');if(d.open)return;$('#cp-q').value='';cpRun();d.showModal();$('#cp-q').focus()}
+function cpRun(){const q=$('#cp-q').value.trim().toLowerCase(),views=$$('nav button[data-v]').map(b=>[(b.querySelector('.lg')||b).textContent.trim(),'Öffnen',()=>goView(b.dataset.v)]);
+const all=[...views,...CPA,...S.todos.filter(t=>!t.done).map(t=>[t.title,'To-Do',()=>{goView('todo');editTodo(t.id)}]),...S.notes.map(n=>[n.title,'Zusammenfassung',()=>{goView('note');$('#n-q').value=n.title;rNotes()}])];
+cpL=(q?all.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q)):all.slice(0,views.length+CPA.length)).slice(0,30);cpI=0;cpDraw()}
+function cpDraw(){$('#cp-l').innerHTML=cpL.map((x,i)=>`<li role="option" class="${i==cpI?'on':''}" onmouseenter="cpI=${i};cpDraw()" onclick="cpGo(${i})">${esc(x[0])}<span>${esc(x[1])}</span></li>`).join('')||'<li class="dim">Nichts gefunden.</li>';const on=$('#cp-l li.on');on&&on.scrollIntoView({block:'nearest'})}
+function cpGo(i){const x=cpL[i];if(!x)return;$('#cp-dlg').close();x[2]()}
+function cpKey(e){if(e.key=='ArrowDown'){e.preventDefault();cpI=Math.min(cpL.length-1,cpI+1);cpDraw()}else if(e.key=='ArrowUp'){e.preventDefault();cpI=Math.max(0,cpI-1);cpDraw()}else if(e.key=='Enter'){e.preventDefault();cpGo(cpI)}}
+/* ---------- Einhängen ---------- */
+function rExtra(v){if(v=='dash'){eveDraw();rReview()}if(v=='set')remDraw()}
+setInterval(()=>{if($('#dash').classList.contains('on'))eveDraw()},60000);setInterval(remCheck,30*60*1000);
 migCal();migStudy(S);applySchool();gateUpdate();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}fillSubjects();tRestore();render();
 /* Installierbar und offline nutzbar, sobald der Hub über https läuft */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if($('#plan').classList.contains('on'))rPlan()},200)});
-fetchSup();calFetch();acHash();syncNow();setInterval(()=>{fetchSup();calFetch()},30*60*1000);setInterval(syncNow,5*60*1000);setInterval(rNow,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+fetchSup();calFetch();acHash();fcHash();syncNow();setTimeout(remCheck,4000);setInterval(()=>{fetchSup();calFetch()},30*60*1000);setInterval(syncNow,5*60*1000);setInterval(rNow,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 </script></body></html>
