@@ -191,12 +191,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .eve-chips b{color:var(--head);font-variant-numeric:tabular-nums}
 .eve-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:var(--fs-sm)}
 /* Befehlspalette */
-#cp-dlg{width:min(560px,94vw);padding:0;top:12vh;margin:0 auto;border-radius:16px}
+#cp-dlg{width:min(600px,94vw);padding:0;margin:12vh auto auto;border-radius:16px;max-height:76vh;overflow:hidden}
 #cp-dlg input{border:0;border-bottom:1px solid var(--bd);border-radius:0;margin:0;padding:16px 18px;font-size:var(--fs-lg);background:transparent}
 #cp-dlg input:focus-visible{outline:0}
 #cp-l{max-height:55vh;overflow:auto;padding:6px}
-#cp-l li{padding:10px 12px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-#cp-l li span{color:var(--mute);font-size:var(--fs-sm)}
+#cp-l li{padding:10px 12px;user-select:none;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#cp-l li span{color:var(--mute);font-size:var(--fs-sm);white-space:nowrap;flex:none}
 #cp-l li.on{background:var(--hov);color:var(--head);box-shadow:inset 3px 0 0 var(--acc)}
 /* Module */
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
@@ -263,7 +263,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 </div></div>
 <nav>
 <h2>Schul-Hub</h2>
-<button type="button" id="cp-open" onclick="cpOpen()">Suchen <kbd>Strg K</kbd></button>
+<button type="button" id="cp-open" onclick="cpOpen()">Suchen <kbd id="cp-kbd">Strg K</kbd></button>
 <button data-v="dash" class="on pri" aria-current="page">Start</button><button data-v="plan" class="pri" aria-label="Stundenplan"><span class="lg">Stundenplan</span><span class="sm">Plan</span></button><button data-v="todo" class="pri">To-Dos</button><button data-v="test">Tests</button><button data-v="cal">Kalender</button><button data-v="grade" class="pri">Noten</button><button data-v="fc">Karteikarten</button><button data-v="mod">Module</button><button data-v="mat">Matura</button><button data-v="note">Zusammenfassungen</button><button data-v="timer">Lerntimer</button><button data-v="ai">KI-Prompts</button><button data-v="links">Links</button>
 <div class="sp"></div><button data-v="set">Einstellungen</button><a href="#" id="nav-help" onclick="tourStart();return false">Hilfe und Rundgang</a><a href="#" id="nav-out" style="display:none" onclick="acOut();return false">Abmelden</a>
 <button id="nav-more" type="button" onclick="moreOpen()" aria-haspopup="dialog">Mehr</button>
@@ -524,7 +524,7 @@ async function choose(title,text,opts){const r=await uiOpen(title,text,[],opts.m
 async function form(title,fields,ok='Speichern',text){const r=await uiOpen(title,text,fields,[{label:'Abbrechen',cls:'g',key:0},{label:ok,key:1,submit:true}]);return r&&r.btn===1?r.v:null}
 /* ===== Menü „Mehr“ (Handy) ===== */
 function moreOpen(){const cur=($('.view.on')||{}).id,items=$$('nav button[data-v]').filter(b=>!b.classList.contains('pri'));
-$('#more-g').innerHTML=items.map(b=>`<button type="button" class="${b.dataset.v==cur?'on':''}" onclick="$('#more-dlg').close();goView('${b.dataset.v}')">${esc(b.textContent)}</button>`).join('')+`<button type="button" onclick="$('#more-dlg').close();tourStart()">Hilfe und Rundgang</button>`+(sbIn()?`<button type="button" onclick="$('#more-dlg').close();acOut()">Abmelden</button>`:'');$('#more-dlg').showModal()}
+$('#more-g').innerHTML=items.map(b=>`<button type="button" class="${b.dataset.v==cur?'on':''}" onclick="$('#more-dlg').close();goView('${b.dataset.v}')">${esc(b.textContent)}</button>`).join('')+`<button type="button" onclick="$('#more-dlg').close();cpOpen()">Suchen</button>`+`<button type="button" onclick="$('#more-dlg').close();tourStart()">Hilfe und Rundgang</button>`+(sbIn()?`<button type="button" onclick="$('#more-dlg').close();acOut()">Abmelden</button>`:'');$('#more-dlg').showModal()}
 /* ===== Farbschema (nur dieses Gerät) ===== */
 const thGet=()=>{try{return localStorage.getItem('schulhub_theme')||'auto'}catch(e){return 'auto'}};
 function thSet(t){try{localStorage.setItem('schulhub_theme',t)}catch(e){}if(t=='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;thDraw()}
@@ -1416,8 +1416,9 @@ if(!o||!Array.isArray(o.c))return;if(!await ask('Stapel übernehmen?',`„${o.n}
 function fcList(){const d=fcDeck();if(!d)return;const el=$('#fc-all');if(el.innerHTML){el.innerHTML='';return}el.innerHTML='<ul style="margin-top:12px">'+fcIn(d).map(c=>`<li class="it"><div><b>${esc(c.f)}</b><div class="dim">${esc(c.b)}</div></div><span class="dim">${c.due?'fällig '+fmtD(c.due):'neu'}</span><div class="acts">${bt('fcDel('+c.id+')','Löschen','r')}</div></li>`).join('')+'</ul>'}
 function fcDel(id){const c=S.fc.find(x=>x.id==id);if(c){undoDel('fc',c,'Karte');$('#fc-all').innerHTML='';fcList()}}
 async function fcDelDeck(){const d=fcDeck();if(!d)return;const a=fcIn(d);if(!await ask('Stapel löschen?',`„${d}“ mit ${a.length} Karten wird gelöscht.`,'Löschen',1))return;a.forEach(c=>tomb(c.id));S.fc=S.fc.filter(c=>c.deck!=d);FC.deck=null;FC.q=[];save();rFc()}
-document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,dialog'))return;
-if((e.key=='k'&&(e.metaKey||e.ctrlKey))||(e.key=='/'&&!e.metaKey&&!e.ctrlKey)){e.preventDefault();cpOpen();return}
+document.addEventListener('keydown',e=>{if((e.key=='k'||e.key=='K')&&(e.metaKey||e.ctrlKey)&&!e.altKey){e.preventDefault();const d=$('#cp-dlg');if(d.open)d.close();else{document.querySelectorAll('dialog[open]').forEach(x=>x.close());cpOpen()}return}
+if(e.target.closest&&e.target.closest('input,textarea,select,dialog,[contenteditable]'))return;
+if(e.key=='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();cpOpen();return}
 if(!$('#fc').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
 if(FC.mode=='quiz'&&FC.quiz){if(/^[1-4]$/.test(e.key))fcQPick(+e.key-1);else if(e.key=='Enter'&&FC.quiz.pick!=null)fcQNext();return}
 if(!FC.q.length)return;if(e.key==' '){e.preventDefault();fcFlip()}else if(FC.flip&&/^[1-4]$/.test(e.key))fcRate(+e.key-1)});
@@ -1466,17 +1467,36 @@ el.innerHTML=`<div class="eve-top"><span class="disp">${esc(dl)}</span><span cla
 <div class="eve-trk">${b.map(x=>`<div class="eve-l ${x.e<=mins?'past':''} ${x.c&&x.c.x=='E'?'e':''}" style="left:${P(x.s)};width:calc(${((x.e-x.s)/sp*100).toFixed(2)}% - 3px)" title="${esc(x.l.s)} ${esc(x.l.r||'')}"><b>${esc(x.l.s)}</b><span>${esc(x.c&&x.c.r?x.c.r:x.l.r||'')}</span></div>`).join('')}${b.length?'':'<div class="eve-empty">Frei. Zeit zum Lernen?</div>'}${mins>=a&&mins<=z?`<div class="eve-now" style="left:${P(mins)}" aria-label="Jetzt"></div>`:''}</div>
 <div class="eve-tk" aria-hidden="true">${ticks.map(t=>`<span style="left:${P(t)}">${t/60}</span>`).join('')}</div>
 <div class="eve-chips"><button onclick="goView('todo')"><b>${due}</b> ${due==1?'To-Do fällig':'To-Dos fällig'}</button><button onclick="goView('fc')"><b>${fd}</b> ${fd==1?'Karte':'Karten'} zu wiederholen</button>${nt?`<button onclick="goView('test')">${esc(nt.type)} ${esc(nt.subj)} <b>${dTxt(nt.date)}</b></button>`:''}<button onclick="goView('timer')"><b>${k.cur}</b> ${k.cur==1?'Tag':'Tage'} Lernserie</button></div>`}
-/* ---------- Befehlspalette (Strg+K oder /) ---------- */
-const CPA=[['Neue Aufgabe','To-Dos',()=>{goView('todo');setTimeout(()=>$('#t-title').focus(),60)}],['Test oder Prüfung eintragen','Tests',()=>{goView('test');setTimeout(()=>$('#x-date').focus(),60)}],['Karteikarten lernen','Karteikarten',()=>{goView('fc');fcStart()}],['Lerntimer starten','Lerntimer',()=>{goView('timer');tStart()}],['Maturathemen ziehen','Matura',()=>{goView('mat');mtDraw()}],['Poolaufgabe eintragen','Matura',()=>{goView('mat');setTimeout(()=>$('#pl-nr').focus(),60)}],['Modul hinzufügen','Module',()=>{goView('mod');mdEdit()}],['Termine als Kalenderdatei exportieren','Kalender',icsExport],['Supplierplan aktualisieren','Start',()=>fetchSup()],['Backup erstellen','Einstellungen',exportData],['Hell oder dunkel umschalten','Darstellung',()=>{const d=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');thSet(d=='dark'?'light':'dark')}]];
+/* ---------- Suche und Befehlspalette (Strg/Cmd+K oder /) ---------- */
+const cpN=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
+const CPV={dash:'start startseite home heute',plan:'stundenplan plan stunden woche supplierplan',todo:'to-dos todo aufgaben hausubung',test:'tests prufungen schularbeit klausur termine',cal:'kalender termine ical',grade:'noten wunschnote schnitt schularbeitenrechner',fc:'karteikarten vokabeln lernen karten',mod:'module semester wochenstunden familienbeihilfe',mat:'matura themenpool aufgabenpool mundliche',note:'zusammenfassungen notizen dateien ablage',timer:'lerntimer pomodoro timer',ai:'ki prompts chatgpt claude',links:'links',set:'einstellungen konto sync backup farbe'};
+const CPA=[['Neue Aufgabe anlegen','Aktion','to-do hinzufugen erstellen',()=>{goView('todo');setTimeout(()=>$('#t-title').focus(),60)}],['Test oder Prüfung eintragen','Aktion','termin schularbeit neu',()=>{goView('test');setTimeout(()=>$('#x-date').focus(),60)}],['Karteikarten lernen','Aktion','wiederholen vokabeln',()=>{goView('fc');fcStart()}],['Lerntimer starten','Aktion','pomodoro fokus',()=>{goView('timer');tStart()}],['Maturathemen ziehen','Aktion','mundliche ziehung',()=>{goView('mat');mtDraw()}],['Poolaufgabe eintragen','Aktion','mathe aufgabenpool',()=>{goView('mat');setTimeout(()=>$('#pl-nr').focus(),60)}],['Modul hinzufügen','Aktion','semester',()=>{goView('mod');mdEdit()}],['Note eintragen','Aktion','noten',()=>{goView('grade');setTimeout(()=>$('#g-name').focus(),60)}],['Zusammenfassung ablegen','Aktion','notiz datei',()=>{goView('note');setTimeout(()=>$('#n-title').focus(),60)}],['Termine als Kalenderdatei exportieren','Aktion','ics export',icsExport],['Supplierplan aktualisieren','Aktion','neu laden',()=>fetchSup()],['Backup erstellen','Aktion','export sichern',exportData],['Hell oder dunkel umschalten','Aktion','farbschema dark light modus',()=>{const d=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');thSet(d=='dark'?'light':'dark')}],['Rundgang starten','Aktion','hilfe',()=>tourStart()]];
 let cpI=0,cpL=[];
-function cpOpen(){const d=$('#cp-dlg');if(d.open)return;$('#cp-q').value='';cpRun();d.showModal();$('#cp-q').focus()}
-function cpRun(){const q=$('#cp-q').value.trim().toLowerCase(),views=$$('nav button[data-v]').map(b=>[(b.querySelector('.lg')||b).textContent.trim(),'Öffnen',()=>goView(b.dataset.v)]);
-const all=[...views,...CPA,...S.todos.filter(t=>!t.done).map(t=>[t.title,'To-Do',()=>{goView('todo');editTodo(t.id)}]),...S.notes.map(n=>[n.title,'Zusammenfassung',()=>{goView('note');$('#n-q').value=n.title;rNotes()}])];
-cpL=(q?all.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q)):all.slice(0,views.length+CPA.length)).slice(0,30);cpI=0;cpDraw()}
-function cpDraw(){$('#cp-l').innerHTML=cpL.map((x,i)=>`<li role="option" class="${i==cpI?'on':''}" onmouseenter="cpI=${i};cpDraw()" onclick="cpGo(${i})">${esc(x[0])}<span>${esc(x[1])}</span></li>`).join('')||'<li class="dim">Nichts gefunden.</li>';const on=$('#cp-l li.on');on&&on.scrollIntoView({block:'nearest'})}
-function cpGo(i){const x=cpL[i];if(!x)return;$('#cp-dlg').close();x[2]()}
-function cpKey(e){if(e.key=='ArrowDown'){e.preventDefault();cpI=Math.min(cpL.length-1,cpI+1);cpDraw()}else if(e.key=='ArrowUp'){e.preventDefault();cpI=Math.max(0,cpI-1);cpDraw()}else if(e.key=='Enter'){e.preventDefault();cpGo(cpI)}}
+function cpIdx(){const r=[],add=(t,sub,kw,fn)=>{if(t)r.push({t:String(t),sub,k:cpN(t+' '+sub+' '+(kw||'')),fn})};
+$$('nav button[data-v]').forEach(b=>add((b.querySelector('.lg')||b).textContent.trim(),'Bereich',CPV[b.dataset.v],()=>goView(b.dataset.v)));
+CPA.forEach(a=>add(a[0],a[1],a[2],a[3]));
+S.todos.forEach(t=>add(t.title,(t.done?'Erledigt':'To-Do')+(t.due?' · '+fmtD(t.due):''),t.subj+' '+(t.desc||''),()=>{goView('todo');if(t.done){$('#f-st').value='';rTodos()}editTodo(t.id)}));
+S.tests.forEach(t=>add(t.type+' '+t.subj+(t.topic?': '+t.topic:''),'Test · '+fmtD(t.date),'',()=>{goView('test');editTest(t.id)}));
+S.notes.forEach(n=>add(n.title,'Zusammenfassung · '+(n.subj||''),(n.text||'').slice(0,400)+' '+(n.file&&n.file.name||''),()=>{goView('note');$('#n-q').value=n.title;rNotes()}));
+S.grades.forEach(g=>add(g.name||'Note',`Note ${g.val??g.v??''} · ${g.subj||''}`,'',()=>goView('grade')));
+S.links.forEach(l=>add(l.name,'Link · '+(l.cat||''),l.url,()=>window.open(l.url,'_blank','noopener')));
+S.mods.forEach(m=>add(m.code,'Modul · '+(m.sem||'ohne Semester'),m.subj,()=>{goView('mod');mdEdit(m.id)}));
+S.mtop.forEach(x=>add(x.title,'Maturathema · '+x.subj,'',()=>{goView('mat');setSel($('#mt-subj'),x.subj);rMat()}));
+fcDecks().forEach(d=>add(d,'Karteikarten-Stapel','',()=>{goView('fc');fcPick(d)}));
+S.fc.forEach(c=>add(c.f,'Karte · '+c.deck,c.b,()=>{goView('fc');fcPick(c.deck);fcList()}));
+try{calEv().filter(e=>dUntil(e.d)>=0&&dUntil(e.d)<=180).forEach(e=>add(e.n,'Kalender · '+fmtD(e.d),e.l,()=>goView('cal')))}catch(e){}
+return r}
+function cpOpen(){const d=$('#cp-dlg');if(!d||d.open)return;$('#cp-q').value='';d.showModal();cpRun();setTimeout(()=>$('#cp-q').focus(),0)}
+function cpRun(){const q=cpN($('#cp-q').value.trim()),all=cpIdx();
+if(!q){cpL=all.filter(x=>x.sub=='Bereich'||x.sub=='Aktion')}else{const w=q.split(/\s+/);
+cpL=all.map(x=>{if(!w.every(p=>x.k.includes(p)))return null;const t=cpN(x.t);let s=t.startsWith(q)?0:t.includes(q)?1:w.every(p=>t.split(/[\s:.,-]+/).some(y=>y.startsWith(p)))?2:w.every(p=>t.includes(p))?3:4;if(x.sub=='Bereich')s-=.5;else if(x.sub=='Aktion')s-=.25;return{...x,s}}).filter(Boolean).sort((a,b)=>a.s-b.s||a.t.length-b.t.length).slice(0,40)}
+cpI=0;$('#cp-l').innerHTML=cpL.map((x,i)=>`<li role="option" id="cp-o${i}" data-i="${i}"${i==0?' class="on" aria-selected="true"':''}>${esc(x.t)}<span>${esc(x.sub)}</span></li>`).join('')||'<li class="dim">Nichts gefunden. Versuch es mit einem anderen Wort.</li>';$('#cp-q').setAttribute('aria-activedescendant',cpL.length?'cp-o0':'')}
+function cpSel(i){if(!cpL.length)return;cpI=Math.max(0,Math.min(cpL.length-1,i));$$('#cp-l li').forEach((li,j)=>{li.classList.toggle('on',j==cpI);li.setAttribute('aria-selected',j==cpI)});const on=$('#cp-o'+cpI);if(on){on.scrollIntoView({block:'nearest'});$('#cp-q').setAttribute('aria-activedescendant',on.id)}}
+function cpGo(i){const x=cpL[i];if(!x)return;$('#cp-dlg').close();try{x.fn()}catch(e){warn('Das ließ sich nicht öffnen.')}}
+function cpKey(e){if(e.isComposing)return;if(e.key=='ArrowDown'){e.preventDefault();cpSel(cpI+1)}else if(e.key=='ArrowUp'){e.preventDefault();cpSel(cpI-1)}else if(e.key=='Enter'){e.preventDefault();cpGo(cpI)}}
+(()=>{const l=$('#cp-l'),d=$('#cp-dlg');if(!l||!d)return;l.addEventListener('mousemove',e=>{const li=e.target.closest('li[data-i]');if(li&&+li.dataset.i!=cpI)cpSel(+li.dataset.i)});l.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)cpGo(+li.dataset.i)});d.addEventListener('click',e=>{if(e.target==d)d.close()})})();
 /* ---------- Einhängen ---------- */
+try{if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))$('#cp-kbd').textContent='⌘ K'}catch(e){}
 function rExtra(v){if(v=='dash'){eveDraw();rReview()}if(v=='set')remDraw()}
 setInterval(()=>{if($('#dash').classList.contains('on'))eveDraw()},60000);setInterval(remCheck,30*60*1000);
 migCal();migStudy(S);applySchool();gateUpdate();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}fillSubjects();tRestore();render();
