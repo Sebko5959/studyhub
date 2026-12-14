@@ -559,7 +559,7 @@ if(!Object.keys(RAW).length){S.subjects=['Deutsch','Englisch','Mathematik'];S.tt
 else if(!RAW.school)S.school=structuredClone(LEGACY_SCHOOL);
 if(!S.sync||typeof S.sync!=='object')S.sync={};
 let lastSnap=null,pt;const snap=()=>{const{sup,cal,cals,sync,_ts,...r}=S;return r};lastSnap=JSON.stringify(snap());
-const save=()=>{try{const j=JSON.stringify(snap());if(j!==lastSnap){lastSnap=j;S._ts=Date.now();schedPush()}localStorage.setItem('schulhub',JSON.stringify(S))}catch(e){warn('Speicher voll – bitte Dateien löschen oder Backup exportieren.')}};
+const save=()=>{try{const j=JSON.stringify(snap());if(j!==lastSnap){let o={};try{o=JSON.parse(lastSnap||'{}')}catch(e){}const now=Date.now();fTouch(o,S,now);lastSnap=JSON.stringify(snap());S._ts=now;schedPush()}localStorage.setItem('schulhub',JSON.stringify(S))}catch(e){warn('Speicher voll – bitte Dateien löschen oder Backup exportieren.')}};
 const uid=()=>Date.now()+Math.floor(Math.random()*999);
 const tomb=id=>{S.del=S.del||{};S.del[id]=Date.now()};
 const today0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -679,8 +679,25 @@ const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?
 const IDK=['todos','tests','notes','grades','links','lv','study','mods','mtop','pool','fc'];
 /* Lernzeit-Einträge ohne ID (ältere Versionen) bekommen eine aus dem Inhalt berechnete ID, damit alle Geräte dieselbe vergeben */
 function migStudy(o){if(o&&Array.isArray(o.study))o.study.forEach((x,i)=>{if(x&&x.id==null)x.id=hashId('st:'+x.d+'|'+x.s+'|'+x.m+'|'+i)});return o}
+/* Einzelfelder (Stundenplan pro Stunde, Fächer, Schule, Einstellungen) haben eigene Zeitstempel in S.fts.
+   So überschreibt ein neues Gerät mit leeren Standardwerten nichts: gewinnt der neuere Zeitstempel, bei Gleichstand der nicht leere Wert. */
+const FMETA=['del','imp','fts','_ts','sup','cal','cals','sync'],isPO=v=>v!==null&&typeof v=='object'&&!Array.isArray(v);
+function fUnits(o){const u=[];for(const k in o||{}){if(IDK.includes(k)||FMETA.includes(k))continue;const v=o[k];
+if(k=='tt'&&Array.isArray(v)){for(let d=0;d<v.length;d++){const r=v[d]||[];for(let e=0;e<Math.max(r.length,12);e++)u.push('tt.'+d+'.'+e)}}
+else if(isPO(v)){const ks=Object.keys(v);if(ks.length)ks.forEach(x=>u.push(k+'.'+x));else u.push(k)}else u.push(k)}return u}
+const pget=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
+function pset(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null||typeof a[ks[i]]!='object')a[ks[i]]=ks[0]=='tt'?[]:{};a=a[ks[i]]}a[ks[ks.length-1]]=v}
+const NEWDEF={subjects:JSON.stringify(['Deutsch','Englisch','Mathematik'])};
+const fEmpty=(p,v)=>{if(v==null||v===0||v==='')return true;if(Array.isArray(v)&&(!v.length||v.every(x=>x==null||x===0||(Array.isArray(x)&&!x.length))))return true;if(isPO(v)&&!Object.keys(v).length)return true;
+const j=JSON.stringify(v);if(NEWDEF[p]===j)return true;if(p.startsWith('school.')&&j===JSON.stringify(pget(DEF,p)))return true;return false};
+function fTouch(o,n,now){n.fts=n.fts||{};const ps=new Set([...fUnits(o),...fUnits(n)]);for(const p of ps){const x=pget(o,p),y=pget(n,p);if(JSON.stringify(x)!==JSON.stringify(y)&&!(fEmpty(p,x)&&fEmpty(p,y)))n.fts[p]=now}}
+function mergeFields(r,a,b,aN){const fa=a.fts||{},fb=b.fts||{},fts={},ps=new Set([...fUnits(a),...fUnits(b)]);
+for(const p of ps){const ta=fa[p]||0,tb=fb[p]||0,va=pget(a,p),vb=pget(b,p);let useA;
+if(ta!==tb)useA=ta>tb;else{const ea=fEmpty(p,va),eb=fEmpty(p,vb);useA=ea!==eb?!ea:aN}
+let v=useA?va:vb;if(v===undefined)v=useA?vb:va;if(v!==undefined)pset(r,p,structuredClone(v));const t=Math.max(ta,tb);if(t)fts[p]=t}
+if(Array.isArray(r.tt))r.tt=r.tt.map(d=>Array.isArray(d)?Array.from(d,x=>x===undefined?0:x):[]);r.fts=fts}
 /* Zusammenführen: Listen mit ID werden pro Eintrag vereinigt, Löschungen über Grabsteine (S.del), alles andere übernimmt die neuere Seite */
-function mergeData(a,b){const aN=(a._ts||0)>=(b._ts||0),nw=aN?a:b,od=aN?b:a,r={...od,...nw},del={...(od.del||{})};
+function mergeData(a,b){const aN=(a._ts||0)>=(b._ts||0),nw=aN?a:b,od=aN?b:a,r=structuredClone({...od,...nw}),del={...(od.del||{})};mergeFields(r,a,b,aN);
 for(const k in (nw.del||{}))del[k]=Math.max(del[k]||0,nw.del[k]);const cut=Date.now()-60*864e5;for(const k in del)if(del[k]<cut)delete del[k];
 IDK.forEach(k=>{const m=new Map();(od[k]||[]).forEach(x=>m.set(x.id,x));(nw[k]||[]).forEach(x=>m.set(x.id,x));r[k]=[...m.values()].filter(x=>!del[x.id]).sort((x,y)=>x.id-y.id)});
 r.del=del;r.imp={...(od.imp||{}),...(nw.imp||{})};r._ts=Math.max(a._ts||0,b._ts||0);return r}
@@ -704,7 +721,7 @@ function syncGen(){const a=crypto.getRandomValues(new Uint8Array(20)),c='abcdefg
 async function syncConnect(){if(sbIn())return warn('Du bist mit einem Konto angemeldet. Melde dich zuerst ab, wenn du stattdessen einen Sync-Code nutzen willst.');const c=$('#sy-code').value.trim();
 if(!/^[a-hjkmnp-z2-9]{5}(-[a-hjkmnp-z2-9]{5}){3}$/.test(c))return warn('Der Code muss das Format xxxxx-xxxxx-xxxxx-xxxxx haben (Kleinbuchstaben und Ziffern). Am besten „Neuen Code erzeugen“.');
 if(!W)return warn('Trage zuerst unter Einstellungen bei „Schule und Unterrichtszeiten“ die Worker-Adresse ein.');S.sync.code=c;
-try{const rm=migStudy(await workerReq('GET'));if(rm){const k=await choose('In der Cloud liegen schon Daten','Willst du die Daten aus der Cloud auf dieses Gerät laden oder beides zusammenführen? Beim Zusammenführen geht nichts verloren.',[{label:'Abbrechen',cls:'g',key:0},{label:'Zusammenführen',cls:'g',key:2},{label:'Cloud-Daten laden',key:1}]);if(!k){S.sync.code='';return syncStat('')}if(k==1)loadCloud(rm);else S._ts=Date.now()}}
+try{const rm=migStudy(await workerReq('GET'));if(rm){const k=await choose('In der Cloud liegen schon Daten','Willst du die Daten aus der Cloud auf dieses Gerät laden oder beides zusammenführen? Beim Zusammenführen geht nichts verloren.',[{label:'Abbrechen',cls:'g',key:0},{label:'Zusammenführen',cls:'g',key:2},{label:'Cloud-Daten laden',key:1}]);if(!k){S.sync.code='';return syncStat('')}if(k==1)loadCloud(rm);else S._ts=Math.max(1,(rm._ts||2)-1)}}
 catch(e){S.sync.code='';return syncStat('Sync-Fehler: '+(e.message||'Netzwerk'))}
 lsSave();syncNow()}
 async function syncOff(){if(await ask('Sync trennen?','Der Sync mit Code wird auf diesem Gerät beendet. Die Daten bleiben hier erhalten.','Trennen')){S.sync.code='';lsSave();$('#sy-code').value='';syncStat('')}}
@@ -745,7 +762,7 @@ const b=S.sync.sb=S.sync.sb||{};if($('#ac-cfg').style.display!='none'){if(u)b.ur
 const redir=()=>/^https?:/i.test(location.protocol)?'?redirect_to='+encodeURIComponent(location.href.split('#')[0]):'';
 function loadCloud(rm){migStudy(rm);const lf=new Map(S.notes.filter(n=>n.file&&n.file.data).map(n=>[n.id,n.file])),sch=S.school;S={...structuredClone(DEF),...rm,sup:S.sup,cals:S.cals,sync:S.sync};if(!rm.school)S.school=sch;/* fehlt die Schuleinstellung in der Cloud, bleibt die des Geräts (samt Worker) */S.notes=S.notes.map(n=>{const f=lf.get(n.id);return n.file&&!n.file.data&&f&&f.name===n.file.name?{...n,file:f}:n});lastSnap=JSON.stringify(snap());fillSubjects();applySchool()}
 async function acFirstSync(){try{const rm=await syncReq('GET'),has=['todos','tests','notes','grades','cards','study'].some(k=>(S[k]||[]).length);
-if(rm){const k=has?await choose('In deinem Konto liegen schon Daten','Willst du die Konto-Daten auf dieses Gerät laden (lokale Daten werden ersetzt) oder beides zusammenführen? Beim Zusammenführen geht nichts verloren.',[{label:'Zusammenführen',cls:'g',key:2},{label:'Konto-Daten laden',key:1}]):1;if(k==1)loadCloud(rm);else S._ts=Date.now()}}
+if(rm){const k=has?await choose('In deinem Konto liegen schon Daten','Willst du die Konto-Daten auf dieses Gerät laden (lokale Daten werden ersetzt) oder beides zusammenführen? Beim Zusammenführen geht nichts verloren.',[{label:'Zusammenführen',cls:'g',key:2},{label:'Konto-Daten laden',key:1}]):1;if(k==1)loadCloud(rm);else S._ts=Math.max(1,(rm._ts||2)-1)}}
 catch(e){acMsg('Angemeldet, aber der Abgleich ist fehlgeschlagen: '+e.message,1);rAcct();return}
 lsSave();rAcct();render();syncNow()}
 const acCodeAsk=async()=>!S.sync.code||await ask('Sync-Code ersetzen?','Auf diesem Gerät ist ein Sync-Code aktiv. Er wird durch das Konto ersetzt.','Fortfahren');
