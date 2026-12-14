@@ -291,8 +291,10 @@ async function checkPlans(env) {
     const fresh = rows.filter(r => !prev.has(rowKey(r)));
     let sent = 0;
     for (const s of list) {
-      const codes = new Set((s.codes || []).map(c => String(c).toUpperCase()));
-      const mine = fresh.filter(r => codes.has(String(r.c).toUpperCase()));
+      // Abo-Einträge: "E3" (nur Modul) oder "E3|SCH" (Modul und Lehrer), damit gleichnamige Gruppen anderer Lehrer nicht melden
+      const want = (s.codes || []).map(c => { const [m, t] = String(c).toUpperCase().split('|'); return { m: m.trim(), t: (t || '').split(/[\/,;+\s]+/).filter(Boolean) }; });
+      const mine = fresh.filter(r => { const rc = String(r.c).toUpperCase(), rt = String(r.t || '').toUpperCase().split(/[\/,;+\s]+/).filter(Boolean);
+        return want.some(w => w.m === rc && (!w.t.length || !rt.length || w.t.some(x => rt.includes(x)))); });
       if (!mine.length) continue;
       try {
         const st = await sendPush(s.sub, message(mine), env);
@@ -388,7 +390,7 @@ export default {
       if (!j) return txt('kein JSON', 400);
       if (u.pathname === '/push/sub') {
         const sub = okSub(j.sub), url = okUrl(j.url);
-        const codes = Array.isArray(j.codes) ? [...new Set(j.codes.map(c => String(c).trim().slice(0, 20)).filter(Boolean))].slice(0, 60) : [];
+        const codes = Array.isArray(j.codes) ? [...new Set(j.codes.map(c => String(c).trim().slice(0, 40)).filter(Boolean))].slice(0, 60) : [];
         if (!sub || !url || !codes.length) return txt('ungültiges Abo', 400);
         await env.SYNC.put('p_' + await sha(sub.endpoint), JSON.stringify({ sub, codes, url: url.href, ts: Date.now() }));
         return txt('ok');

@@ -787,8 +787,10 @@ if(p.get('type')=='recovery'){auRec=true;gateUpdate();$('#ac-np').style.display=
 function rSet(){$('#me-name').value=S.me||'';thDraw();puDraw();rSchool();rSubj();rAcct();$('#sy-code').value=S.sync.code||'';syncStat();bkStat();aiFill();rDashCfg()}
 function resetSup(){S.sup={rows:[],ts:0};save();syncMsg='';render();fetchSup()}
 function setSync(m){if(!supOn()){const t='Supplierplan nicht eingerichtet. Adresse unter Einstellungen eintragen oder die Vorlage Abendgymnasium nutzen.';$('#sync').textContent=t;$('#sync2').textContent='';return}const old=S.sup.ts&&Date.now()-S.sup.ts>216e5?' – VERALTET, bitte aktualisieren':'',t=m||syncMsg||(S.sup.ts?`Supplierplan zuletzt geprüft: ${new Date(S.sup.ts).toLocaleString('de-AT',{weekday:'short',hour:'2-digit',minute:'2-digit'})} · ${S.sup.rows.length} Einträge · Quelle: ${S.sup.src||'alt/manuell'}${old}`:'Supplierplan noch nicht geladen');$('#sync').textContent=t;$('#sync2').textContent=t}
-const findChg=(date,eh,s)=>dUntil(date)<0?undefined:S.sup.rows.find(r=>r.d===date&&r.u.includes(eh)&&r.c.toUpperCase()===s.toUpperCase());
-function blocks(di,date){if(UNI())return uniBlocks(di,date);const out=[];for(let e=0;e<TM.length;e++){const l=S.tt[di][e];if(!l)continue;const c=findChg(date,e+1,l.s),k=l.s+(c?c.x+c.n+c.r:''),p=out[out.length-1];
+/* Lehrer abgleichen: gleiches Modulkürzel kann mehrere Gruppen haben (z. B. E3 bei FAB und E3 bei SCH). Fehlt ein Kürzel, zählt nur das Modul. */
+const tchSet=t=>String(t||'').toUpperCase().split(/[\/,;+\s]+/).filter(Boolean),tchOk=(a,b)=>{const x=tchSet(a),y=tchSet(b);return !x.length||!y.length||x.some(v=>y.includes(v))};
+const findChg=(date,eh,s,t)=>dUntil(date)<0?undefined:S.sup.rows.find(r=>r.d===date&&r.u.includes(eh)&&r.c.toUpperCase()===String(s).toUpperCase()&&tchOk(r.t,t));
+function blocks(di,date){if(UNI())return uniBlocks(di,date);const out=[];for(let e=0;e<TM.length;e++){const l=S.tt[di][e];if(!l)continue;const c=findChg(date,e+1,l.s,l.t),k=l.s+(c?c.x+c.n+c.r:''),p=out[out.length-1];
 if(p&&p.k===k&&p.to===e)p.to=e+1;else out.push({k,l,c,from:e+1,to:e+1})}return out}
 const blkHtml=b=>`<div class="blk ${b.c?(CH[b.c.x]||['','x'])[1]:''}"><div><b>${esc(b.l.s)}</b> <span class="dim">${esc(b.l.t)} · ${esc(b.c&&b.c.r?b.c.r:b.l.r)}</span>${b.c?`<div class="${b.c.x=='E'?'red':'yel'}" style="font-size:var(--fs-sm)">${esc(chTxt(b.c))}</div>`:''}</div><span class="dim" style="text-align:right">${b.st||TM[b.from-1][0]}–${b.en||TM[b.to-1][1]}${b.st?'':'<br>'+(b.from==b.to?b.from+'. EH':b.from+'.–'+b.to+'. EH')}</span></div>`;
 /* Stundenplan */
@@ -807,7 +809,7 @@ $('#wk-lbl').textContent=wkLabel(wd);$('#wk-now').disabled=wkOff==0;
 if(u)return rPlanUni(wd);
 if(!editMode&&narrow())return rPlanList(wd);
 let h=`<table class="tt ${editMode?'edit':''}"><tr><th style="width:80px" scope="col">EH</th>${wd.map((d,i)=>`<th scope="col" class="${iso(d)==t?'today':''}">${DS[i]}<br><small>${d.getDate()}.${d.getMonth()+1}.</small></th>`).join('')}</tr>`;
-for(let e=0;e<TM.length;e++){h+=`<tr><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f';
+for(let e=0;e<TM.length;e++){h+=`<tr><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s,l.t),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f';
 h+=`<td class="${cl}${editMode?' ed':''}" ${editMode?`onclick="editCell(${d},${e})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();editCell(${d},${e})}" tabindex="0" role="button" aria-label="${DN[d]}, ${e+1}. Einheit bearbeiten"`:''}>${l?`<b>${esc(l.s)}</b><small>${esc(l.t)} / ${esc(c&&c.r?c.r:l.r)}</small>${c?`<span class="tag">${esc(chTxt(c))}</span>`:''}`:(editMode?'+':'–')}</td>`}h+='</tr>';if(e<TM.length-1&&TM[e+1][0]>TM[e][1]){const a=[TM[e][1],TM[e+1][0]];h+=`<tr><td colspan="6" class="dim" style="padding:3px">Pause ${a[0]}–${a[1]}</td></tr>`}}
 $('#tt').innerHTML=h+'</table>';}
 /* Schmale Bildschirme: Tagesliste statt Tabelle, Änderungen ausgeschrieben */
@@ -1295,7 +1297,7 @@ el.innerHTML=t+`<details style="margin-top:10px"><summary class="dim" style="cur
 /* ===== Push bei Änderungen im Supplierplan =====
    Der Worker prüft den Plan regelmäßig und schickt eine Meldung, wenn für eines der übermittelten Fachkürzel etwas Neues auftaucht. */
 const puOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&(location.protocol=='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
-const puCodes=()=>[...new Set(S.tt.flat().filter(Boolean).map(l=>String(l.s).trim().toUpperCase()).filter(Boolean))].sort();
+const puCodes=()=>[...new Set(S.tt.flat().filter(Boolean).map(l=>{const c=String(l.s).trim().toUpperCase(),t=tchSet(l.t).join('/');return c&&(t?c+'|'+t:c)}).filter(Boolean))].sort();
 const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
 async function puSub(){try{const reg=await navigator.serviceWorker.getRegistration();return reg&&await reg.pushManager.getSubscription()}catch(e){return null}}
 async function puPost(path,body){const r=await fetch(W+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});if(r.status==404)throw new Error('Der Worker kennt die Push-Funktion noch nicht. Bitte die neue worker.js einspielen.');if(r.status==503)throw new Error(await r.text()||'Push ist im Worker nicht eingerichtet.');if(!r.ok)throw new Error('Worker antwortet mit HTTP '+r.status);return r}
