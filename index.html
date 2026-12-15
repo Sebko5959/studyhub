@@ -103,7 +103,7 @@ input[type=range]{padding:0;height:28px;accent-color:var(--acc);background:none;
 .wk .col{height:64px;display:flex;align-items:flex-end;background:var(--side);border-radius:5px;overflow:hidden;margin-bottom:3px}
 .wk .col i{display:block;width:100%;background:var(--acc);min-height:0}
 .wk .now{color:var(--tx);font-weight:700}.wk .now .col{outline:1px solid var(--acc)}
-.stk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.stk .n{font-size:2.6rem;font-weight:700;color:var(--yel);line-height:1}
+.stk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.stk .n{font-size:var(--fs-3xl);font-weight:700;color:var(--yel);line-height:1}
 #wel-dlg{width:min(520px,94vw);text-align:center}
 #tour-dlg{width:min(560px,94vw)}
 /* Wochen-Umschaltung im Stundenplan */
@@ -142,12 +142,12 @@ body{font-family:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe
 h1,h2,h3,.big,.stk .n,.disp{font-family:inherit}
 h1{font-size:clamp(1.75rem,2.4vw + 1rem,2.5rem);font-weight:700;letter-spacing:-.015em;line-height:1.1;margin-bottom:22px}
 h3{font-weight:650;letter-spacing:-.01em;color:var(--head)}
-.card h3{font-size:1.02rem}
+.card h3{font-size:var(--fs-lg)}
 main{padding:30px clamp(14px,3vw,40px)}
 main>section{max-width:1320px}
 /* Navigation: Lampe als Markenzeichen, aktiver Bereich mit Lichtkante */
 nav{padding:20px 12px;gap:2px}
-nav h2{display:flex;align-items:center;gap:10px;color:var(--head);font-size:1.15rem;letter-spacing:-.01em;border-bottom:0;padding:2px 10px 18px}
+nav h2{display:flex;align-items:center;gap:10px;color:var(--head);font-size:var(--fs-lg);letter-spacing:-.01em;border-bottom:0;padding:2px 10px 18px}
 nav h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--glow),0 0 18px 4px var(--glow);flex:none}
 nav button,nav a{border-radius:10px;padding:9px 12px;transition:background .15s,color .15s}
 nav button:hover,nav a:hover{background:var(--hov);color:var(--head)}
@@ -212,17 +212,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .hgauge i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:7px;transition:width .3s}
 .hgauge.low i{background:var(--red)}
 .hgauge u{position:absolute;top:0;bottom:0;width:2px;background:var(--head);opacity:.6}
-.hnum{font-size:2.6rem;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
+.hnum{font-size:var(--fs-3xl);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
 /* Matura */
 .cnt{display:flex;gap:14px;align-items:center;background:var(--side);border-radius:12px;padding:12px 14px;margin-bottom:8px}
-.cnt .n{font-size:2rem;font-weight:700;color:var(--acc);min-width:3.2rem;text-align:right;line-height:1;font-variant-numeric:tabular-nums}
+.cnt .n{font-size:var(--fs-2xl);font-weight:700;color:var(--acc);min-width:3.2rem;text-align:right;line-height:1;font-variant-numeric:tabular-nums}
 .tp{display:flex;align-items:center;gap:10px;background:var(--side);border-radius:10px;padding:9px 11px;margin-bottom:6px}
 .tp .nm{flex:1;min-width:0;overflow-wrap:anywhere}
 .tp .st{border:0;border-radius:999px;padding:4px 10px;font-size:var(--fs-xs);font-weight:700;cursor:pointer;flex:none}
 .st0{background:var(--hov);color:var(--dim)}.st1{background:var(--cs);color:var(--yel)}.st2{background:color-mix(in srgb,var(--grn) 22%,var(--card));color:var(--grn)}
 .draw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .draw>div{border:1px solid var(--acc);border-radius:14px;padding:16px;background:var(--side)}
-.draw b{font-size:1.1rem;color:var(--head)}
+.draw b{font-size:var(--fs-lg);color:var(--head)}
 .hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:8px}
 .hm div{border-radius:9px;padding:9px 8px;background:var(--side);font-size:var(--fs-xs);color:var(--dim);border:1px solid transparent}
 .hm div b{display:block;font-size:var(--fs-md);color:var(--head)}
@@ -232,7 +232,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .fc-stage{perspective:1200px;margin:6px 0 14px}
 .fc-card{position:relative;min-height:230px;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1);cursor:pointer}
 .fc-card.flip{transform:rotateY(180deg)}
-.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--bd);background:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:1.3rem;line-height:1.4;white-space:pre-wrap;overflow:auto}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--bd);background:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:var(--fs-xl);line-height:1.4;white-space:pre-wrap;overflow:auto}
 .fc-face.bk{transform:rotateY(180deg);border-color:var(--acc)}
 .fc-face small{position:absolute;top:12px;left:16px;font-size:var(--fs-xs);color:var(--mute)}
 .fc-rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -270,8 +270,36 @@ li.it.tst .acts{grid-column:1/-1;margin:2px 0 0}
 @media(min-width:761px) and (max-width:1100px){.tt{min-width:0}.tt th,.tt td{font-size:var(--fs-xs);padding:6px 3px}}
 /* iPhone zoomt bei Feldern unter 16px beim Antippen hinein */
 @media(max-width:760px){input,select,textarea{font-size:16px}}
-@media(max-width:760px){nav h2{display:none}nav button.on{box-shadow:inset 0 2px 0 var(--acc)}.eve{padding:16px}.eve-trk{height:64px}.draw{grid-template-columns:1fr}.fc-rate{grid-template-columns:1fr 1fr}#cp-open{display:none}.fc-face{font-size:1.1rem}}
+@media(max-width:760px){nav h2{display:none}nav button.on{box-shadow:inset 0 2px 0 var(--acc)}.eve{padding:16px}.eve-trk{height:64px}.draw{grid-template-columns:1fr}.fc-rate{grid-template-columns:1fr 1fr}#cp-open{display:none}.fc-face{font-size:var(--fs-lg)}}
 @media (prefers-reduced-motion:reduce){.fc-card{transition:none}}
+
+/* ===== Typo- und Abstandsskala (eine Quelle für alle Bereiche) =====
+   Schrift: 12 Meta · 13 Nebentext · 15 Text · 17 Kartentitel · 22 Zwischengröße · 28 / 36 Seitentitel und Kennzahlen
+   Abstand: 4 · 8 · 12 · 16 · 24 · 32 — innerhalb von Elementen klein, zwischen Karten mittel, Seitenränder groß */
+:root{--fs-xs:.75rem;--fs-sm:.8125rem;--fs-md:.9375rem;--fs-lg:1.0625rem;--fs-xl:1.375rem;--fs-2xl:1.75rem;--fs-3xl:2.25rem;
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--gap:var(--sp-4);--gap-s:var(--sp-2);--pad:var(--sp-5)}
+body{font-size:var(--fs-md);line-height:1.5}
+main{padding:var(--sp-6) clamp(16px,3vw,40px)}
+h1{font-size:var(--fs-3xl);line-height:1.1;margin-bottom:var(--sp-5)}
+h3,.card h3{font-size:var(--fs-lg);line-height:1.3;font-weight:700;margin-bottom:var(--sp-4)}
+h4{font-size:var(--fs-sm)}
+.card{padding:var(--pad);margin-bottom:var(--gap)}
+.grid{gap:var(--gap);margin-bottom:var(--gap)}
+.card p{line-height:1.5}
+.lbl{font-size:var(--fs-sm);margin:0 0 6px}
+input,select,textarea{margin-bottom:var(--sp-3)}
+.row{gap:var(--sp-2)}
+li.it,.blk,.ex,.sa-r{padding:var(--sp-3) 14px;margin-bottom:var(--sp-2)}
+.btn{font-size:var(--fs-md)}.btn.s{font-size:var(--fs-sm);padding:5px 10px}
+.dim{font-size:var(--fs-sm)}.bd,.kb,kbd{font-size:var(--fs-xs)}
+.hnum,.big,.stk .n{font-size:var(--fs-3xl);line-height:1}
+.cnt .n{font-size:var(--fs-2xl)}
+.eve-top .disp{font-size:var(--fs-xl)}
+nav h2{font-size:var(--fs-lg)}
+/* Felder mit Beschriftung in einer Reihe: Felder unten bündig, auch wenn eine Beschriftung zweizeilig ist */
+.row>div:has(>.lbl){display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch}
+.eve-l b,.eve-l span{line-height:1.25}
+@media(max-width:760px){:root{--pad:var(--sp-4)}.eve-trk{height:70px}.eve-l{top:10px;bottom:10px;padding:5px 7px}main{padding:var(--sp-5) var(--sp-4)}h1{font-size:var(--fs-2xl);margin-bottom:var(--sp-4)}.hnum,.big,.stk .n{font-size:var(--fs-2xl)}}
 </style></head><body>
 <div id="auth" role="dialog" aria-modal="true" aria-label="Anmeldung"><div class="box">
 <h1 id="au-name">Schul-Hub</h1><p class="sub" id="au-sub">Melde dich an, um deine Daten auf allen Geräten zu haben.</p>
@@ -398,7 +426,7 @@ li.it.tst .acts{grid-column:1/-1;margin:2px 0 0}
 <div class="grid">
 <div class="card"><h3>1 · Worum geht's?</h3>
 <label class="lbl" for="a-subj">Fach</label><select id="a-subj" class="ss" onchange="genPrompt()"></select>
-<label class="lbl" for="a-topic">Thema</label><input id="a-topic" placeholder="z. B. JOINs in SQL" oninput="genPrompt()">
+<label class="lbl" for="a-topic">Thema</label><input id="a-topic" placeholder="z. B. Lineare Funktionen" oninput="genPrompt()">
 <label class="lbl" for="a-type">Was soll die KI machen?</label><select id="a-type" onchange="genPrompt()"><option value="ex">Übungsaufgaben mit Lösung</option><option value="exp">Einfach erklärt</option><option value="sum">Zusammenfassung &amp; Kontrollfragen</option><option value="quiz">Probetest</option><option value="plan">Lernplan bis zum Test</option><option value="cards">Karteikarten (für Knowt)</option><option value="tutor">Mich abfragen (Tutor-Modus)</option><option value="hint">Hilfe bei einer Aufgabe (nur Hinweise)</option><option value="check">Meine Lösung prüfen</option></select>
 <span class="lbl">Schnell übernehmen</span>
 <div class="row"><button class="btn g" onclick="nextTestPrompt()">Nächster Test</button><select id="a-todo" onchange="aiFromTodo(this.value)"></select><select id="a-note" onchange="aiFromNote(this.value)"></select></div>
@@ -412,7 +440,7 @@ li.it.tst .acts{grid-column:1/-1;margin:2px 0 0}
 <label class="lbl" for="a-link" style="margin-top:10px">Link zum Material (optional)</label><input id="a-link" placeholder="https://… (Artikel, Skript, Aufgabenblatt)" oninput="genPrompt()">
 <label class="lbl" for="a-mat">Eingefügter Text: Aufgabentext, Material oder deine Lösung (optional)</label><textarea id="a-mat" placeholder="Hier Text, Aufgabenstellung oder deine Lösung einfügen" oninput="genPrompt()" style="min-height:110px"></textarea>
 <p class="dim" style="margin-bottom:10px">Link und Text lassen sich kombinieren. Kann die KI den Link nicht öffnen, sagt sie das und stützt sich auf deinen Text.</p>
-<label class="lbl" for="a-tried">Was habe ich schon versucht, wo hänge ich? (optional)</label><textarea id="a-tried" placeholder="z. B. Ich habe LEFT JOIN und INNER JOIN verwechselt" oninput="genPrompt()" style="min-height:70px"></textarea></div></div>
+<label class="lbl" for="a-tried">Was habe ich schon versucht, wo hänge ich? (optional)</label><textarea id="a-tried" placeholder="z. B. Ich weiß nicht, welche Formel ich hier nehmen muss" oninput="genPrompt()" style="min-height:70px"></textarea></div></div>
 <div class="card"><h3>3 · Dein Prompt</h3><textarea id="a-out" oninput="aiCount()" style="min-height:220px"></textarea>
 <p class="dim" style="margin-bottom:10px"><span id="a-cnt"></span> · Wenn du oben etwas änderst, wird der Text neu erzeugt.</p>
 <div class="row"><button class="btn" onclick="copyPrompt()">Kopieren</button><button class="btn g" onclick="copyPrompt('https://copilot.microsoft.com/')">Kopieren &amp; Copilot</button><button class="btn g" onclick="copyPrompt('https://chatgpt.com/')">Kopieren &amp; ChatGPT</button><button class="btn g" onclick="copyPrompt('https://claude.ai/new')">Kopieren &amp; Claude</button><button class="btn g" onclick="copyPrompt('https://gemini.google.com/app')">Kopieren &amp; Gemini</button></div>
@@ -448,11 +476,11 @@ li.it.tst .acts{grid-column:1/-1;margin:2px 0 0}
 <div class="grid">
 <div class="card" id="fc-main"></div>
 <div class="card"><h3>Karten hinzufügen</h3>
-<input id="fc-f" placeholder="Vorderseite (z. B. la boulangerie)"><textarea id="fc-b" placeholder="Rückseite (z. B. die Bäckerei)" style="min-height:60px"></textarea>
+<input id="fc-f" placeholder="Vorderseite (Begriff oder Frage)"><textarea id="fc-b" placeholder="Rückseite (Erklärung oder Antwort)" style="min-height:60px"></textarea>
 <div class="row"><button class="btn" onclick="fcAdd()">Karte speichern</button><button class="btn g" onclick="fcNewDeck()">Neuer Stapel</button></div>
 <details style="margin-top:12px"><summary class="dim" style="cursor:pointer">Viele Karten auf einmal (z. B. aus Knowt oder Quizlet)</summary>
 <p class="dim" style="margin:8px 0;line-height:1.5">Eine Karte pro Zeile. Vorder- und Rückseite mit Tabulator, Strichpunkt oder „ - “ trennen.</p>
-<textarea id="fc-imp" placeholder="la boulangerie;die Bäckerei&#10;le boucher;der Fleischer"></textarea><button class="btn g" onclick="fcImport()">Importieren</button></details>
+<textarea id="fc-imp" placeholder="Begriff;Erklärung&#10;Frage;Antwort"></textarea><button class="btn g" onclick="fcImport()">Importieren</button></details>
 <div class="row" style="margin-top:12px"><button class="btn g" onclick="fcShare()">Stapel per Link teilen</button><button class="btn g" onclick="fcList()">Alle Karten des Stapels</button><button class="btn r" onclick="fcDelDeck()">Stapel löschen</button></div>
 <div id="fc-all"></div></div></div></section>
 
@@ -476,7 +504,7 @@ li.it.tst .acts{grid-column:1/-1;margin:2px 0 0}
 <p class="dim" style="margin-bottom:14px;line-height:1.5">Das Auslesen klappt, wenn dort eine Tabelle mit Datum, Einheiten, Fach und Art der Änderung (Entfall, Supplierung, Raumänderung) steht. Ohne Adresse werden Supplierplan-Anzeigen ausgeblendet.</p></div>
 <label class="lbl" for="sch-wk">Worker-Adresse (optional)</label><input id="sch-wk" placeholder="https://…workers.dev" onchange="schSet('worker',this.value)">
 <p class="dim" style="line-height:1.5">Für Kalender-Links per Webadresse und für den Sync mit Code wird ein eigener kostenloser Cloudflare-Worker gebraucht. Ohne Adresse läuft alles andere, Kalender kommen dann per .ics-Datei.</p></div>
-<div class="card"><h3>Fächer / Module</h3><ul id="subjs"></ul><div class="row"><input id="s-new" placeholder="z. B. PH2g"><button class="btn" onclick="addName('subjects','s-new')">Hinzufügen</button></div></div>
+<div class="card"><h3>Fächer / Module</h3><ul id="subjs"></ul><div class="row"><input id="s-new" placeholder="z. B. Physik"><button class="btn" onclick="addName('subjects','s-new')">Hinzufügen</button></div></div>
 <div class="card"><h3>Kategorien (für To-Dos)</h3><ul id="cats"></ul><div class="row"><input id="c-new" placeholder="z. B. Sport"><button class="btn" onclick="addName('cats','c-new')">Hinzufügen</button></div></div>
 <div class="card"><h3>Konto und Sync</h3><p class="dim" id="sy-st" style="margin-bottom:10px"></p>
 <form id="ac-out" onsubmit="event.preventDefault();acLogin()"><label class="lbl" for="ac-mail">E-Mail</label><input id="ac-mail" type="email" autocomplete="username" placeholder="name@beispiel.at">
@@ -488,7 +516,7 @@ li.it.tst .acts{grid-column:1/-1;margin:2px 0 0}
 <p class="dim" style="margin-top:8px;line-height:1.5">Mit deinem Konto bleiben To-Dos, Tests, Noten, Zusammenfassungen und Einstellungen auf allen Geräten gleich. Änderungen von mehreren Geräten werden pro Eintrag zusammengeführt. Hochgeladene Dateien bleiben auf dem jeweiligen Gerät. Supplierplan und Kalender-Links gelten pro Gerät.</p>
 <details id="ac-cfg" style="margin-top:12px"><summary class="dim" style="cursor:pointer">Einrichtung (einmalig, für den Betreiber)</summary>
 <ol class="dim" style="margin:10px 0 10px 18px;line-height:1.6"><li>Auf supabase.com ein kostenloses Projekt anlegen.</li><li>Im Projekt unter „SQL Editor“ das folgende SQL ausführen.</li><li>Unter „Project Settings“ die Project URL und den öffentlichen Schlüssel (anon oder publishable key) kopieren und unten eintragen. Den geheimen service_role Schlüssel niemals eintragen.</li><li>Unter „Authentication“ und „URL Configuration“ die Adresse eintragen, unter der der Hub liegt (Site URL). Ohne sie führen die Links in den Mails ins Leere. Wer keine Bestätigungsmail will, schaltet unter „Sign In / Providers“ bei E-Mail „Confirm email“ aus.</li></ol>
-<pre id="ac-sql" style="white-space:pre-wrap;font-size:.8rem;background:var(--side);padding:10px;border-radius:8px;margin-bottom:10px">create table if not exists public.hub_data (
+<pre id="ac-sql" style="white-space:pre-wrap;font-size:var(--fs-sm);background:var(--side);padding:10px;border-radius:8px;margin-bottom:10px">create table if not exists public.hub_data (
   user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
   data jsonb not null,
   updated_at timestamptz not null default now()
@@ -568,7 +596,7 @@ const SAD=()=>[{id:'e-ob',name:'Englisch Oberstufe',ns:[90,80,70,60],gmin:50,are
 const LKD=()=>[
 [5,'Knowt (Karteikarten)','https://knowt.com','Lernen'],[6,'Khan Academy','https://de.khanacademy.org','Lernen'],[7,'GeoGebra','https://www.geogebra.org','Lernen'],[8,'Wolfram Alpha','https://www.wolframalpha.com','Lernen'],[9,'Wikipedia','https://de.wikipedia.org','Lernen'],
 [10,'DeepL Übersetzer','https://www.deepl.com/translator','Sprachen'],[11,'dict.cc','https://www.dict.cc','Sprachen'],[12,'Linguee','https://www.linguee.de','Sprachen'],[13,'Duden','https://www.duden.de','Sprachen'],[14,'Cambridge Dictionary','https://dictionary.cambridge.org','Sprachen'],[15,'BBC Learning English','https://www.bbc.co.uk/learningenglish','Sprachen'],[16,'TV5Monde Français','https://apprendre.tv5monde.com/fr','Sprachen'],
-[17,'SQLBolt','https://sqlbolt.com','Informatik'],[18,'W3Schools SQL','https://www.w3schools.com/sql','Informatik'],
+[17,'Serlo (Erklärungen und Übungen)','https://de.serlo.org','Lernen'],[18,'Studyflix (Lernvideos)','https://studyflix.de','Lernen'],
 [19,'Claude','https://claude.ai','KI'],[20,'ChatGPT','https://chatgpt.com','KI'],[21,'Copilot','https://copilot.microsoft.com','KI'],[22,'Gemini','https://gemini.google.com','KI'],[23,'Prompt-Master (Prompt-Vorlagen)','https://github.com/nidhinjs/prompt-master','KI']].map(([id,name,url,cat])=>({id,name,url,cat}));
 const DEF={cats:['Haushalt','Arbeit','Privat','Einkaufen','Sonstiges'],subjects:['GWB2f','GPB2','D5f','E3','INF3f','F4','M6'],
 tt:[[0,0,L('E3','SCH','301'),L('E3','SCH','301'),L('M6','EIB','205'),L('M6','EIB','205')],
@@ -1366,6 +1394,7 @@ function render(){const v=$('.view.on').id;({dash:rDash,plan:rPlan,todo:rTodos,t
 /* ===================== Erweiterungen Dezember 2026 ===================== */
 let _u2=0;const uid2=()=>{_u2=Math.max(_u2+1,uid());return _u2};
 ['mods','mtop','pool','fc'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+if(!(S.imp&&S.imp.lk2)){const nl=Object.fromEntries(LKD().filter(l=>l.id==17||l.id==18).map(l=>[l.id,l]));let ch=false;S.links=(S.links||[]).map(l=>(l.id==17&&/sqlbolt\.com/.test(l.url))||(l.id==18&&/w3schools\.com\/sql/.test(l.url))?(ch=true,{...nl[l.id]}):l);S.imp=S.imp||{};S.imp.lk2=1;if(ch)setTimeout(save,0)}
 if(!S.fcLog||typeof S.fcLog!='object')S.fcLog={};
 /* ---------- Semester ---------- */
 const semOf=d=>{const y=d.getFullYear(),m=d.getMonth()+1;return m>=9?`WS ${y}/${String((y+1)%100).padStart(2,'0')}`:m<=1?`WS ${y-1}/${String(y%100).padStart(2,'0')}`:`SS ${y}`};
@@ -1436,7 +1465,7 @@ function fcQNext(){const a=fcIn(FC.deck),c=a[Math.floor(Math.random()*a.length)]
 function fcQPick(i){if(!FC.quiz||FC.quiz.pick!=null)return;FC.quiz.pick=i;if(FC.quiz.o[i].id==FC.quiz.c.id)FC.done++;rFc()}
 function rFc(){const ds=fcDecks(),d=fcDeck(),T0=iso(today0());
 $('#fc-decks').innerHTML=ds.map(x=>{const a=fcIn(x),n=a.filter(fcDue).length;return`<button type="button" class="${x==d?'on':''}" onclick="fcPick(this.dataset.d)" data-d="${esc(x)}"><b>${esc(x)}</b><small>${a.length} Karten · ${n} fällig</small></button>`}).join('');
-const el=$('#fc-main');if(!d){el.innerHTML='<h3>Noch keine Karten</h3><p class="dim" style="line-height:1.5">Leg rechts einen Stapel an, zum Beispiel „Französisch Unité 5“, und füge Karten hinzu. Fällige Karten erscheinen hier, und das System merkt sich, welche du schon gut kannst.</p>';return}
+const el=$('#fc-main');if(!d){el.innerHTML='<h3>Noch keine Karten</h3><p class="dim" style="line-height:1.5">Leg rechts einen Stapel an, zum Beispiel „Englisch Vokabeln“, und füge Karten hinzu. Fällige Karten erscheinen hier, und das System merkt sich, welche du schon gut kannst.</p>';return}
 if(FC.mode=='quiz'&&FC.quiz){const z=FC.quiz;el.innerHTML=`<div class="qs-h"><h3>Quiz · ${esc(d)}</h3><span class="dim">${FC.done} richtig</span><button class="btn s g" onclick="FC.mode='learn';FC.quiz=null;rFc()">Beenden</button></div><div class="fc-face" style="position:relative;min-height:130px;margin-bottom:12px">${esc(z.c.f)}</div>${z.o.map((o,i)=>`<button class="fc-opt ${z.pick==null?'':o.id==z.c.id?'ok':i==z.pick?'no':''}" onclick="fcQPick(${i})">${esc(o.b)}</button>`).join('')}${z.pick!=null?'<button class="btn" onclick="fcQNext()">Nächste Frage</button>':''}<p class="kb">Tasten 1 bis 4 wählen eine Antwort, Enter geht weiter.</p>`;return}
 const cur=FC.q.length?S.fc.find(x=>x.id==FC.q[0]):null;if(cur){const prev=[0,1,2,3].map(q=>ivTxt(fcIv(cur,q)));
 el.innerHTML=`<div class="qs-h"><h3>${esc(d)}</h3><span class="dim">noch ${FC.q.length} · ${FC.done} geschafft</span><button class="btn s g" onclick="FC.q=[];rFc()">Pause</button></div>
@@ -1449,7 +1478,7 @@ el.innerHTML=`<h3>${esc(d)}</h3>${FC.done?`<p class="grn" style="margin-bottom:1
 <p class="dim" style="margin-bottom:14px">${a.length} Karten im Stapel, ${learned} langfristig gelernt, ${rev7} Wiederholungen in den letzten 7 Tagen.</p>
 <div class="row"><button class="btn" onclick="fcStart()" ${due?'':'disabled'}>${due?'Jetzt lernen':'Für heute alles wiederholt'}</button><button class="btn g" onclick="fcQuiz()">Quiz-Modus</button></div>`}
 function fcAdd(){let d=fcDeck();const f=$('#fc-f').value.trim(),b=$('#fc-b').value.trim();if(!f||!b)return warn('Bitte Vorder- und Rückseite ausfüllen.');if(!d){d='Mein Stapel';FC.deck=d}S.fc.push({id:uid2(),deck:d,f,b});$('#fc-f').value=$('#fc-b').value='';save();rFc();$('#fc-f').focus()}
-async function fcNewDeck(){const v=await form('Neuer Stapel',[{label:'Name',placeholder:'z. B. Französisch Unité 5'}],'Anlegen');if(!v||!v[0].trim())return;FC.pend=FC.deck=v[0].trim();FC.q=[];FC.mode='learn';rFc();$('#fc-f').focus()}
+async function fcNewDeck(){const v=await form('Neuer Stapel',[{label:'Name',placeholder:'z. B. Englisch Vokabeln oder Biologie Zelle'}],'Anlegen');if(!v||!v[0].trim())return;FC.pend=FC.deck=v[0].trim();FC.q=[];FC.mode='learn';rFc();$('#fc-f').focus()}
 const fcSplit=l=>{let p=l.split('\t');if(p.length<2)p=l.split(';');if(p.length<2)p=l.split(/\s[-–]\s/);if(p.length<2)return null;return[p[0].trim(),p.slice(1).join(' ').trim()]};
 function fcImport(){const d=fcDeck()||'Mein Stapel';FC.deck=d;let n=0;$('#fc-imp').value.split(/\r?\n/).forEach(l=>{const p=fcSplit(l);if(p&&p[0]&&p[1]){S.fc.push({id:uid2(),deck:d,f:p[0],b:p[1]});n++}});if(!n)return warn('Keine Karte erkannt. Trenne Vorder- und Rückseite mit Tabulator oder Strichpunkt.');$('#fc-imp').value='';save();rFc();toast(n+' Karten importiert.')}
 const fcEnc=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),fcDec=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
@@ -1496,9 +1525,9 @@ const mn=(a,b)=>S.study.filter(x=>x.d>=a&&x.d<b).reduce((t,x)=>t+(+x.m||0),0),cu
 cards=Object.entries(S.fcLog||{}).filter(([k])=>k>=ms).reduce((t,[,v])=>t+v,0),nx=S.tests.filter(t=>dUntil(t.date)>=0&&t.date<=iso(ne)).sort((a,b)=>a.date.localeCompare(b.date)),pool=S.pool.filter(p=>p.d>=ms).length,
 h=x=>x>=60?Math.floor(x/60)+' Std. '+(x%60?x%60+' Min.':''):x+' Min.',dif=cur-prev;
 el.innerHTML=`<div class="board" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
-<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Gelernt</span><div class="hnum" style="font-size:1.7rem">${h(cur)}</div><span class="${dif>=0?'grn':'yel'}" style="font-size:var(--fs-xs)">${prev||cur?(dif>=0?'+':'−')+h(Math.abs(dif))+' zur Vorwoche':'noch nichts'}</span></div>
-<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Erledigt</span><div class="hnum" style="font-size:1.7rem">${dn}</div><span class="dim" style="font-size:var(--fs-xs)">To-Dos diese Woche</span></div>
-<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Wiederholt</span><div class="hnum" style="font-size:1.7rem">${cards}</div><span class="dim" style="font-size:var(--fs-xs)">Karteikarten${pool?', '+pool+' Poolaufgaben':''}</span></div></div>
+<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Gelernt</span><div class="hnum" style="font-size:var(--fs-2xl)">${h(cur)}</div><span class="${dif>=0?'grn':'yel'}" style="font-size:var(--fs-xs)">${prev||cur?(dif>=0?'+':'−')+h(Math.abs(dif))+' zur Vorwoche':'noch nichts'}</span></div>
+<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Erledigt</span><div class="hnum" style="font-size:var(--fs-2xl)">${dn}</div><span class="dim" style="font-size:var(--fs-xs)">To-Dos diese Woche</span></div>
+<div class="bcol" style="min-height:0"><span class="dim" style="font-size:var(--fs-xs)">Wiederholt</span><div class="hnum" style="font-size:var(--fs-2xl)">${cards}</div><span class="dim" style="font-size:var(--fs-xs)">Karteikarten${pool?', '+pool+' Poolaufgaben':''}</span></div></div>
 <p class="dim" style="margin-top:12px;font-size:var(--fs-sm)">${nx.length?'Bis Ende nächster Woche: '+nx.slice(0,4).map(t=>`<b style="color:var(--head)">${esc(t.type)} ${esc(t.subj)}</b> ${dTxt(t.date)}`).join(', '):'In den nächsten zwei Wochen stehen keine Prüfungen an.'}</p>`}
 /* ---------- Abendstreifen auf der Startseite ---------- */
 function eveDraw(){const el=$('#eve');if(!el)return;const n=new Date(),wd=(n.getDay()+6)%7,tm=s=>{const p=String(s).split(':');return +p[0]*60+ +p[1]},mins=n.getHours()*60+n.getMinutes();
