@@ -298,6 +298,13 @@ li.it,.blk,.ex,.sa-r{padding:var(--sp-3) 14px;margin-bottom:var(--sp-2)}
 .cnt .n{font-size:var(--fs-2xl)}
 .eve-top .disp{font-size:var(--fs-xl)}
 nav h2{font-size:var(--fs-lg)}
+/* Datei in Zusammenfassungen: Name als Nebentext, Aktionen als eigene Knopfreihe mit Abstand */
+.nt-file{display:flex;flex-direction:column;gap:6px;margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--bd)}
+.nt-fn{font-size:var(--fs-sm);color:var(--dim);overflow-wrap:anywhere}.nt-fn::before{content:'Datei: ';color:var(--mute)}
+.nt-fa{display:flex;flex-wrap:wrap;gap:6px}
+/* mehrzeilige Einträge: Knöpfe oben an der ersten Zeile statt in der Mitte */
+li.it{align-items:flex-start}li.it>input[type=checkbox]{margin-top:3px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
 /* Felder mit Beschriftung in einer Reihe: Felder unten bündig, auch wenn eine Beschriftung zweizeilig ist */
 .row>div:has(>.lbl){display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch}
 .eve-l b,.eve-l span{line-height:1.25}
@@ -936,7 +943,7 @@ if(!f)return done(null);if(f.size>1.5e6)return warn('Datei ist größer als 1,5 
 function cancelNote(){E.note=null;$('#n-title').value=$('#n-text').value=$('#n-file').value='';$('#n-btn').textContent='Speichern';$('#n-cancel').style.display='none';$('#n-h').textContent='Neu ablegen';render()}
 function editNote(id){const n=S.notes.find(x=>x.id==id);E.note=id;$('#n-title').value=n.title;setSel($('#n-subj'),n.subj);$('#n-text').value=n.text||'';$('#n-file').value='';$('#n-btn').textContent='Änderung speichern';$('#n-cancel').style.display='';$('#n-h').textContent='Zusammenfassung bearbeiten (neue Datei wählen = ersetzen)';$('main').scrollTop=0}
 function rNotes(){const q=$('#n-q').value.toLowerCase(),sj=$('#n-f').value;
-$('#notes').innerHTML=S.notes.filter(n=>(!sj||n.subj==sj)&&(n.title+n.text+n.subj).toLowerCase().includes(q)).reverse().map(n=>`<li class="it"><div><b>${esc(n.title)}</b> <span class="bd">${esc(n.subj)}</span>${n.text?`<details><summary class="dim">Text anzeigen</summary><div style="white-space:pre-wrap;margin-top:6px">${esc(n.text)}</div></details>`:''}${n.file?(n.file.data?`<br><b>${esc(n.file.name)}</b> ${bt('viewNote('+n.id+')','Ansehen','a')} <a style="color:var(--acc);font-size:var(--fs-sm)" href="${n.file.data}" download="${esc(n.file.name)}">Herunterladen</a> ${bt('rmFile('+n.id+')','Datei entfernen')}`:`<br><span class="dim">${esc(n.file.name)} – Datei liegt nur auf dem Gerät, auf dem sie hochgeladen wurde</span> ${bt('rmFile('+n.id+')','Verweis entfernen')}`):''}</div><div class="acts">${bt('editNote('+n.id+')','Bearbeiten')}${bt('delNote('+n.id+')','Löschen','r')}</div></li>`).join('')||'<p class="dim">Nichts gefunden.</p>'}
+$('#notes').innerHTML=S.notes.filter(n=>(!sj||n.subj==sj)&&(n.title+n.text+n.subj).toLowerCase().includes(q)).reverse().map(n=>`<li class="it"><div><b>${esc(n.title)}</b> <span class="bd">${esc(n.subj)}</span>${n.text?`<details><summary class="dim">Text anzeigen</summary><div style="white-space:pre-wrap;margin-top:6px">${esc(n.text)}</div></details>`:''}${n.file?(n.file.data?`<div class="nt-file"><span class="nt-fn">${esc(n.file.name)}</span><div class="nt-fa">${bt('viewNote('+n.id+')','Ansehen','g')}<a class="btn s g" href="${n.file.data}" download="${esc(n.file.name)}">Herunterladen</a>${bt('rmFile('+n.id+')','Datei entfernen','r')}</div></div>`:`<div class="nt-file"><span class="nt-fn">${esc(n.file.name)}</span><span class="dim">Die Datei liegt nur auf dem Gerät, auf dem sie hochgeladen wurde.</span><div class="nt-fa">${bt('rmFile('+n.id+')','Verweis entfernen','r')}</div></div>`):''}</div><div class="acts">${bt('editNote('+n.id+')','Bearbeiten')}${bt('delNote('+n.id+')','Löschen','r')}</div></li>`).join('')||'<p class="dim">Nichts gefunden.</p>'}
 const delNote=id=>{const n=S.notes.find(x=>x.id==id);if(!n)return;if(E.note==id)cancelNote();undoDel('notes',n,'Zusammenfassung')},rmFile=id=>{const n=S.notes.find(x=>x.id==id);if(!n||!n.file)return;const f=n.file;n.file=null;save();render();toast('Datei entfernt.',{act:'Rückgängig',fn:()=>{n.file=f;save();render()}})};
 /* Noten */
 function saveGrade(){const g=parseFloat($('#g-val').value),w=parseFloat($('#g-w').value)||1;if(!(g>=1&&g<=5))return warn('Note zwischen 1 und 5.');const o={subj:$('#g-subj').value,name:$('#g-name').value||'Note',g,w};
