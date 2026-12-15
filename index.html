@@ -245,6 +245,29 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .decks button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .decks button small{display:block;color:var(--dim);font-size:var(--fs-xs)}
 .kb{font-size:var(--fs-xs);color:var(--mute);margin-top:8px}
+
+/* ===== Formularfelder: überall gleich hoch, auch in Safari (natives Aussehen aus) ===== */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select{height:44px;min-height:44px;line-height:1.25;-webkit-appearance:none;appearance:none}
+select{padding-right:34px;cursor:pointer;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238C8FB0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px}
+select::-ms-expand{display:none}
+input[type=date],input[type=time]{display:block;text-align:left}
+.row>input[type=date]{min-width:150px}
+.row:has(>input:not([type=checkbox]),>select)>.btn{height:44px;margin-bottom:10px}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}.row>input[type=time]{min-width:110px}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{opacity:.65;cursor:pointer}
+input[type=number]{-moz-appearance:textfield}
+.btn.s+select,.qs-h select{height:36px;min-height:36px}
+/* ===== Listeneinträge: Knöpfe bleiben immer im Kasten ===== */
+li.it>div:not(.acts):not(.dt),li.it>.nm{flex:1 1 12rem;min-width:0}
+.acts{flex:0 1 auto;min-width:0;max-width:100%;margin-left:auto;justify-content:flex-end}
+li.it.tst{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 12px}
+li.it.tst .dt{text-align:right;line-height:1.35}
+li.it.tst .acts{grid-column:1/-1;margin:2px 0 0}
+/* Stundenplan: zwischen Handy und großem Bildschirm passt die Woche ohne seitliches Scrollen */
+@media(min-width:761px) and (max-width:1100px){.tt{min-width:0}.tt th,.tt td{font-size:var(--fs-xs);padding:6px 3px}}
+/* iPhone zoomt bei Feldern unter 16px beim Antippen hinein */
+@media(max-width:760px){input,select,textarea{font-size:16px}}
 @media(max-width:760px){nav h2{display:none}nav button.on{box-shadow:inset 0 2px 0 var(--acc)}.eve{padding:16px}.eve-trk{height:64px}.draw{grid-template-columns:1fr}.fc-rate{grid-template-columns:1fr 1fr}#cp-open{display:none}.fc-face{font-size:1.1rem}}
 @media (prefers-reduced-motion:reduce){.fc-card{transition:none}}
 </style></head><body>
@@ -399,7 +422,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 <div class="row"><select id="md-sem" onchange="rMod()" aria-label="Semester"></select></div>
 <div id="md-h"></div></div>
 <div class="card"><h3>Fortschritt je Fach</h3><div id="md-prog"></div></div></div>
-<div class="card"><div class="qs-h"><h3>Semesterplan</h3><button class="btn s" onclick="mdEdit()">Modul hinzufügen</button><button class="btn s g" onclick="mdImport()">Aus Fächerliste übernehmen</button><button class="btn s g" onclick="mdSemAdd()">Semester hinzufügen</button><button class="btn s g" onclick="mdCfg()">Mindeststunden</button></div>
+<div class="card"><h3 style="margin-bottom:12px">Semesterplan</h3><div class="tbar"><button class="btn s" onclick="mdEdit()">Modul hinzufügen</button><button class="btn s g" onclick="mdImport()">Aus Fächerliste übernehmen</button><button class="btn s g" onclick="mdSemAdd()">Semester hinzufügen</button><button class="btn s g" onclick="mdCfg()">Mindeststunden</button></div>
 <p class="dim" style="margin-bottom:12px">Ziehe Module in ein anderes Semester oder tippe darauf, um Status, Stunden und Note zu ändern.</p>
 <div class="board" id="md-board"></div></div></section>
 
@@ -871,7 +894,7 @@ function saveTest(){const date=$('#x-date').value;if(!date)return warn('Bitte Da
 if(E.test)Object.assign(S.tests.find(x=>x.id==E.test),o);else S.tests.push({id:uid(),...o});save();cancelTest()}
 function cancelTest(){E.test=null;$('#x-topic').value=$('#x-date').value='';$('#x-btn').textContent='Speichern';$('#x-cancel').style.display='none';$('#x-h').textContent='Neuer Termin';render()}
 function editTest(id){const t=S.tests.find(x=>x.id==id);E.test=id;setSel($('#x-type'),t.type);setSel($('#x-subj'),t.subj);$('#x-topic').value=t.topic||'';$('#x-date').value=t.date;$('#x-btn').textContent='Änderung speichern';$('#x-cancel').style.display='';$('#x-h').textContent='Termin bearbeiten';$('main').scrollTop=0}
-function rTests(){const li=t=>`<li class="it"><div><b>${esc(t.type)} · ${esc(t.subj)}</b><br><span class="dim">${esc(t.topic)}</span></div><div class="dt"><span class="${dUntil(t.date)>=0&&dUntil(t.date)<=3?'red':'dim'}">${fmtD(t.date)}<br>${dTxt(t.date)}</span></div><div class="acts">${dUntil(t.date)>0?bt('lpMake('+t.id+')','Lernplan'):''}${bt('editTest('+t.id+')','Bearbeiten')}${bt('delTest('+t.id+')','Löschen','r')}</div></li>`;
+function rTests(){const li=t=>`<li class="it tst"><div><b>${esc(t.type)} · ${esc(t.subj)}</b>${t.topic?`<br><span class="dim">${esc(t.topic)}</span>`:''}</div><div class="dt"><span class="${dUntil(t.date)>=0&&dUntil(t.date)<=3?'red':'dim'}">${fmtD(t.date)}<br>${dTxt(t.date)}</span></div><div class="acts">${dUntil(t.date)>0?bt('lpMake('+t.id+')','Lernplan'):''}${bt('editTest('+t.id+')','Bearbeiten')}${bt('delTest('+t.id+')','Löschen','r')}</div></li>`;
 const a=[...S.tests].sort((x,y)=>x.date.localeCompare(y.date));$('#tests').innerHTML=a.filter(t=>dUntil(t.date)>=0).map(li).join('')||'<p class="dim">Keine Termine</p>';$('#tests-old').innerHTML=a.filter(t=>dUntil(t.date)<0).reverse().slice(0,10).map(li).join('')}
 const delTest=id=>{const t=S.tests.find(x=>x.id==id);if(!t)return;if(E.test==id)cancelTest();undoDel('tests',t,'Termin')};
 /* Zusammenfassungen */
