@@ -1,6 +1,6 @@
 /* Schul-Hub Service Worker: offline nutzbar, Push-Meldungen anzeigen.
    Seiten werden zuerst aus dem Netz geladen (damit Updates sofort ankommen), offline aus dem Zwischenspeicher. */
-const CACHE = 'schulhub-v18';
+const CACHE = 'schulhub-v19';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
