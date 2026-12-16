@@ -202,6 +202,22 @@ async function departures(stop, date, time) {
   });
 }
 
+// Adressen, Haltestellen und Orte in Linz (für das Ziel)
+async function findPlaces(q) {
+  const j = await efa('XML_STOPFINDER_REQUEST?locationServerActive=1&outputFormat=rapidJSON&type_sf=any&name_sf=' + encodeURIComponent(q), 3600);
+  return (j.locations || []).filter(l => ['stop', 'singlehouse', 'street', 'poi', 'address'].includes(l.type)).slice(0, 8).map(l => ({ id: l.id, name: l.name, type: l.type }));
+}
+// Verbindungen von A nach B ab einer Uhrzeit
+async function trips(from, to, date, time) {
+  const j = await efa('XML_TRIP_REQUEST2?locationServerActive=1&outputFormat=rapidJSON&itdTripDateTimeDepArr=dep&calcNumberOfTrips=4&useRealtime=1&type_origin=any&name_origin=' + encodeURIComponent(from) +
+    '&type_destination=any&name_destination=' + encodeURIComponent(to) + '&itdDateDayMonthYear=' + date + '&itdTime=' + time, 30);
+  return (j.journeys || []).slice(0, 4).map(J => (J.legs || []).map(l => {
+    const t = l.transportation || {}, p = t.product || {}, walk = p.class >= 99 || !t.number && !t.name;
+    return { walk, line: t.number || '', type: p.name || '', dir: (t.destination || {}).name || '', from: (l.origin || {}).name || '', to: (l.destination || {}).name || '',
+      dep: (l.origin || {}).departureTimePlanned || '', depE: (l.origin || {}).departureTimeEstimated || '', arr: (l.destination || {}).arrivalTimePlanned || '', arrE: (l.destination || {}).arrivalTimeEstimated || '', min: Math.round((l.duration || 0) / 60) };
+  }));
+}
+
 /* ===================== Fristen aus dem Schulkalender ===================== */
 const AG_CAL = 'https://calendar.google.com/calendar/ical/5349026305dd0ae20c6372a79100a9b0605c90c42acba6a1c5a75fe1a4e43727%40group.calendar.google.com/public/basic.ics';
 const FRIST_RE = /frist|notenschluss|modulbuch|abmeld|10-h-regel|anmeldeschluss/i;
@@ -492,6 +508,26 @@ export default {
       const j = await readJson(req);
       if (!j || !/^[\w:.\-]{3,40}$/.test(j.stop || '') || !/^\d\d\.\d\d\.\d{4}$/.test(j.date || '') || !/^\d{4}$/.test(j.time || '')) return txt('ungültige Anfrage', 400);
       try { return txt(JSON.stringify(await departures(j.stop, j.date, j.time)), 200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); }
+      catch (e) { return txt('Linz AG nicht erreichbar', 502); }
+    }
+
+    // Linz Linien: Ziel suchen (Adresse, Haltestelle oder Ort)
+    if (u.pathname === '/places' && req.method === 'GET') {
+      if (await limited(req, env)) return txt('Zu viele Anfragen', 429, { 'Retry-After': '60' });
+      const q = (u.searchParams.get('q') || '').trim();
+      if (q.length < 2 || q.length > 80) return txt('ungültige Suche', 400);
+      try { return txt(JSON.stringify(await findPlaces(q)), 200, { 'Content-Type': 'application/json' }); }
+      catch (e) { return txt('Linz AG nicht erreichbar', 502); }
+    }
+
+    // Linz Linien: Verbindungen von der Haltestelle zum Ziel
+    if (u.pathname === '/trip') {
+      if (req.method !== 'POST') return txt('', 405);
+      if (await limited(req, env)) return txt('Zu viele Anfragen', 429, { 'Retry-After': '60' });
+      const j = await readJson(req);
+      const okId = v => typeof v === 'string' && v.length >= 3 && v.length <= 400 && !/[\u0000-\u001f]/.test(v);
+      if (!j || !okId(j.from) || !okId(j.to) || !/^\d\d\.\d\d\.\d{4}$/.test(j.date || '') || !/^\d{4}$/.test(j.time || '')) return txt('ungültige Anfrage', 400);
+      try { return txt(JSON.stringify(await trips(j.from, j.to, j.date, j.time)), 200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); }
       catch (e) { return txt('Linz AG nicht erreichbar', 502); }
     }
 

@@ -507,8 +507,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <div class="card"><h3>Heimweg mit den Öffis</h3><p class="dim" id="oev-cur" style="margin-bottom:8px"></p>
 <div class="row" style="align-items:flex-end"><div style="flex:1"><label class="lbl" for="oev-q">Haltestelle bei der Schule suchen</label><input id="oev-q" placeholder="z. B. Taubenmarkt" onkeydown="if(event.key=='Enter')oevSearch()"></div><button class="btn" style="margin-bottom:10px" onclick="oevSearch()">Suchen</button></div><div id="oev-res" class="row"></div>
 <div class="row"><div><label class="lbl" for="oev-walk">Fußweg in Minuten</label><input id="oev-walk" type="number" min="0" max="60" onchange="oevSet('walk',this.value)"></div></div>
-<span class="lbl">Womit fährst du heim? (antippen, nichts gewählt = alle)</span><div id="oev-dirs" class="row" style="margin-bottom:10px"></div>
-<p class="dim" style="line-height:1.5">Die Startseite zeigt dann die nächsten Abfahrten der Linz Linien nach deiner letzten Stunde, mit Echtzeit. Entfällt die letzte Stunde laut Supplierplan, rechnet der Hub mit dem früheren Schluss. Züge sind nicht dabei, nur Bim, Obus und Bus.</p></div>
+<div class="row" style="align-items:flex-end"><div style="flex:1"><label class="lbl" for="oev-tq">Ziel: Adresse oder Haltestelle in Linz (optional)</label><input id="oev-tq" placeholder="z. B. Hamerlingstraße 10" onkeydown="if(event.key=='Enter')oevToSearch()"></div><button class="btn" style="margin-bottom:10px" onclick="oevToSearch()">Suchen</button></div><div id="oev-tres" class="row"></div>
+<p id="oev-tcur" style="margin-bottom:10px"></p>
+<div id="oev-dirbox"><span class="lbl">Womit fährst du heim? (antippen, nichts gewählt = alle)</span><div id="oev-dirs" class="row" style="margin-bottom:10px"></div></div>
+<p class="dim" style="line-height:1.5">Die Startseite zeigt dann nach deiner letzten Stunde die nächsten Abfahrten der Linz Linien, mit Echtzeit. Mit Ziel siehst du stattdessen die besten Verbindungen bis zur Adresse, inklusive Umstiegen und Fußwegen. Entfällt die letzte Stunde laut Supplierplan, rechnet der Hub mit dem früheren Schluss. Züge sind nicht dabei, nur Bim, Obus und Bus.</p></div>
 <div class="card"><h3>Fächer / Module</h3><ul id="subjs"></ul><div class="row"><input id="s-new" placeholder="z. B. Physik"><button class="btn" onclick="addName('subjects','s-new')">Hinzufügen</button></div></div>
 <div class="card"><h3>Kategorien (für To-Dos)</h3><ul id="cats"></ul><div class="row"><input id="c-new" placeholder="z. B. Sport"><button class="btn" onclick="addName('cats','c-new')">Hinzufügen</button></div></div>
 <div class="card"><h3>Konto und Sync</h3><p class="dim" id="sy-st" style="margin-bottom:10px"></p>
@@ -1607,6 +1609,7 @@ function oevSet(k,v){const o=oevCfg();if(k=='walk')o.walk=Math.max(0,Math.min(60
 let oevDirs={stop:'',L:[]};
 const oevKey=x=>String(x.line)+'|'+String(x.dest);
 async function rOevSet(){const o=oevCfg();if(!$('#oev-cur'))return;$('#oev-cur').textContent=o.stop?'Haltestelle: '+o.stop.name:'Noch keine Haltestelle gewählt.';$('#oev-walk').value=o.walk;
+$('#oev-tcur').innerHTML=o.to?`Ziel: <b>${esc(o.to.name.replace(/^Linz\/Donau,?\s*/,''))}</b> <button class="btn s r" onclick="oevToClear()">Ziel entfernen</button>`:'<span class="dim">Kein Ziel, die Startseite zeigt die Abfahrten an der Haltestelle.</span>';$('#oev-dirbox').style.display=o.to?'none':'';
 const box=$('#oev-dirs');if(!o.stop){box.innerHTML='<span class="dim">Zuerst eine Haltestelle wählen.</span>';return}
 if(oevDirs.stop!==o.stop.id){oevDirs={stop:o.stop.id,L:[]};box.innerHTML='<span class="dim">Linien werden geladen…</span>';
 try{const n=new Date(),p2=v=>String(v).padStart(2,'0'),seen=new Map();
@@ -1615,6 +1618,18 @@ if(r.ok)(await r.json()).forEach(x=>{if(x.line&&x.dest&&!seen.has(oevKey(x)))see
 oevDirs.L=[...seen.values()].sort((a,b)=>String(a.line).localeCompare(String(b.line),'de',{numeric:true})||a.dest.localeCompare(b.dest))}catch(e){}}
 const pk=o.pick||[],L=[...oevDirs.L];pk.forEach(k=>{if(!L.some(x=>oevKey(x)==k)){const[line,dest]=k.split('|');L.push({line,dest,type:''})}});
 box.innerHTML=L.length?L.map(x=>{const k=oevKey(x),on=pk.includes(k);return `<button type="button" class="btn s ${on?'':'g'}" aria-pressed="${on}" onclick="oevTog(${JSON.stringify(k).replace(/"/g,'&quot;')})">${esc((x.type?x.type.replace('Straßenbahn','Bim').replace('Autobus','Bus')+' ':'')+x.line)} nach ${esc(x.dest)}</button>`}).join(''):'<span class="dim">Keine Linien gefunden.</span>'}
+let oevTo=[];
+async function oevToSearch(){const q=$('#oev-tq').value.trim();if(q.length<2)return warn('Bitte mindestens zwei Buchstaben eingeben.');$('#oev-tres').innerHTML='<p class="dim">Suche…</p>';
+try{const r=await fetch(W+'/places?q='+encodeURIComponent(q),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);oevTo=await r.json();
+$('#oev-tres').innerHTML=oevTo.length?oevTo.map((x,i)=>`<button class="btn s g" onclick="oevToPick(${i})">${esc(x.name.replace(/^Linz\/Donau,?\s*/,''))}</button>`).join(''):'<p class="dim">Nichts gefunden. Probier Straße und Hausnummer, zum Beispiel „Hamerlingstraße 10“.</p>'}
+catch(e){$('#oev-tres').innerHTML='<p class="red">Suche gerade nicht möglich ('+esc(e.message)+')</p>'}}
+function oevToPick(i){const x=oevTo[i];if(!x)return;oevCfg().to={id:x.id,name:x.name};oevC.k='';$('#oev-tres').innerHTML='';$('#oev-tq').value='';save();rOevSet();toast('Ziel gespeichert.')}
+function oevToClear(){delete oevCfg().to;oevC.k='';save();rOevSet()}
+function oevTripHtml(J){const hm2=s=>{const t=new Date(s);return String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')},pt=J.filter(l=>!l.walk);if(!J.length)return'';
+const a=J[0],z=J[J.length-1],st=pt[0]||a,dep=st.depE||st.dep,late=st.depE&&st.dep?Math.round((new Date(st.depE)-new Date(st.dep))/60000):0,arr=z.arrE||z.arr,dur=Math.round((new Date(arr)-new Date(a.depE||a.dep))/60000);
+const short=n=>String(n).replace(/^Linz\/Donau,?\s*/,''),sym=t=>String(t).replace('Straßenbahn','Bim').replace('Autobus','Bus');
+const legs=J.map(l=>l.walk?`<span class="dim">${l.min||1} Min. zu Fuß</span>`:`<b>${esc(sym(l.type))} ${esc(l.line)}</b> <span class="dim">bis ${esc(short(l.to))}</span>`).join(' → ');
+return `<div class="blk"><div><b>${hm2(dep)}</b>${late>=1?` <span class="red">(+${late})</span>`:''} → <b>${hm2(arr)}</b> <span class="dim">· ${dur} Min.${pt.length>1?' · '+(pt.length-1)+'× umsteigen':''}</span><div style="font-size:var(--fs-sm);margin-top:2px">${legs}</div></div></div>`}
 function oevTog(k){const o=oevCfg();o.pick=Array.isArray(o.pick)?o.pick:[];const i=o.pick.indexOf(k);if(i<0)o.pick.push(k);else o.pick.splice(i,1);oevC.k='';save();rOevSet()}
 function oevEnd(){const n=new Date(),wd=(n.getDay()+6)%7;if(wd>4)return null;const b=blocks(wd,iso(n)).filter(x=>!(x.c&&x.c.x=='E'));if(!b.length)return null;const l=b[b.length-1];return l.en||TM[l.to-1][1]}
 async function rOev(){const el=$('#d-oev');if(!el)return;const o=oevCfg();
@@ -1623,7 +1638,12 @@ const end=oevEnd();if(!end){el.innerHTML='<p class="dim">Heute kein Unterricht.<
 const tm=s=>{const p=s.split(':');return +p[0]*60+ +p[1]},n=new Date(),now=n.getHours()*60+n.getMinutes(),ready=tm(end)+(+o.walk||0);
 if(now>ready+60){el.innerHTML='<p class="dim">Der Unterricht ist für heute vorbei.</p>';return}
 const from=Math.max(ready,now),p2=v=>String(v).padStart(2,'0'),hh=p2(Math.floor(from/60)),mm=p2(from%60),d=p2(n.getDate())+'.'+p2(n.getMonth()+1)+'.'+n.getFullYear(),k=o.stop.id+'|'+d+'|'+hh+mm;
-const head=`<p class="dim" style="margin-bottom:6px">Schluss um ${end}, ${o.walk} Min. zur Haltestelle ${esc(o.stop.name.replace(/^Linz\/Donau,?\s*/,''))}</p>`;
+const head=`<p class="dim" style="margin-bottom:6px">Schluss um ${end}, ${o.walk} Min. zur Haltestelle ${esc(o.stop.name.replace(/^Linz\/Donau,?\s*/,''))}${o.to?', Ziel '+esc(o.to.name.replace(/^Linz\/Donau,?\s*/,'')):''}</p>`;
+if(o.to){const kt=k+'|T|'+o.to.id;if(oevC.k!==kt||Date.now()-oevC.ts>120000){if(oevBusy)return;oevBusy=1;if(!oevC.d||oevC.k.indexOf('|T|')<0)el.innerHTML=head+'<p class="dim">Verbindungen werden geladen…</p>';
+try{const r=await fetch(W+'/trip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:o.stop.id,to:o.to.id,date:d,time:hh+mm}),cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);oevC={k:kt,ts:Date.now(),d:await r.json(),err:''}}
+catch(e){oevC={k:kt,ts:Date.now(),d:null,err:e.message}}finally{oevBusy=0}}
+if(oevC.err){el.innerHTML=head+`<p class="red">Verbindungen gerade nicht ladbar (${esc(oevC.err)})</p>`;return}
+const J=(oevC.d||[]).filter(x=>x.length).slice(0,3);el.innerHTML=head+(J.length?J.map(oevTripHtml).join(''):'<p class="dim">Keine Verbindung gefunden.</p>');return}
 if(oevC.k!==k||Date.now()-oevC.ts>120000){if(oevBusy)return;oevBusy=1;if(!oevC.d)el.innerHTML=head+'<p class="dim">Abfahrten werden geladen…</p>';
 try{const r=await fetch(W+'/dep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stop:o.stop.id,date:d,time:hh+mm}),cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);oevC={k,ts:Date.now(),d:await r.json(),err:''}}
 catch(e){oevC={k,ts:Date.now(),d:null,err:e.message}}finally{oevBusy=0}}
