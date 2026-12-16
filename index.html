@@ -181,6 +181,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .eve-l span{display:block;font-size:var(--fs-xs);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eve-l.past{opacity:.45}
 .eve-l.e{background:transparent;border-style:dashed;border-color:var(--red)}.eve-l.e b{text-decoration:line-through;color:var(--red)}
+#tt{position:relative}.tt-now{position:absolute;height:2px;margin-top:-1px;background:var(--acc);box-shadow:0 0 10px 1px var(--glow);pointer-events:none;z-index:2}.tt-now::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px 3px var(--glow)}
 .eve-now{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);box-shadow:0 0 14px 2px var(--glow)}
 .eve-now::before{content:"";position:absolute;top:-1px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 4px var(--glow)}
 .eve-tk{position:relative;height:18px;margin-top:5px;font-size:var(--fs-xs);color:var(--mute)}
@@ -888,14 +889,25 @@ function wkLabel(wd){const f=d=>d.getDate()+'.'+(d.getMonth()+1)+'.',n=wkOff;ret
 function rPlan(){const u=UNI(),wd=weekDates(wkOff),t=iso(new Date());$('#editbtn').style.display=u?'none':'';$('#lv-card').style.display=u?'':'none';
 $('#wk-lbl').textContent=wkLabel(wd);$('#wk-now').disabled=wkOff==0;
 if(u)return rPlanUni(wd);
-if(!editMode&&narrow())return rPlanList(wd);
+if(!editMode&&narrow()){rPlanList(wd);return nowLine()}
 const fr=wd.map(d=>freeDay(iso(d)));let h=`<table class="tt ${editMode?'edit':''}"><tr><th style="width:80px" scope="col">EH</th>${wd.map((d,i)=>`<th scope="col" class="${iso(d)==t?'today':''}">${DS[i]}<br><small>${d.getDate()}.${d.getMonth()+1}.</small>${!editMode&&fr[i]?`<span class="fr">${esc(fr[i])}</span>`:''}</th>`).join('')}</tr>`;
-for(let e=0;e<TM.length;e++){h+=`<tr><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){if(!editMode&&fr[d]){const l=S.tt[d][e];h+=`<td class="fr" title="${esc(fr[d])}">${l?`<b>${esc(l.s)}</b><small>frei</small>`:'frei'}</td>`;continue}const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s,l.t),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f';
+for(let e=0;e<TM.length;e++){h+=`<tr data-e="${e}"><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){if(!editMode&&fr[d]){const l=S.tt[d][e];h+=`<td class="fr" title="${esc(fr[d])}">${l?`<b>${esc(l.s)}</b><small>frei</small>`:'frei'}</td>`;continue}const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s,l.t),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f';
 h+=`<td class="${cl}${editMode?' ed':''}" ${editMode?`onclick="editCell(${d},${e})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();editCell(${d},${e})}" tabindex="0" role="button" aria-label="${DN[d]}, ${e+1}. Einheit bearbeiten"`:''}>${l?`<b>${esc(l.s)}</b><small>${esc(l.t)} / ${esc(c&&c.r?c.r:l.r)}</small>${c?`<span class="tag">${esc(chTxt(c))}</span>`:''}`:(editMode?'+':'–')}</td>`}h+='</tr>';if(e<TM.length-1&&TM[e+1][0]>TM[e][1]){const a=[TM[e][1],TM[e+1][0]];h+=`<tr><td colspan="6" class="dim" style="padding:3px">Pause ${a[0]}–${a[1]}</td></tr>`}}
-$('#tt').innerHTML=h+'</table>';}
+$('#tt').innerHTML=h+'</table>';nowLine()}
 /* Schmale Bildschirme: Tagesliste statt Tabelle, Änderungen ausgeschrieben */
 function rPlanList(wd){const t=iso(new Date());$('#tt').innerHTML=wd.map((d,di)=>{const b=blocks(di,iso(d)),today=iso(d)==t;
-return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(freeDay(iso(d))?`<p class="grn" style="margin-bottom:6px">${(f=>/frei/i.test(f)?esc(f):'Frei: '+esc(f))(freeDay(iso(d)))}</p>`:b.length?b.map(blkHtml).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
+return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(freeDay(iso(d))?`<p class="grn" style="margin-bottom:6px">${(f=>/frei/i.test(f)?esc(f):'Frei: '+esc(f))(freeDay(iso(d)))}</p>`:b.length?b.map(x=>today?blkHtml(x).replace('<div class="blk','<div data-s="'+(x.st||TM[x.from-1][0])+'" data-e="'+(x.en||TM[x.to-1][1])+'" class="blk'):blkHtml(x)).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
+/* Jetzt-Strich im Stundenplan (nur aktuelle Woche, Tabelle und Tagesliste) */
+function nowLine(){const box=$('#tt');if(!box)return;box.querySelectorAll('.tt-now').forEach(x=>x.remove());if(wkOff||editMode||!$('#plan').classList.contains('on'))return;
+const n=new Date(),m=n.getHours()*60+n.getMinutes(),tm=v=>{const p=String(v).split(':');return +p[0]*60+ +p[1]};if(freeDay(iso(n)))return;
+const put=(top,left,width)=>{const d=document.createElement('div');d.className='tt-now';d.setAttribute('aria-hidden','true');d.style.cssText=`top:${top}px;left:${left}px;width:${width}px`;box.appendChild(d)};
+/* Position zwischen Elementen mit Start/Ende: in einer Stunde anteilig, in der Pause anteilig im Zwischenraum */
+const find=L=>{for(let i=0;i<L.length;i++){const a=L[i];if(m>=a.s&&m<a.e)return a.top+(m-a.s)/(a.e-a.s)*a.h;const b=L[i+1];if(b&&m>=a.e&&m<b.s)return a.top+a.h+(m-a.e)/(b.s-a.e)*(b.top-a.top-a.h)}return null};
+const tab=box.querySelector('table.tt');
+if(tab){const th=tab.querySelector('th.today');if(!th)return;const L=[...tab.querySelectorAll('tr[data-e]')].map(r=>{const e=+r.dataset.e;return{s:tm(TM[e][0]),e:tm(TM[e][1]),top:r.offsetTop,h:r.offsetHeight}}),y=find(L);
+if(y!=null)put(tab.offsetTop+y,tab.offsetLeft+th.offsetLeft,th.offsetWidth);return}
+const B=[...box.querySelectorAll('.blk[data-s]')];if(!B.length)return;const L=B.map(el=>({s:tm(el.dataset.s),e:tm(el.dataset.e),top:el.offsetTop,h:el.offsetHeight})),y=find(L);
+if(y!=null)put(y,B[0].offsetLeft,B[0].offsetWidth)}
 /* Dashboard */
 /* Jetzt / als Nächstes */
 function rNow(){const el=$('#d-now');if(!el)return;const n=new Date(),wd=(n.getDay()+6)%7,mins=n.getHours()*60+n.getMinutes(),tm=s=>{const p=s.split(':');return +p[0]*60+ +p[1]};
@@ -1591,5 +1603,5 @@ migCal();migStudy(S);applySchool();gateUpdate();try{navigator.storage&&navigator
 /* Installierbar und offline nutzbar, sobald der Hub über https läuft */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if($('#plan').classList.contains('on'))rPlan()},200)});
-fetchSup();calFetch();acHash();fcHash();syncNow();setTimeout(remCheck,4000);setInterval(()=>{fetchSup();calFetch()},30*60*1000);setInterval(syncNow,5*60*1000);setInterval(rNow,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+fetchSup();calFetch();acHash();fcHash();syncNow();setTimeout(remCheck,4000);setInterval(()=>{fetchSup();calFetch()},30*60*1000);setInterval(syncNow,5*60*1000);setInterval(()=>{rNow();nowLine()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 </script></body></html>
