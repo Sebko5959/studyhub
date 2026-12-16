@@ -51,7 +51,7 @@ li.it input[type=checkbox]{width:auto;margin:0;flex:none}
 .tt{width:100%;min-width:560px;border-collapse:collapse;table-layout:fixed}
 .tt th,.tt td{border:1px solid var(--bd);padding:8px 5px;text-align:center;font-size:var(--fs-sm);vertical-align:top}
 .tt th{background:var(--side);color:var(--acc)}.tt th.today{background:var(--hov)}
-.tt td.f{color:var(--mute)}.tt td.fr{color:var(--grn);background:var(--hov)}.tt td.fr b{color:var(--dim);font-weight:400;text-decoration:line-through}.tt th .fr{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--grn);margin-top:2px}.tt td.l{background:var(--cl);font-weight:600}.tt.edit td.ed{cursor:pointer;outline:1px dashed var(--bd)}.tt.edit td.ed:hover{outline-color:var(--acc)}
+.tt td.f{color:var(--mute)}.tt td.ck{cursor:pointer}.tt td.ab{opacity:.65}.blk.abl{opacity:.65}.tt td.fr{color:var(--grn);background:var(--hov)}.tt td.fr b{color:var(--dim);font-weight:400;text-decoration:line-through}.tt th .fr{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--grn);margin-top:2px}.tt td.l{background:var(--cl);font-weight:600}.tt.edit td.ed{cursor:pointer;outline:1px dashed var(--bd)}.tt.edit td.ed:hover{outline-color:var(--acc)}
 .tt td small{display:block;font-weight:400;color:var(--dim);margin-top:2px}
 .tt td.e{background:var(--ce);color:var(--red)}.tt td.e b{text-decoration:line-through}
 .tt td.s{background:var(--cs)}.tt td.v{background:var(--cv)}.tt td.r{background:var(--cr)}.tt td.sa{background:var(--csa)}
@@ -340,6 +340,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <div class="grid"><div class="card" data-t="now"><h3>Jetzt</h3><div id="d-now"></div></div>
 <div class="card" data-t="day"><h3 id="d-day">Nächster Schultag</h3><div id="d-lessons"></div></div>
 <div class="card" data-t="chg"><h3>Änderungen für dich <span class="dim" style="font-weight:400">· nächste 14 Tage</span></h3><div id="d-chg"></div></div>
+<div class="card" data-t="dl"><h3>Fristen <span class="dim" style="font-weight:400">· Schulkalender</span></h3><div id="d-dl"></div></div>
+<div class="card" data-t="oev"><h3>Heimweg</h3><div id="d-oev"></div></div>
 <div class="card" data-t="cal"><h3>Kalender</h3><div id="d-cal"></div></div>
 <div class="card" data-t="tests"><h3>Nächste Tests</h3><div id="d-tests"></div></div>
 <div class="card" data-t="todos"><h3>Offene To-Dos</h3><div id="d-todos"></div></div>
@@ -353,6 +355,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <div class="card"><div class="row" style="margin-bottom:10px"><span class="dim" id="sync2"></span><button class="btn s g" id="editbtn" onclick="toggleEdit()">Plan bearbeiten</button></div>
 <div class="wnav"><button class="btn s g" onclick="wkGo(-1)" aria-label="Vorige Woche">←<span class="lg"> Woche</span></button><b id="wk-lbl" aria-live="polite"></b><button class="btn s g" onclick="wkGo(1)" aria-label="Nächste Woche"><span class="lg">Woche </span>→</button><button class="btn s g" id="wk-now" onclick="wkGo(0)">Heute</button></div>
 <div style="overflow-x:auto" id="tt"></div></div>
+<div class="grid" style="margin-top:var(--gap)"><div class="card"><h3>Fehlstunden</h3><p class="dim" style="margin-bottom:10px;line-height:1.5">Tipp im Stundenplan auf eine Stunde, um sie als gefehlt zu markieren (nicht im Bearbeiten-Modus), nochmal tippen nimmt es zurück. Gezählt wird seit Semesterbeginn. Die gehaltenen Stunden kommen aus deinem aktuellen Plan, freie Tage zählen nicht.</p><div id="abs-list"></div>
+<div class="row" style="align-items:flex-end;margin-top:6px"><div><label class="lbl" for="abs-lim">Warnen ab (% gefehlt)</label><input id="abs-lim" type="number" min="1" max="100" onchange="S.absLim=Math.max(1,Math.min(100,Math.round(+this.value)||25));save();rAbs()"></div><div><label class="lbl" for="abs-start">Semesterbeginn</label><input id="abs-start" type="date" onchange="S.semStart=this.value;save();rAbs()"></div></div>
+<p class="dim" style="line-height:1.5">Wie viel man fehlen darf, legt die Schule fest. Stell die Grenze so ein, wie es bei euch gilt. Der Semesterbeginn kommt automatisch aus dem Schulkalender.</p></div>
+<div class="card"><h3>Mit Freunden vergleichen</h3><p class="dim" style="margin-bottom:10px;line-height:1.5">Teil deinen Plan per Link. Wer ihn öffnet, kann ihn speichern und sieht, in welchen Modulen ihr gemeinsam sitzt und wann ihr beide frei habt. Geteilt werden nur Fächer und Lehrerkürzel.</p><div class="row" style="margin-bottom:10px"><button class="btn" onclick="frShare()">Meinen Plan teilen</button></div><div id="fr-box"></div></div></div>
 
 </section>
 
@@ -498,6 +504,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <div class="card"><h3>Erinnerungen</h3><p class="dim" id="rem-st" style="margin-bottom:10px;line-height:1.5"></p><div class="row"><button class="btn" id="rem-on" onclick="remOn()">Erinnerungen einschalten</button><button class="btn g" id="rem-off" onclick="remOff()" style="display:none">Ausschalten</button></div><p class="dim" style="margin-top:10px;line-height:1.5">Erinnert an Tests in ein bis zwei Tagen, fällige To-Dos und wartende Karteikarten, höchstens einmal pro Tag und Eintrag. Das funktioniert, solange der Hub im Browser oder als App geöffnet ist.</p></div>
 <div class="card"><h3>Schule</h3><p class="dim" style="margin-bottom:10px;line-height:1.5">Der Hub ist fix auf das Abendgymnasium Linz eingestellt. Unterrichtszeiten, Supplierplan, Schulkalender mit den freien Tagen und der Worker für Sync, Kalender und Benachrichtigungen sind automatisch eingerichtet. Fächer und Räume trägst du unter „Stundenplan“ mit „Plan bearbeiten“ ein.</p>
 <span class="lbl">Unterrichtseinheiten</span><div id="sch-times"></div></div>
+<div class="card"><h3>Heimweg mit den Öffis</h3><p class="dim" id="oev-cur" style="margin-bottom:8px"></p>
+<div class="row" style="align-items:flex-end"><div style="flex:1"><label class="lbl" for="oev-q">Haltestelle bei der Schule suchen</label><input id="oev-q" placeholder="z. B. Taubenmarkt" onkeydown="if(event.key=='Enter')oevSearch()"></div><button class="btn" style="margin-bottom:10px" onclick="oevSearch()">Suchen</button></div><div id="oev-res" class="row"></div>
+<div class="row"><div><label class="lbl" for="oev-walk">Fußweg in Minuten</label><input id="oev-walk" type="number" min="0" max="60" onchange="oevSet('walk',this.value)"></div><div><label class="lbl" for="oev-lines">Nur diese Linien (optional)</label><input id="oev-lines" placeholder="z. B. 1, 2, 3" onchange="oevSet('lines',this.value)"></div><div><label class="lbl" for="oev-dir">Endstation enthält (optional)</label><input id="oev-dir" placeholder="z. B. Universität" onchange="oevSet('dir',this.value)"></div></div>
+<p class="dim" style="line-height:1.5">Die Startseite zeigt dann die nächsten Abfahrten der Linz Linien nach deiner letzten Stunde, mit Echtzeit. Entfällt die letzte Stunde laut Supplierplan, rechnet der Hub mit dem früheren Schluss.</p></div>
 <div class="card"><h3>Fächer / Module</h3><ul id="subjs"></ul><div class="row"><input id="s-new" placeholder="z. B. Physik"><button class="btn" onclick="addName('subjects','s-new')">Hinzufügen</button></div></div>
 <div class="card"><h3>Kategorien (für To-Dos)</h3><ul id="cats"></ul><div class="row"><input id="c-new" placeholder="z. B. Sport"><button class="btn" onclick="addName('cats','c-new')">Hinzufügen</button></div></div>
 <div class="card"><h3>Konto und Sync</h3><p class="dim" id="sy-st" style="margin-bottom:10px"></p>
@@ -598,7 +608,7 @@ tt:[[0,0,L('E3','SCH','301'),L('E3','SCH','301'),L('M6','EIB','205'),L('M6','EIB
 [0,0,L('GPB2','STE','403'),L('GPB2','STE','403'),0,0],
 [L('GPB2','STE','403'),L('GPB2','STE','403'),L('F4','EBN','403'),L('F4','EBN','403'),0,0],
 [L('D5f','LAS','208'),L('D5f','LAS','208'),L('M6','EIB','205'),L('M6','EIB','205'),0,0]],
-dash:{order:['now','exam','day','chg','cal','tests','todos','streak','study'],hide:{}},guide:{chk:{},hide:false,col:false},sync:{},del:{},imp:{},autoHw:true,todos:[],tests:[],notes:[],grades:[],cards:[],study:[],sa:{sel:'e-ob',tpl:SAD()},links:LKD(),school:{mode:'school',name:'Abendgymnasium',level:'Abendgymnasium in Österreich (Maturaniveau)',supUrl:LEG_SUP,worker:'https://supplierplan.trecka-peter123.workers.dev',times:TM_ABEND},lv:[],mods:[],mtop:[],pool:[],fc:[],fcLog:{},sup:{rows:[],ts:0}};
+dash:{order:['now','exam','day','chg','dl','oev','cal','tests','todos','streak','study'],hide:{}},guide:{chk:{},hide:false,col:false},sync:{},del:{},imp:{},autoHw:true,todos:[],tests:[],notes:[],grades:[],cards:[],study:[],sa:{sel:'e-ob',tpl:SAD()},links:LKD(),school:{mode:'school',name:'Abendgymnasium',level:'Abendgymnasium in Österreich (Maturaniveau)',supUrl:LEG_SUP,worker:'https://supplierplan.trecka-peter123.workers.dev',times:TM_ABEND},lv:[],abs:{},absLim:25,friends:[],oev:{walk:5},mods:[],mtop:[],pool:[],fc:[],fcLog:{},sup:{rows:[],ts:0}};
 let S,RAW={};try{RAW=JSON.parse(localStorage.getItem('schulhub')||'{}')||{}}catch(e){}
 try{S={...structuredClone(DEF),...RAW}}catch(e){S=structuredClone(DEF)}
 /* Neue Nutzer starten neutral, bestehende Daten ohne Schuleinstellung behalten ihre bisherigen Werte */
@@ -854,12 +864,14 @@ function rPlan(){const wd=weekDates(wkOff),t=iso(new Date());
 $('#wk-lbl').textContent=wkLabel(wd);$('#wk-now').disabled=wkOff==0;
 if(!editMode&&narrow()){rPlanList(wd);return nowLine()}
 const fr=wd.map(d=>freeDay(iso(d)));let h=`<table class="tt ${editMode?'edit':''}"><tr><th style="width:80px" scope="col">EH</th>${wd.map((d,i)=>`<th scope="col" class="${iso(d)==t?'today':''}">${DS[i]}<br><small>${d.getDate()}.${d.getMonth()+1}.</small>${!editMode&&fr[i]?`<span class="fr">${esc(fr[i])}</span>`:''}</th>`).join('')}</tr>`;
-for(let e=0;e<TM.length;e++){h+=`<tr data-e="${e}"><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){if(!editMode&&fr[d]){const l=S.tt[d][e];h+=`<td class="fr" title="${esc(fr[d])}">${l?`<b>${esc(l.s)}</b><small>frei</small>`:'frei'}</td>`;continue}const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s,l.t),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f';
-h+=`<td class="${cl}${editMode?' ed':''}" ${editMode?`onclick="editCell(${d},${e})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();editCell(${d},${e})}" tabindex="0" role="button" aria-label="${DN[d]}, ${e+1}. Einheit bearbeiten"`:''}>${l?`<b>${esc(l.s)}</b><small>${esc(l.t)} / ${esc(c&&c.r?c.r:l.r)}</small>${c?`<span class="tag">${esc(chTxt(c))}</span>`:''}`:(editMode?'+':'–')}</td>`}h+='</tr>';if(e<TM.length-1&&TM[e+1][0]>TM[e][1]){const a=[TM[e][1],TM[e+1][0]];h+=`<tr><td colspan="6" class="dim" style="padding:3px">Pause ${a[0]}–${a[1]}</td></tr>`}}
+for(let e=0;e<TM.length;e++){h+=`<tr data-e="${e}"><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){if(!editMode&&fr[d]){const l=S.tt[d][e];h+=`<td class="fr" title="${esc(fr[d])}">${l?`<b>${esc(l.s)}</b><small>frei</small>`:'frei'}</td>`;continue}const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s,l.t),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f',ds=iso(wd[d]),ab=!editMode&&l&&absCfg()[ds+'|'+e],ck=!editMode&&l&&ds<=t;
+h+=`<td class="${cl}${editMode?' ed':''}${ab?' ab':''}${ck?' ck':''}" ${ck?`onclick="absTog('${ds}',${e})" title="${ab?'Gefehlt, tippen zum Zurücknehmen':'Tippen, um als gefehlt zu markieren'}"`:''} ${editMode?`onclick="editCell(${d},${e})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();editCell(${d},${e})}" tabindex="0" role="button" aria-label="${DN[d]}, ${e+1}. Einheit bearbeiten"`:''}>${l?`<b>${esc(l.s)}</b><small>${esc(l.t)} / ${esc(c&&c.r?c.r:l.r)}</small>${c?`<span class="tag">${esc(chTxt(c))}</span>`:''}${ab?'<span class="tag" style="background:var(--org)">gefehlt</span>':''}`:(editMode?'+':'–')}</td>`}h+='</tr>';if(e<TM.length-1&&TM[e+1][0]>TM[e][1]){const a=[TM[e][1],TM[e+1][0]];h+=`<tr><td colspan="6" class="dim" style="padding:3px">Pause ${a[0]}–${a[1]}</td></tr>`}}
 $('#tt').innerHTML=h+'</table>';nowLine()}
 /* Schmale Bildschirme: Tagesliste statt Tabelle, Änderungen ausgeschrieben */
-function rPlanList(wd){const t=iso(new Date());$('#tt').innerHTML=wd.map((d,di)=>{const b=blocks(di,iso(d)),today=iso(d)==t;
-return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(freeDay(iso(d))?`<p class="grn" style="margin-bottom:6px">${(f=>/frei/i.test(f)?esc(f):'Frei: '+esc(f))(freeDay(iso(d)))}</p>`:b.length?b.map(x=>today?blkHtml(x).replace('<div class="blk','<div data-s="'+(x.st||TM[x.from-1][0])+'" data-e="'+(x.en||TM[x.to-1][1])+'" class="blk'):blkHtml(x)).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
+function rPlanList(wd){const t=iso(new Date());$('#tt').innerHTML=wd.map((d,di)=>{const ds=iso(d),b=blocks(di,ds),today=ds==t;
+return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(freeDay(iso(d))?`<p class="grn" style="margin-bottom:6px">${(f=>/frei/i.test(f)?esc(f):'Frei: '+esc(f))(freeDay(iso(d)))}</p>`:b.length?(ds>=t?shiftHtml(ds,today?'Heute':'An dem Tag'):'')+b.map(x=>{const A=absCfg(),ab=ds<=t&&(()=>{for(let e=x.from-1;e<x.to;e++)if(!A[ds+'|'+e])return false;return true})();
+let hh=blkHtml(x);if(ab)hh=hh.replace(/<\/div><span class="dim" style="text-align:right">/,'<span class="tag" style="background:var(--org);display:inline-block;margin-left:6px">gefehlt</span></div><span class="dim" style="text-align:right">');
+return hh.replace('<div class="blk','<div '+(today?'data-s="'+(x.st||TM[x.from-1][0])+'" data-e="'+(x.en||TM[x.to-1][1])+'" ':'')+(ds<=t?`onclick="absBlk('${ds}',${x.from},${x.to})" style="cursor:pointer" title="Tippen, um als gefehlt zu markieren" `:'')+'class="blk'+(ab?' abl':''))}).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
 /* Jetzt-Strich im Stundenplan (nur aktuelle Woche, Tabelle und Tagesliste) */
 function nowLine(){const box=$('#tt');if(!box)return;box.querySelectorAll('.tt-now').forEach(x=>x.remove());if(wkOff||editMode||!$('#plan').classList.contains('on'))return;
 const n=new Date(),m=n.getHours()*60+n.getMinutes(),tm=v=>{const p=String(v).split(':');return +p[0]*60+ +p[1]};if(freeDay(iso(n)))return;
@@ -883,7 +895,7 @@ const fd=freeDay(iso(n));if(!cur&&!nxt)t=`<p class="grn">${wd>=nDays()?'Wochenen
 el.innerHTML=t}
 function rDash(){rNow();const h=new Date().getHours();$('#hello').textContent=(h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend')+(S.me?', '+S.me:'');bkHint();applyDash();
 let found=0;for(let i=0;i<40&&!found;i++){const d=new Date(today0());d.setDate(d.getDate()+i);const wd=(d.getDay()+6)%7;if(wd>=nDays())continue;const b=blocks(wd,iso(d));
-if(b.length){found=1;$('#d-day').textContent=(i==0?'Heute':i==1?'Morgen':DN[wd])+' · '+d.getDate()+'.'+(d.getMonth()+1)+'.';$('#d-lessons').innerHTML=b.map(blkHtml).join('')}}
+if(b.length){found=1;$('#d-day').textContent=(i==0?'Heute':i==1?'Morgen':DN[wd])+' · '+d.getDate()+'.'+(d.getMonth()+1)+'.';$('#d-lessons').innerHTML=shiftHtml(iso(d),i==0?'Heute':i==1?'Morgen':'Am '+DN[wd])+b.map(blkHtml).join('')}}
 if(!found){$('#d-day').textContent='Nächster Schultag';$('#d-lessons').innerHTML='<p class="dim">Kein Unterricht eingetragen.</p>'}else{const fd=freeDay(iso(new Date()));if(fd)$('#d-day').textContent='Heute frei ('+fd+') · nächster Schultag: '+$('#d-day').textContent}
 const ch=[];for(let i=0;i<14;i++){const d=new Date(today0());d.setDate(d.getDate()+i);const di=(d.getDay()+6)%7;if(di>4)continue;blocks(di,iso(d)).forEach(b=>{if(b.c)ch.push(`<div class="blk ${(CH[b.c.x]||['','x'])[1]}"><div><b>${esc(b.l.s)}</b>${supNew(b.c)?'<span class="new">neu</span>':''} <span class="dim">${i==0?'heute':i==1?'morgen':fmtD(iso(d))} · ${b.from}.${b.to>b.from?'–'+b.to+'.':''} EH, ${TM[b.from-1][0]}–${TM[b.to-1][1]}</span><div class="${b.c.x=='E'?'red':'yel'}" style="font-size:var(--fs-sm)">${esc(chTxt(b.c))}</div></div></div>`)})}
 $('#d-chg').innerHTML=ch.length?ch.join(''):'<p class="grn">Keine Ausfälle oder Änderungen in den nächsten 14 Tagen.</p>';
@@ -1112,12 +1124,12 @@ if(!$('#a-out').value)genPrompt();else aiCount()}
 /* Kalender (iCal) */
 function icsDt(v){const m=(v||'').match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?$/);if(!m)return null;const ad=m[4]===undefined;return{ad,d:m[7]?new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))):new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))}}
 const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-function parseICS(txt){const Ls=txt.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),evs=[];let c=null;
+function parseICS(txt,back){const Ls=txt.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),evs=[];let c=null;
 for(const l of Ls){if(l=='BEGIN:VEVENT')c={ex:[]};else if(l=='END:VEVENT'){if(c&&c.s)evs.push(c);c=null}else if(c){const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i).split(';')[0].toUpperCase(),v=l.slice(i+1);
 if(k=='DTSTART')c.s=icsDt(v);else if(k=='DTEND')c.e=icsDt(v);else if(k=='SUMMARY')c.n=v.replace(/\\([,;nN\\])/g,(a,b)=>/n/i.test(b)?' ':b);else if(k=='LOCATION')c.l=v.replace(/\\([,;nN\\])/g,(a,b)=>/n/i.test(b)?' ':b);else if(k=='UID')c.u=v;else if(k=='DESCRIPTION')c.D=icsText(v);else if(k=='CATEGORIES')c.cat=icsText(v);else if(k=='RECURRENCE-ID')c.rid=icsDt(v);else if(k=='STATUS'&&v=='CANCELLED')c.x=1;
 else if(k=='RRULE')c.rr=Object.fromEntries(v.split(';').map(x=>x.split('=')));else if(k=='EXDATE')v.split(',').forEach(x=>{const q=icsDt(x);if(q)c.ex.push(iso(q.d))})}}
 evs.filter(e=>e.rid).forEach(o=>{const m=evs.find(e=>!e.rid&&e.u===o.u);if(m)m.ex.push(iso(o.rid.d))});
-const from=today0(),to=new Date(from);to.setDate(to.getDate()+180);const out=[];
+const to=today0();to.setDate(to.getDate()+180);const from=today0();if(back)from.setDate(from.getDate()-back);const out=[];
 for(const e of evs){if(e.x)continue;const s=e.s.d,dur=e.e?e.e.d-s:0,ad=e.s.ad;
 const add=day=>{const os=new Date(day.getFullYear(),day.getMonth(),day.getDate(),s.getHours(),s.getMinutes());out.push({d:iso(day),t:ad?'':hm(os),e:ad||!dur?'':hm(new Date(+os+dur)),n:e.n||'(ohne Titel)',l:e.l||'',u:e.u||'',c:e.cat||'',D:HW.test(e.n||'')?(e.D||'').slice(0,1500):''})};
 if(!e.rr){const end=ad&&e.e?e.e.d:new Date(s.getFullYear(),s.getMonth(),s.getDate()+1);for(let day=new Date(s.getFullYear(),s.getMonth(),s.getDate());(ad?day<end:day<=day)&&day<=to&&(ad||1);day.setDate(day.getDate()+1)){if(day>=from)add(new Date(day));if(!ad)break}continue}
@@ -1136,13 +1148,13 @@ function migCal(){if(!Array.isArray(S.cals)){S.cals=[];const o=S.cal;if(o&&(o.ur
 const calEv=f=>S.cals.filter(c=>!f||f(c)).flatMap(c=>c.ev.map(e=>({...e,_col:c.color,_nm:c.name}))).sort((a,b)=>a.d.localeCompare(b.d)||(a.t||'').localeCompare(b.t||''));
 /* Freie Tage (Ferien, schulfrei, unterrichtsfrei) aus Kalendern mit „Freie Tage im Stundenplan“ */
 const FREE_RE=/ferien|schulfrei|unterrichtsfrei|schulautonom\s+frei|\bfrei\b/i;
-function freeDay(d){if(!Array.isArray(S.cals))return '';for(const c of S.cals){if(c.url!=AG_CAL)continue;const e=c.ev.find(x=>x.d==d&&!x.t&&FREE_RE.test(x.n));if(e)return e.n.replace(/\s*[-–]\s*schulfrei$/i,'').replace(/\s*&\s*(ev\.\s*)?schulautonom(e)?\s+frei(e|er)?\s+(Tage?)/i,'').trim().replace(/^./,m=>m.toUpperCase())||'Frei'}return ''}
+function freeDay(d){if(!Array.isArray(S.cals))return '';for(const c of S.cals){if(c.url!=AG_CAL)continue;const e=c.ev.find(x=>x.d==d&&!x.t&&FREE_RE.test(x.n))||(c.pfree||[]).find(x=>x.d==d);if(e)return e.n.replace(/\s*[-–]\s*schulfrei$/i,'').replace(/\s*&\s*(ev\.\s*)?schulautonom(e)?\s+frei(e|er)?\s+(Tage?)/i,'').trim().replace(/^./,m=>m.toUpperCase())||'Frei'}return ''}
 let calNote='';const calBusy={},calErr={};
 const nextColor=()=>CAL_COLORS.find(c=>!S.cals.some(x=>x.color==c))||CAL_COLORS[S.cals.length%CAL_COLORS.length];
 const nwTxt=n=>n?n+(n==1?' neue Abgabe':' neue Abgaben')+' als To-Do übernommen.':'';
 async function calLoad(c){calBusy[c.id]=1;delete calErr[c.id];render();let nw=0;
 try{let t;if(!W)throw new Error('kein Worker eingetragen, bitte .ics-Datei importieren');try{const ct=new AbortController(),to=setTimeout(()=>ct.abort(),10000);try{const r=await fetch(W+'/cal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:c.url}),cache:'no-store',signal:ct.signal});if(!r.ok)throw new Error(r.status==429?'zu viele Anfragen':r.status==400?'Adresse ungültig':'HTTP '+r.status);t=await r.text()}finally{clearTimeout(to)}if(!/BEGIN:VCALENDAR/.test(t))throw new Error('kein gültiger Kalender')}catch(e){throw e.name=='AbortError'?new Error('Zeitüberschreitung'):e}
-c.ev=parseICS(t);c.ts=Date.now();nw=calToTodos(c);tstN+=calToTests(c);save()}
+calParse(c,t);c.ts=Date.now();nw=calToTodos(c);tstN+=calToTests(c);save()}
 catch(e){calErr[c.id]='nicht ladbar ('+e.message+')'}
 delete calBusy[c.id];return nw}
 async function calFetch(id){const L=S.cals.filter(c=>c.url&&(id==null||c.id==id));if(!L.length)return;let nw=0;for(const c of L)nw+=await calLoad(c);calNote=[nwTxt(nw),tstTxt()].filter(Boolean).join(' ');render()}
@@ -1160,7 +1172,7 @@ $('#cal-all').innerHTML=S.cals.map(c=>{const col=colOk(c.color),st=calBusy[c.id]
 return `<li class="it" style="border-color:${col}"><input type="color" value="${col}" title="Farbe" aria-label="Farbe von ${esc(c.name)}" onchange="calColor(${c.id},this.value)" style="width:34px;height:34px;padding:2px;margin:0;flex:none;cursor:pointer"><div><b>${esc(c.name)}</b><br><span class="${calErr[c.id]?'red':'dim'}">${esc(st)}</span><label class="dim" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" ${c.home!==false?'checked':''} onchange="calHome(${c.id},this.checked)"> Auf Start zeigen</label>${c.url==AG_CAL?'<span class="dim" style="display:block;margin-top:4px">Schulkalender, freie Tage erscheinen im Stundenplan</span>':''}</div><div class="acts">${c.url?bt('calFetch('+c.id+')','Aktualisieren'):''}${bt('calRename('+c.id+')','Umbenennen')}${c.url==AG_CAL?'':bt('calDel('+c.id+')','Entfernen','r')}</div></li>`}).join('');
 const up=calEv().filter(x=>dUntil(x.d)>=0&&dUntil(x.d)<=30);$('#cal-list').innerHTML=up.length?calLi(up):'<p class="dim">Keine Termine in den nächsten 30 Tagen.</p>'}
 /* ===== Startseite anpassen ===== */
-const TILES=[['now','Jetzt'],['exam','Prüfungs-Countdown und Lernplan'],['day','Heute / Nächster Schultag'],['chg','Änderungen für dich'],['cal','Kalender'],['tests','Nächste Tests'],['todos','Offene To-Dos'],['streak','Lern-Streak und Fokus'],['study','Lernzeit diese Woche'],['review','Wochenrückblick']];
+const TILES=[['now','Jetzt'],['exam','Prüfungs-Countdown und Lernplan'],['day','Heute / Nächster Schultag'],['chg','Änderungen für dich'],['dl','Fristen aus dem Schulkalender'],['oev','Heimweg mit den Öffis'],['cal','Kalender'],['tests','Nächste Tests'],['todos','Offene To-Dos'],['streak','Lern-Streak und Fokus'],['study','Lernzeit diese Woche'],['review','Wochenrückblick']];
 function dashOrder(){const d=S.dash=S.dash||{order:[],hide:{}};d.hide=d.hide||{};const o=(d.order||[]).filter(k=>TILES.some(t=>t[0]==k));TILES.forEach(t=>{if(!o.includes(t[0]))o.push(t[0])});d.order=o;return o}
 function applyDash(){const o=dashOrder();let vis=0;$$('.supb').forEach(b=>b.style.display=supOn()?'':'none');o.forEach((k,i)=>{const el=$('[data-t="'+k+'"]');if(!el)return;const h=!!S.dash.hide[k]||(k=='chg'&&!supOn());el.style.order=i;el.style.display=h?'none':'';if(!h)vis++});$('#dash-empty').style.display=vis?'none':''}
 function rDashCfg(){const o=dashOrder();$('#dashcfg').innerHTML=o.map(k=>`<li class="it"><label class="nm" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" ${S.dash.hide[k]?'':'checked'} onchange="dashTog('${k}',this.checked)">${esc(TILES.find(t=>t[0]==k)[1])}</label><div class="acts">${bt("dashMove('"+k+"',-1)",'↑')}${bt("dashMove('"+k+"',1)",'↓')}</div></li>`).join('')}
@@ -1506,6 +1518,7 @@ function remCheck(){if(!S.rem||!('Notification' in window)||Notification.permiss
 const T0=iso(today0()),hr=new Date().getHours(),once=(k,f)=>{if(seen[k]==T0)return;seen[k]=T0;f()};
 S.tests.filter(t=>{const n=dUntil(t.date);return n>=1&&n<=2}).forEach(t=>once('t'+t.id,()=>notify(`${t.type} ${t.subj} ${dTxt(t.date)}`,t.topic||'Zeit für eine letzte Wiederholung.','rem-t'+t.id)));
 const td=S.todos.filter(t=>!t.done&&t.due&&dUntil(t.due)<=1);if(td.length)once('todos',()=>notify(td.length==1?'1 To-Do ist fällig':td.length+' To-Dos sind fällig',td.slice(0,3).map(t=>t.title).join(', '),'rem-todo'));
+deadlines(3).forEach(e=>once('dl'+e.d+e.n,()=>notify('Frist '+dTxt(e.d)+': '+e.n,fmtD(e.d)+(e.t?' · '+e.t+' Uhr':''),'rem-dl')));
 const fd=S.fc.filter(fcDue).length;if(fd>=10&&hr>=16)once('fc',()=>notify(fd+' Karteikarten warten','Ein paar Minuten reichen, um sie zu wiederholen.','rem-fc'));
 for(const k in seen)if(seen[k]<addD(-7))delete seen[k];try{localStorage.setItem('schulhub_rem',JSON.stringify(seen))}catch(e){}}
 /* ---------- Wochenrückblick ---------- */
@@ -1531,7 +1544,7 @@ el.innerHTML=`<div class="eve-top"><span class="disp">${esc(dl)}</span><span cla
 <div class="eve-chips"><button onclick="goView('todo')"><b>${due}</b> ${due==1?'To-Do fällig':'To-Dos fällig'}</button><button onclick="goView('fc')"><b>${fd}</b> ${fd==1?'Karte':'Karten'} zu wiederholen</button>${nt?`<button onclick="goView('test')">${esc(nt.type)} ${esc(nt.subj)} <b>${dTxt(nt.date)}</b></button>`:''}<button onclick="goView('timer')"><b>${k.cur}</b> ${k.cur==1?'Tag':'Tage'} Lernserie</button></div>`}
 /* ---------- Suche und Befehlspalette (Strg/Cmd+K oder /) ---------- */
 const cpN=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
-const CPV={dash:'start startseite home heute',plan:'stundenplan plan stunden woche supplierplan',todo:'to-dos todo aufgaben hausubung',test:'tests prufungen schularbeit klausur termine',cal:'kalender termine ical',grade:'noten wunschnote schnitt schularbeitenrechner',fc:'karteikarten vokabeln lernen karten',mod:'module semester wochenstunden familienbeihilfe',mat:'matura themenpool aufgabenpool mundliche',note:'zusammenfassungen notizen dateien ablage',timer:'lerntimer pomodoro timer',ai:'ki prompts chatgpt claude',links:'links',set:'einstellungen konto sync backup farbe'};
+const CPV={dash:'start startseite home heute fristen heimweg öffis bim bus abfahrt',plan:'stundenplan plan stunden woche supplierplan fehlstunden gefehlt freunde vergleichen teilen',todo:'to-dos todo aufgaben hausubung',test:'tests prufungen schularbeit klausur termine',cal:'kalender termine ical',grade:'noten wunschnote schnitt schularbeitenrechner',fc:'karteikarten vokabeln lernen karten',mod:'module semester wochenstunden familienbeihilfe',mat:'matura themenpool aufgabenpool mundliche',note:'zusammenfassungen notizen dateien ablage',timer:'lerntimer pomodoro timer',ai:'ki prompts chatgpt claude',links:'links',set:'einstellungen konto sync backup farbe'};
 const CPA=[['Neue Aufgabe anlegen','Aktion','to-do hinzufugen erstellen',()=>{goView('todo');setTimeout(()=>$('#t-title').focus(),60)}],['Test oder Prüfung eintragen','Aktion','termin schularbeit neu',()=>{goView('test');setTimeout(()=>$('#x-date').focus(),60)}],['Karteikarten lernen','Aktion','wiederholen vokabeln',()=>{goView('fc');fcStart()}],['Lerntimer starten','Aktion','pomodoro fokus',()=>{goView('timer');tStart()}],['Maturathemen ziehen','Aktion','mundliche ziehung',()=>{goView('mat');mtDraw()}],['Poolaufgabe eintragen','Aktion','mathe aufgabenpool',()=>{goView('mat');setTimeout(()=>$('#pl-nr').focus(),60)}],['Modul hinzufügen','Aktion','semester',()=>{goView('mod');mdEdit()}],['Note eintragen','Aktion','noten',()=>{goView('grade');setTimeout(()=>$('#g-name').focus(),60)}],['Zusammenfassung ablegen','Aktion','notiz datei',()=>{goView('note');setTimeout(()=>$('#n-title').focus(),60)}],['Termine als Kalenderdatei exportieren','Aktion','ics export',icsExport],['Supplierplan aktualisieren','Aktion','neu laden',()=>fetchSup()],['Backup erstellen','Aktion','export sichern',exportData],['Hell oder dunkel umschalten','Aktion','farbschema dark light modus',()=>{const d=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');thSet(d=='dark'?'light':'dark')}],['Rundgang starten','Aktion','hilfe',()=>tourStart()]];
 let cpI=0,cpL=[];
 function cpIdx(){const r=[],add=(t,sub,kw,fn)=>{if(t)r.push({t:String(t),sub,k:cpN(t+' '+sub+' '+(kw||'')),fn})};
@@ -1559,11 +1572,100 @@ function cpKey(e){if(e.isComposing)return;if(e.key=='ArrowDown'){e.preventDefaul
 (()=>{const l=$('#cp-l'),d=$('#cp-dlg');if(!l||!d)return;l.addEventListener('mousemove',e=>{const li=e.target.closest('li[data-i]');if(li&&+li.dataset.i!=cpI)cpSel(+li.dataset.i)});l.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)cpGo(+li.dataset.i)});d.addEventListener('click',e=>{if(e.target==d)d.close()})})();
 /* ---------- Einhängen ---------- */
 try{if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))$('#cp-kbd').textContent='⌘ K'}catch(e){}
-function rExtra(v){if(v=='dash'){eveDraw();rReview()}if(v=='set')remDraw()}
-setInterval(()=>{if($('#dash').classList.contains('on'))eveDraw()},60000);setInterval(remCheck,30*60*1000);
+/* ===================== Abendgym-Extras ===================== */
+const agC=()=>(S.cals||[]).find(c=>c.url==AG_CAL);
+const ehTxt=(a,z)=>a==z?a+'. EH':a+'.–'+z+'. EH';
+/* Schulkalender lesen: kommende Termine, vergangene freie Tage und den letzten Unterrichtsbeginn merken */
+function calParse(c,t){if(c.url!=AG_CAL){c.ev=parseICS(t);return}const all=parseICS(t,220),T=iso(new Date());c.ev=all.filter(e=>e.d>=T);
+c.pfree=all.filter(e=>e.d<T&&!e.t&&FREE_RE.test(e.n)).map(e=>({d:e.d,n:e.n}));const sb=all.filter(e=>e.d<=T&&/unterrichtsbeginn/i.test(e.n)).map(e=>e.d).sort();if(sb.length)c.sem=sb[sb.length-1]}
+
+/* ---------- Fristen aus dem Schulkalender ---------- */
+const FRIST_RE=/frist|notenschluss|modulbuch|abmeld|10-h-regel|anmeldeschluss/i;
+function deadlines(days){const c=agC();if(!c)return[];const seen=new Set();return c.ev.filter(e=>FRIST_RE.test(e.n)&&dUntil(e.d)>=0&&dUntil(e.d)<=days&&!seen.has(e.d+e.n)&&seen.add(e.d+e.n))}
+function rDl(){const el=$('#d-dl');if(!el)return;const L=deadlines(60);
+el.innerHTML=L.length?L.slice(0,5).map(e=>{const n=dUntil(e.d);return `<div class="blk" style="border-color:${n<=3?'var(--red)':n<=14?'var(--yel)':'var(--acc)'}"><div><b>${esc(e.n)}</b><div class="dim">${fmtD(e.d)}${e.t?' · '+e.t+' Uhr':''}</div></div><span class="${n<=3?'red':'dim'}">${dTxt(e.d)}</span></div>`}).join(''):'<p class="grn">Keine Fristen in den nächsten 60 Tagen.</p>'}
+
+/* ---------- Später kommen / früher gehen ---------- */
+function dayShift(date){const wd=(new Date(date+'T00:00').getDay()+6)%7;if(wd>4)return null;const b=blocks(wd,date);if(!b.length)return null;
+const st=x=>x.st||TM[x.from-1][0],en=x=>x.en||TM[x.to-1][1],on=b.filter(x=>!(x.c&&x.c.x=='E'));
+if(!on.length)return{all:1,txt:'entfällt der ganze Unterricht'};
+const f=on[0],l=on[on.length-1],late=f!==b[0],early=l!==b[b.length-1];if(!late&&!early)return null;const p=[];
+if(late){const a=b[0].from,z=f.from-1;p.push('erst ab '+st(f)+' ('+ehTxt(a,z)+(z>a?' entfallen':' entfällt')+')')}
+if(early)p.push('fertig um '+en(l)+' statt '+en(b[b.length-1]));return{late,early,txt:p.join(', ')}}
+function shiftHtml(date,label){const s=dayShift(date);return s?`<p class="${s.all?'red':'yel'}" style="margin-bottom:8px;font-weight:600">${esc(label)} ${esc(s.txt)}</p>`:''}
+
+/* ---------- Heimweg mit den Öffis (Linz Linien über den Worker) ---------- */
+let oevC={k:'',ts:0,d:null,err:''},oevRes=[],oevBusy=0;
+function oevCfg(){if(!S.oev||typeof S.oev!='object')S.oev={};if(!(S.oev.walk>=0))S.oev.walk=5;return S.oev}
+async function oevSearch(){const q=$('#oev-q').value.trim();if(q.length<2)return warn('Bitte mindestens zwei Buchstaben eingeben.');$('#oev-res').innerHTML='<p class="dim">Suche…</p>';
+try{const r=await fetch(W+'/stops?q='+encodeURIComponent(q),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);oevRes=await r.json();
+$('#oev-res').innerHTML=oevRes.length?oevRes.map((s,i)=>`<button class="btn s g" onclick="oevPick(${i})">${esc(s.name)}</button>`).join(''):'<p class="dim">Keine Haltestelle gefunden.</p>'}
+catch(e){$('#oev-res').innerHTML='<p class="red">Suche gerade nicht möglich ('+esc(e.message)+')</p>'}}
+function oevPick(i){const s=oevRes[i];if(!s)return;oevCfg().stop={id:s.id,name:s.name};oevC.k='';$('#oev-res').innerHTML='';$('#oev-q').value='';save();rOevSet();toast('Haltestelle „'+s.name+'“ gespeichert.')}
+function oevSet(k,v){const o=oevCfg();if(k=='walk')o.walk=Math.max(0,Math.min(60,Math.round(+v)||0));else o[k]=String(v).trim().slice(0,80);oevC.k='';save();rOevSet()}
+function rOevSet(){const o=oevCfg();if(!$('#oev-cur'))return;$('#oev-cur').textContent=o.stop?'Haltestelle: '+o.stop.name:'Noch keine Haltestelle gewählt.';$('#oev-walk').value=o.walk;$('#oev-lines').value=o.lines||'';$('#oev-dir').value=o.dir||''}
+function oevEnd(){const n=new Date(),wd=(n.getDay()+6)%7;if(wd>4)return null;const b=blocks(wd,iso(n)).filter(x=>!(x.c&&x.c.x=='E'));if(!b.length)return null;const l=b[b.length-1];return l.en||TM[l.to-1][1]}
+async function rOev(){const el=$('#d-oev');if(!el)return;const o=oevCfg();
+if(!o.stop){el.innerHTML='<p class="dim">Wähle unter Einstellungen bei „Heimweg mit den Öffis“ deine Haltestelle bei der Schule.</p>';return}
+const end=oevEnd();if(!end){el.innerHTML='<p class="dim">Heute kein Unterricht.</p>';return}
+const tm=s=>{const p=s.split(':');return +p[0]*60+ +p[1]},n=new Date(),now=n.getHours()*60+n.getMinutes(),ready=tm(end)+(+o.walk||0);
+if(now>ready+60){el.innerHTML='<p class="dim">Der Unterricht ist für heute vorbei.</p>';return}
+const from=Math.max(ready,now),p2=v=>String(v).padStart(2,'0'),hh=p2(Math.floor(from/60)),mm=p2(from%60),d=p2(n.getDate())+'.'+p2(n.getMonth()+1)+'.'+n.getFullYear(),k=o.stop.id+'|'+d+'|'+hh+mm;
+const head=`<p class="dim" style="margin-bottom:6px">Schluss um ${end}, ${o.walk} Min. zur Haltestelle ${esc(o.stop.name.replace(/^Linz\/Donau,?\s*/,''))}</p>`;
+if(oevC.k!==k||Date.now()-oevC.ts>120000){if(oevBusy)return;oevBusy=1;if(!oevC.d)el.innerHTML=head+'<p class="dim">Abfahrten werden geladen…</p>';
+try{const r=await fetch(W+'/dep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stop:o.stop.id,date:d,time:hh+mm}),cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);oevC={k,ts:Date.now(),d:await r.json(),err:''}}
+catch(e){oevC={k,ts:Date.now(),d:null,err:e.message}}finally{oevBusy=0}}
+if(oevC.err){el.innerHTML=head+`<p class="red">Abfahrten gerade nicht ladbar (${esc(oevC.err)})</p>`;return}
+const ln=(o.lines||'').split(/[\s,;]+/).filter(Boolean).map(x=>x.toUpperCase()),dr=(o.dir||'').split(/[,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean),
+hm2=s=>{const t=new Date(s);return p2(t.getHours())+':'+p2(t.getMinutes())};
+const L=(oevC.d||[]).filter(x=>(!ln.length||ln.includes(String(x.line).toUpperCase()))&&(!dr.length||dr.some(z=>String(x.dest).toLowerCase().includes(z)))).slice(0,4);
+el.innerHTML=head+(L.length?L.map(x=>{const pl=hm2(x.t),late=x.e?Math.round((new Date(x.e)-new Date(x.t))/60000):0;
+return `<div class="blk"><div><b>${esc(x.type)} ${esc(x.line)}</b> <span class="dim">nach ${esc(x.dest)}${x.pf?' · Steig '+esc(x.pf):''}</span></div><span style="text-align:right">${late>=1?`<s class="dim">${pl}</s> <b class="red">${hm2(x.e)}</b>`:`<b>${pl}</b>`}${x.e?'<br><span class="dim" style="font-size:var(--fs-xs)">Echtzeit</span>':''}</span></div>`}).join(''):'<p class="dim">Keine passenden Abfahrten gefunden.</p>')}
+
+/* ---------- Fehlstunden pro Modul ---------- */
+function absCfg(){if(!S.abs||typeof S.abs!='object'||Array.isArray(S.abs))S.abs={};if(!(S.absLim>0))S.absLim=25;return S.abs}
+function absSet(d,list){const A=absCfg(),di=(new Date(d+'T00:00').getDay()+6)%7;if(d>iso(new Date()))return warn('Fehlstunden kannst du erst am Tag selbst eintragen.');
+const L=list.filter(e=>S.tt[di]&&S.tt[di][e]);if(!L.length)return;const on=L.every(e=>A[d+'|'+e]);L.forEach(e=>{if(on)delete A[d+'|'+e];else A[d+'|'+e]=S.tt[di][e].s});save();render()}
+const absTog=(d,e)=>absSet(d,[e]);
+function absBlk(d,a,z){const L=[];for(let e=a-1;e<z;e++)L.push(e);absSet(d,L)}
+function absStats(){const A=absCfg(),c=agC(),start=S.semStart||(c&&c.sem)||'';if(!start)return{start:'',rows:[]};const T=iso(new Date()),held={},miss={};
+for(const d=new Date(start+'T00:00');iso(d)<=T;d.setDate(d.getDate()+1)){const di=(d.getDay()+6)%7,ds=iso(d);if(di>4||freeDay(ds))continue;(S.tt[di]||[]).forEach(l=>{if(l&&l.s)held[l.s]=(held[l.s]||0)+1})}
+for(const k in A){if(k.split('|')[0]<start)continue;miss[A[k]]=(miss[A[k]]||0)+1}
+return{start,rows:[...new Set([...Object.keys(held),...Object.keys(miss)])].sort().map(s=>({s,h:held[s]||0,m:miss[s]||0,p:held[s]?Math.round((miss[s]||0)/held[s]*100):0}))}}
+function rAbs(){const el=$('#abs-list');if(!el)return;absCfg();const st=absStats();$('#abs-lim').value=S.absLim;$('#abs-start').value=st.start;
+if(!st.start){el.innerHTML='<p class="dim">Der Semesterbeginn ist noch nicht bekannt. Trag ihn unten ein.</p>';return}
+const R=st.rows.filter(r=>r.h||r.m);el.innerHTML=R.length?R.map(r=>{const w=r.p>=S.absLim,y=!w&&r.p>=S.absLim*.75;
+return `<div class="blk" style="border-color:${w?'var(--red)':y?'var(--yel)':'var(--grn)'}"><div><b>${esc(r.s)}</b> <span class="dim">${r.m} von ${r.h} EH gefehlt</span>${w?'<div class="red" style="font-size:var(--fs-sm)">Grenze erreicht</div>':y?'<div class="yel" style="font-size:var(--fs-sm)">Bald an der Grenze</div>':''}</div><b class="${w?'red':y?'yel':'grn'}">${r.p} %</b></div>`}).join(''):'<p class="dim">Noch keine Stunden im Plan.</p>'}
+
+/* ---------- Stundenplan mit Freunden vergleichen ---------- */
+const frEnc=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const frDec=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function frShare(){const url=location.origin+location.pathname+'#plan='+frEnc(JSON.stringify({n:S.me||'',t:S.tt.map(r=>r.map(l=>l?[l.s,l.t||'']:0))}));
+if(navigator.share)navigator.share({title:'Mein Stundenplan',url}).catch(()=>{});
+else navigator.clipboard.writeText(url).then(()=>toast('Link kopiert. Schick ihn an deine Freunde.'),()=>form('Link zum Teilen',[{label:'Link',value:url}],'Fertig'))}
+async function frImport(){const m=location.hash.match(/^#plan=([\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);let o;
+try{o=JSON.parse(frDec(m[1]))}catch(e){o=null}if(!o||!Array.isArray(o.t))return warn('Der Stundenplan-Link ist ungültig.');
+const v=await form('Stundenplan speichern',[{label:'Name',value:String(o.n||'').slice(0,40),placeholder:'z. B. Lisa'}],'Speichern','Damit siehst du unter „Stundenplan“, wo ihr gemeinsam sitzt und wann ihr beide frei habt.');if(!v)return;
+const tt=Array.from({length:5},(_,d)=>Array.from({length:TM.length},(_,e)=>{const x=o.t[d]&&o.t[d][e];return Array.isArray(x)&&x[0]?[String(x[0]).slice(0,20),String(x[1]||'').slice(0,20)]:0}));
+if(!Array.isArray(S.friends))S.friends=[];const name=String(v[0]||'').trim().slice(0,40)||'Freund';let f=S.friends.find(x=>x.name==name);if(f)f.tt=tt;else{f={id:uid(),name,tt};S.friends.push(f)}
+S.frSel=f.id;save();goView('plan');toast('Plan von '+name+' gespeichert.')}
+function frDel(id){const f=(S.friends||[]).find(x=>x.id==id);if(f)undoDel('friends',f,'Plan von „'+f.name+'“')}
+function rFriends(){const el=$('#fr-box');if(!el)return;const F=Array.isArray(S.friends)?S.friends:[];
+if(!F.length){el.innerHTML='<p class="dim">Noch keine Pläne gespeichert. Lass dir den Link von deinen Freunden schicken.</p>';return}
+const f=F.find(x=>x.id==S.frSel)||F[0],U=x=>String(x||'').trim().toUpperCase();
+const runs=(L,key)=>{const o=[];L.forEach(e=>{const p=o[o.length-1];if(p&&p[1]==e-1&&key(e)==key(p[0]))p[1]=e;else o.push([e,e])});return o};
+let h=`<div class="row" style="margin-bottom:8px">${F.map(x=>`<button class="btn s ${x.id==f.id?'':'g'}" onclick="S.frSel=${x.id};save();rFriends()">${esc(x.name)}</button>`).join('')}</div>`;
+h+=DN.slice(0,5).map((dn,d)=>{const me=S.tt[d]||[],fr=f.tt[d]||[],same=[],free=[],used=[];for(let e=0;e<TM.length;e++)if(me[e]||fr[e])used.push(e);
+const lo=used.length?used[0]:-1,hi=used.length?used[used.length-1]:-1;
+for(let e=0;e<TM.length;e++){const a=me[e],b=fr[e];if(a&&b&&U(a.s)==U(b[0])&&(!a.t||!b[1]||U(a.t)==U(b[1])))same.push(e);else if(!a&&!b&&e>lo&&e<hi)free.push(e)}
+const sm=runs(same,e=>U(me[e].s)).map(([a,z])=>`<b>${esc(me[a].s)}</b> ${ehTxt(a+1,z+1)}`),fe=runs(free,()=>0).map(([a,z])=>ehTxt(a+1,z+1)),none=!used.length;
+return `<div class="blk"><div><b>${dn}</b>${sm.length?`<div class="grn" style="font-size:var(--fs-sm)">Gemeinsam: ${sm.join(', ')}</div>`:''}${fe.length?`<div class="dim" style="font-size:var(--fs-sm)">Beide frei: ${fe.join(', ')}</div>`:''}${none?'<div class="dim" style="font-size:var(--fs-sm)">Beide kein Unterricht</div>':''}${!sm.length&&!fe.length&&!none?'<div class="dim" style="font-size:var(--fs-sm)">Keine gemeinsamen Stunden</div>':''}</div></div>`}).join('');
+el.innerHTML=h+`<div class="row" style="margin-top:6px">${bt('frDel('+f.id+')','Plan von '+esc(f.name)+' entfernen','r')}</div>`}
+function rExtra(v){if(v=='dash'){eveDraw();rReview();rDl();rOev()}if(v=='set'){remDraw();rOevSet()}if(v=='plan'){rAbs();rFriends()}}
+setInterval(()=>{if($('#dash').classList.contains('on')){eveDraw();rOev()}},60000);setInterval(remCheck,30*60*1000);
 migCal();migStudy(S);applySchool();gateUpdate();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}fillSubjects();tRestore();render();
 /* Installierbar und offline nutzbar, sobald der Hub über https läuft */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if($('#plan').classList.contains('on'))rPlan()},200)});
-fetchSup();calFetch();acHash();fcHash();syncNow();setTimeout(remCheck,4000);setInterval(()=>{fetchSup();calFetch()},30*60*1000);setInterval(syncNow,5*60*1000);setInterval(()=>{rNow();nowLine()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+fetchSup();calFetch();acHash();fcHash();setTimeout(frImport,600);syncNow();setTimeout(remCheck,4000);setInterval(()=>{fetchSup();calFetch()},30*60*1000);setInterval(syncNow,5*60*1000);setInterval(()=>{rNow();nowLine()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 </script></body></html>

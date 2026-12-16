@@ -180,6 +180,73 @@ async function loadPlan(url) {
   return h;
 }
 
+/* ===================== Linz Linien (Haltestellen und Abfahrten) ===================== */
+const EFA = 'https://www.linzag.at/static/';
+async function efa(path, ttl) {
+  const r = await fetch(EFA + path, { headers: { 'Accept': 'application/json', 'User-Agent': 'Schul-Hub/1.1' }, signal: AbortSignal.timeout(8000), cf: { cacheTtl: ttl, cacheEverything: true } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = await readLimited(r, 2e6);
+  if (t === null) throw new Error('Antwort zu groß');
+  return JSON.parse(t);
+}
+async function findStops(q) {
+  const j = await efa('XML_STOPFINDER_REQUEST?locationServerActive=1&outputFormat=rapidJSON&type_sf=any&name_sf=' + encodeURIComponent(q), 3600);
+  return (j.locations || []).filter(l => l.type === 'stop').slice(0, 8).map(l => ({ id: l.id, name: l.name }));
+}
+async function departures(stop, date, time) {
+  const j = await efa('XML_DM_REQUEST?locationServerActive=1&type_dm=any&mode=direct&outputFormat=rapidJSON&useRealtime=1&limit=20&name_dm=' + encodeURIComponent(stop) +
+    '&itdDateDayMonthYear=' + date + '&itdTime=' + time, 30);
+  return (j.stopEvents || []).map(e => {
+    const t = e.transportation || {};
+    return { t: e.departureTimePlanned, e: e.departureTimeEstimated || '', line: t.number || t.disassembledName || '', dest: (t.destination || {}).name || '', type: (t.product || {}).name || '', pf: ((e.location || {}).properties || {}).platform || '' };
+  });
+}
+
+/* ===================== Fristen aus dem Schulkalender ===================== */
+const AG_CAL = 'https://calendar.google.com/calendar/ical/5349026305dd0ae20c6372a79100a9b0605c90c42acba6a1c5a75fe1a4e43727%40group.calendar.google.com/public/basic.ics';
+const FRIST_RE = /frist|notenschluss|modulbuch|abmeld|10-h-regel|anmeldeschluss/i;
+const viDate = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+const viHour = d => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vienna', hour: '2-digit', hourCycle: 'h23' }).format(d);
+function icsEvents(txt) {
+  const out = [];
+  for (const b of txt.replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1)) {
+    const st = (b.match(/^DTSTART[^:\n]*:(\S+)/m) || [])[1], n = (b.match(/^SUMMARY[^:\n]*:(.*)$/m) || [])[1];
+    if (!st || !n || /^STATUS:CANCELLED/m.test(b)) continue;
+    const m = st.match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?/);
+    if (!m) continue;
+    const d = m[7] ? viDate(new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]))) : m[1] + '-' + m[2] + '-' + m[3];
+    out.push({ d, n: n.replace(/\\([,;\\])/g, '$1').replace(/\\n/gi, ' ').trim() });
+  }
+  return out;
+}
+// einmal pro Tag ab 9 Uhr: Fristen in 1 und 3 Tagen an alle Abos melden
+async function checkDeadlines(env) {
+  if (!pushReady(env)) return 'keine Push-Schlüssel';
+  const now = new Date();
+  if (viHour(now) < 9) return 'noch zu früh';
+  const today = viDate(now), key = 'dl_' + today;
+  if (await env.SYNC.get(key)) return 'heute schon erledigt';
+  const out = await fetchSafe(new URL(AG_CAL), 'text/calendar, */*;q=0.5', 3600);
+  if (out.error || !out.res.ok) return 'Kalender nicht erreichbar';
+  const txt = await readLimited(out.res, MAX_ICS);
+  if (!txt || !txt.includes('BEGIN:VCALENDAR')) return 'kein Kalender';
+  await env.SYNC.put(key, '1', { expirationTtl: 3 * 86400 });
+  const add = n => { const p = today.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); };
+  const d1 = add(1), d3 = add(3), seen = new Set();
+  const hits = icsEvents(txt).filter(e => FRIST_RE.test(e.n) && (e.d === d1 || e.d === d3) && !seen.has(e.d + e.n) && seen.add(e.d + e.n));
+  if (!hits.length) return 'keine Fristen';
+  const when = e => e.d === d1 ? 'Morgen' : 'In 3 Tagen';
+  const msg = { title: hits.length === 1 ? 'Frist ' + when(hits[0]).toLowerCase() : hits.length + ' Fristen stehen an', body: hits.slice(0, 4).map(e => when(e) + ': ' + e.n).join('\n'), tag: 'frist-' + today, url: './' };
+  let sent = 0;
+  for (const s of await listSubs(env)) {
+    try {
+      const st = await sendPush(s.sub, msg, env);
+      if (st === 404 || st === 410) await env.SYNC.delete(s.k); else sent++;
+    } catch (e) { /* einzelnes Abo überspringen */ }
+  }
+  return hits.length + ' Fristen, ' + sent + ' Meldungen';
+}
+
 /* ===================== Web Push (RFC 8291 + VAPID, RFC 8292) ===================== */
 const te = new TextEncoder();
 const b64u = u => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -409,6 +476,25 @@ export default {
       return txt('nicht gefunden', 404);
     }
 
+    // Linz Linien: Haltestellen suchen
+    if (u.pathname === '/stops' && req.method === 'GET') {
+      if (await limited(req, env)) return txt('Zu viele Anfragen', 429, { 'Retry-After': '60' });
+      const q = (u.searchParams.get('q') || '').trim();
+      if (q.length < 2 || q.length > 60) return txt('ungültige Suche', 400);
+      try { return txt(JSON.stringify(await findStops(q)), 200, { 'Content-Type': 'application/json' }); }
+      catch (e) { return txt('Linz AG nicht erreichbar', 502); }
+    }
+
+    // Linz Linien: Abfahrten ab einer Haltestelle zu einer Uhrzeit (Echtzeit, 30 Sekunden zwischengespeichert)
+    if (u.pathname === '/dep') {
+      if (req.method !== 'POST') return txt('', 405);
+      if (await limited(req, env)) return txt('Zu viele Anfragen', 429, { 'Retry-After': '60' });
+      const j = await readJson(req);
+      if (!j || !/^[\w:.\-]{3,40}$/.test(j.stop || '') || !/^\d\d\.\d\d\.\d{4}$/.test(j.date || '') || !/^\d{4}$/.test(j.time || '')) return txt('ungültige Anfrage', 400);
+      try { return txt(JSON.stringify(await departures(j.stop, j.date, j.time)), 200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); }
+      catch (e) { return txt('Linz AG nicht erreichbar', 502); }
+    }
+
     // Supplierplan der eigenen Schule (5 Minuten zwischengespeichert)
     if (u.pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
       try {
@@ -420,8 +506,8 @@ export default {
     return txt('nicht gefunden', 404);
   },
 
-  // Cron-Trigger (wrangler.toml): prüft die Supplierpläne und verschickt Meldungen
+  // Cron-Trigger (wrangler.toml): prüft die Supplierpläne und die Fristen und verschickt Meldungen
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(checkPlans(env));
+    ctx.waitUntil(Promise.all([checkPlans(env), checkDeadlines(env).catch(() => null)]));
   }
 };

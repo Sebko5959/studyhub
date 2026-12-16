@@ -1,6 +1,6 @@
 # Supplierplan-Worker
 
-Sicherung des Cloudflare-Workers `supplierplan` (Stand 10.12.2026, direkt von Cloudflare gelesen).
+Code des Cloudflare-Workers `supplierplan` (Stand 16.12.2026, so auf Cloudflare deployt). Routen: / (Supplierplan), /page, /cal, /sync, /push/*, /stops und /dep (Linz Linien). Der Zeitplan prüft Supplierplan und Fristen.
 
 - `worker.js`: Code des Workers. Der Block zwischen `PARSER-START` und `PARSER-END` muss gleich sein wie in `../index.html`.
 - `wrangler.toml`: Einstellungen (KV-Speicher `SYNC` = schulhub-sync, Zeitplan alle 15 Minuten). Geheime Schlüssel liegen nur auf Cloudflare.
