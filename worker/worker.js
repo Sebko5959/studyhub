@@ -151,7 +151,7 @@ function htmlText(h){return String(h).replace(/<head[\s\S]*?<\/head>|<script[\s\
 .replace(/<\/(td|th)>/gi,'\t').replace(/<\/(tr|p|div|li|h\d|table)>|<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,'')
 .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,e)=>{if(e[0]=='#'){const n=e[1].toLowerCase()=='x'?parseInt(e.slice(2),16):+e.slice(1);try{return String.fromCodePoint(n)}catch(x){return m}}return ENT[e]??m}).replace(/\u00a0/g,' ')}
 function mkDate(d,m,y){const now=new Date();let Y=y?+y:now.getFullYear();if(!y){const t=new Date(Y,m-1,d);if(t-now>180*864e5)Y--;else if(now-t>180*864e5)Y++}return iso(new Date(Y,m-1,d))}
-function unitsOf(s){const o=[];s.replace(/(\d)\s*[-–]\s*(\d)/g,(a,x,y)=>{for(let i=+x;i<=+y;i++)o.push(i);return ' '});(s.match(/\d/g)||[]).forEach(x=>o.push(+x));return [...new Set(o)].sort()}
+function unitsOf(s){const o=[];s.replace(/(\d)\.?\s*[-–]\s*(\d)/g,(a,x,y)=>{for(let i=+x;i<=+y;i++)o.push(i);return ' '});(s.match(/\d/g)||[]).forEach(x=>o.push(+x));return [...new Set(o)].sort()}
 /* Liest JEDES Format: HTML, Tabellen-Kopie, Markdown, reiner Text, auch ganze Seiten */
 function parseAny(raw){let t=String(raw||'').replace(/\u00a0/g,' ').replace(/\|/g,'\t');
 if(/<[a-z!][^>]*>/i.test(t))t=htmlText(t);
