@@ -895,7 +895,7 @@ h+=`<td class="${cl}${editMode?' ed':''}" ${editMode?`onclick="editCell(${d},${e
 $('#tt').innerHTML=h+'</table>';}
 /* Schmale Bildschirme: Tagesliste statt Tabelle, Änderungen ausgeschrieben */
 function rPlanList(wd){const t=iso(new Date());$('#tt').innerHTML=wd.map((d,di)=>{const b=blocks(di,iso(d)),today=iso(d)==t;
-return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(freeDay(iso(d))?`<p class="grn" style="margin-bottom:6px">Frei: ${esc(freeDay(iso(d)))}</p>`:b.length?b.map(blkHtml).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
+return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(freeDay(iso(d))?`<p class="grn" style="margin-bottom:6px">${(f=>/frei/i.test(f)?esc(f):'Frei: '+esc(f))(freeDay(iso(d)))}</p>`:b.length?b.map(blkHtml).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
 /* Dashboard */
 /* Jetzt / als Nächstes */
 function rNow(){const el=$('#d-now');if(!el)return;const n=new Date(),wd=(n.getDay()+6)%7,mins=n.getHours()*60+n.getMinutes(),tm=s=>{const p=s.split(':');return +p[0]*60+ +p[1]};
@@ -1161,7 +1161,7 @@ function migCal(){if(!Array.isArray(S.cals)){S.cals=[];const o=S.cal;if(o&&(o.ur
 const calEv=f=>S.cals.filter(c=>!f||f(c)).flatMap(c=>c.ev.map(e=>({...e,_col:c.color,_nm:c.name}))).sort((a,b)=>a.d.localeCompare(b.d)||(a.t||'').localeCompare(b.t||''));
 /* Freie Tage (Ferien, schulfrei, unterrichtsfrei) aus Kalendern mit „Freie Tage im Stundenplan“ */
 const FREE_RE=/ferien|schulfrei|unterrichtsfrei|schulautonom\s+frei|\bfrei\b/i;
-function freeDay(d){if(!Array.isArray(S.cals))return '';for(const c of S.cals){if(!c.free)continue;const e=c.ev.find(x=>x.d==d&&!x.t&&FREE_RE.test(x.n));if(e)return e.n.replace(/\s*[-–]\s*schulfrei$/i,'').replace(/\s*&\s*(ev\.\s*)?schulautonom(e)?\s+frei(e|er)?\s+(Tage?)/i,'').trim()||'frei'}return ''}
+function freeDay(d){if(!Array.isArray(S.cals))return '';for(const c of S.cals){if(!c.free)continue;const e=c.ev.find(x=>x.d==d&&!x.t&&FREE_RE.test(x.n));if(e)return e.n.replace(/\s*[-–]\s*schulfrei$/i,'').replace(/\s*&\s*(ev\.\s*)?schulautonom(e)?\s+frei(e|er)?\s+(Tage?)/i,'').trim().replace(/^./,m=>m.toUpperCase())||'Frei'}return ''}
 function calFree(id,on){const c=S.cals.find(x=>x.id==id);if(c){c.free=on;save();render()}}
 let calNote='';const calBusy={},calErr={};
 const nextColor=()=>CAL_COLORS.find(c=>!S.cals.some(x=>x.color==c))||CAL_COLORS[S.cals.length%CAL_COLORS.length];
