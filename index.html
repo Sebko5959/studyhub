@@ -51,7 +51,7 @@ li.it input[type=checkbox]{width:auto;margin:0;flex:none}
 .tt{width:100%;min-width:560px;border-collapse:collapse;table-layout:fixed}
 .tt th,.tt td{border:1px solid var(--bd);padding:8px 5px;text-align:center;font-size:var(--fs-sm);vertical-align:top}
 .tt th{background:var(--side);color:var(--acc)}.tt th.today{background:var(--hov)}
-.tt td.f{color:var(--mute)}.tt td.l{background:var(--cl);font-weight:600}.tt.edit td.ed{cursor:pointer;outline:1px dashed var(--bd)}.tt.edit td.ed:hover{outline-color:var(--acc)}
+.tt td.f{color:var(--mute)}.tt td.fr{color:var(--grn);background:var(--hov)}.tt td.fr b{color:var(--dim);font-weight:400;text-decoration:line-through}.tt th .fr{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--grn);margin-top:2px}.tt td.l{background:var(--cl);font-weight:600}.tt.edit td.ed{cursor:pointer;outline:1px dashed var(--bd)}.tt.edit td.ed:hover{outline-color:var(--acc)}
 .tt td small{display:block;font-weight:400;color:var(--dim);margin-top:2px}
 .tt td.e{background:var(--ce);color:var(--red)}.tt td.e b{text-decoration:line-through}
 .tt td.s{background:var(--cs)}.tt td.v{background:var(--cv)}.tt td.r{background:var(--cr)}.tt td.sa{background:var(--csa)}
@@ -598,6 +598,7 @@ const TM_ABEND=[['17:00','17:45'],['17:45','18:30'],['18:45','19:30'],['19:30','
 const TM_TAG=[['08:00','08:50'],['08:55','09:45'],['10:00','10:50'],['10:55','11:45'],['11:50','12:40'],['12:45','13:35'],['13:40','14:30'],['14:35','15:25']];
 let TM=TM_TAG;
 const LEG_SUP='https://www.abendgym.at/termine/supplierplan/';
+const AG_CAL='https://calendar.google.com/calendar/ical/5349026305dd0ae20c6372a79100a9b0605c90c42acba6a1c5a75fe1a4e43727%40group.calendar.google.com/public/basic.ics';
 const LEGACY_SCHOOL={name:'Abendgymnasium',level:'Abendgymnasium in Österreich (Maturaniveau)',supUrl:LEG_SUP,worker:'https://supplierplan.trecka-peter123.workers.dev',times:TM_ABEND};
 const L=(s,t,r)=>({s,t,r});
 const SAA=(g,max)=>['Listening','Reading','Language in Use','Writing'].map((n,i)=>({n,g:g?(i<2?'Rezeptiv':'Produktiv'):'',w:25,max,p:''}));
@@ -698,7 +699,8 @@ function schTime(i,j,v){if(!v)return;S.school.times[i][j]=v;applySchool();save()
 function schAdd(){const t=S.school.times,e=t.length?t[t.length-1][1]:'08:00';t.push([addMin(e,5),addMin(e,50)]);applySchool();save();render()}
 async function schRm(i){const t=S.school.times;if(t.length<2)return warn('Mindestens eine Einheit muss bleiben.');if(!await ask('Einheit '+(i+1)+' entfernen?','Die Einträge dieser Einheit im Stundenplan gehen verloren.','Entfernen',1))return;t.splice(i,1);S.tt.forEach(r=>r.splice(i,1));applySchool();save();render()}
 async function schPreset(k){if(!await ask('Unterrichtszeiten ersetzen?','Die Zeiten werden durch die Vorlage ersetzt. Eingetragene Fächer bleiben, soweit Platz ist.','Ersetzen'))return;S.school.times=structuredClone(k=='abend'?TM_ABEND:TM_TAG);applySchool();save();render()}
-async function schAbend(){if(!await ask('Auf Abendgymnasium einstellen?','Zeiten, Supplierplan und Worker werden überschrieben. Deine Einträge bleiben.','Einstellen'))return;S.school={...structuredClone(LEGACY_SCHOOL),mode:'school'};applySchool();save();render();fetchSup()}
+async function schAbend(){if(!await ask('Auf Abendgymnasium einstellen?','Zeiten, Supplierplan, Worker und der Schulkalender mit den freien Tagen werden eingestellt. Deine Einträge bleiben.','Einstellen'))return;S.school={...structuredClone(LEGACY_SCHOOL),mode:'school'};applySchool();
+let c=S.cals.find(x=>x.url==AG_CAL);if(c)c.free=true;else{c={id:uid(),name:'Abendgymnasium',url:AG_CAL,color:nextColor(),ev:[],ts:0,home:true,free:true};S.cals.push(c)}save();render();fetchSup();calFetch(c.id)}
 function rSchool(){const s=S.school;$('#sch-mode').value=s.mode||'school';$('#sch-sbox').style.display=s.mode=='uni'?'none':'';$('#sch-name').value=s.name||'';$('#sch-level').value=s.level||'';$('#sch-sup').value=s.supUrl||'';$('#sch-wk').value=s.worker||'';
 $('#sch-times').innerHTML=s.times.map((t,i)=>`<div class="tm-r"><b>${i+1}.</b><input type="time" value="${esc(t[0])}" aria-label="${i+1}. Einheit Beginn" onchange="schTime(${i},0,this.value)"><input type="time" value="${esc(t[1])}" aria-label="${i+1}. Einheit Ende" onchange="schTime(${i},1,this.value)"><button class="btn s r" onclick="schRm(${i})" aria-label="${i+1}. Einheit entfernen">×</button></div>`).join('')}
 /* Seite über den eigenen Worker laden: Abendgymnasium über die Standardroute, andere Schulen über /page */
@@ -869,7 +871,7 @@ function setSync(m){if(!supOn()){const t='Supplierplan nicht eingerichtet. Adres
 /* Lehrer abgleichen: gleiches Modulkürzel kann mehrere Gruppen haben (z. B. E3 bei FAB und E3 bei SCH). Fehlt ein Kürzel, zählt nur das Modul. */
 const tchSet=t=>String(t||'').toUpperCase().split(/[\/,;+\s]+/).filter(Boolean),tchOk=(a,b)=>{const x=tchSet(a),y=tchSet(b);return !x.length||!y.length||x.some(v=>y.includes(v))};
 const findChg=(date,eh,s,t)=>dUntil(date)<0?undefined:S.sup.rows.find(r=>r.d===date&&r.u.includes(eh)&&r.c.toUpperCase()===String(s).toUpperCase()&&tchOk(r.t,t));
-function blocks(di,date){if(UNI())return uniBlocks(di,date);const out=[];for(let e=0;e<TM.length;e++){const l=S.tt[di][e];if(!l)continue;const c=findChg(date,e+1,l.s,l.t),k=l.s+(c?c.x+c.n+c.r:''),p=out[out.length-1];
+function blocks(di,date){if(freeDay(date))return [];if(UNI())return uniBlocks(di,date);const out=[];for(let e=0;e<TM.length;e++){const l=S.tt[di][e];if(!l)continue;const c=findChg(date,e+1,l.s,l.t),k=l.s+(c?c.x+c.n+c.r:''),p=out[out.length-1];
 if(p&&p.k===k&&p.to===e)p.to=e+1;else out.push({k,l,c,from:e+1,to:e+1})}return out}
 const blkHtml=b=>`<div class="blk ${b.c?(CH[b.c.x]||['','x'])[1]:''}"><div><b>${esc(b.l.s)}</b> <span class="dim">${esc(b.l.t)} · ${esc(b.c&&b.c.r?b.c.r:b.l.r)}</span>${b.c?`<div class="${b.c.x=='E'?'red':'yel'}" style="font-size:var(--fs-sm)">${esc(chTxt(b.c))}</div>`:''}</div><span class="dim" style="text-align:right">${b.st||TM[b.from-1][0]}–${b.en||TM[b.to-1][1]}${b.st?'':'<br>'+(b.from==b.to?b.from+'. EH':b.from+'.–'+b.to+'. EH')}</span></div>`;
 /* Stundenplan */
@@ -887,13 +889,13 @@ function rPlan(){const u=UNI(),wd=weekDates(wkOff),t=iso(new Date());$('#editbtn
 $('#wk-lbl').textContent=wkLabel(wd);$('#wk-now').disabled=wkOff==0;
 if(u)return rPlanUni(wd);
 if(!editMode&&narrow())return rPlanList(wd);
-let h=`<table class="tt ${editMode?'edit':''}"><tr><th style="width:80px" scope="col">EH</th>${wd.map((d,i)=>`<th scope="col" class="${iso(d)==t?'today':''}">${DS[i]}<br><small>${d.getDate()}.${d.getMonth()+1}.</small></th>`).join('')}</tr>`;
-for(let e=0;e<TM.length;e++){h+=`<tr><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s,l.t),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f';
+const fr=wd.map(d=>freeDay(iso(d)));let h=`<table class="tt ${editMode?'edit':''}"><tr><th style="width:80px" scope="col">EH</th>${wd.map((d,i)=>`<th scope="col" class="${iso(d)==t?'today':''}">${DS[i]}<br><small>${d.getDate()}.${d.getMonth()+1}.</small>${!editMode&&fr[i]?`<span class="fr">${esc(fr[i])}</span>`:''}</th>`).join('')}</tr>`;
+for(let e=0;e<TM.length;e++){h+=`<tr><td><b>${e+1}.</b><small style="display:block;color:var(--dim);font-size:var(--fs-xs);font-weight:400">${TM[e][0]}<br>${TM[e][1]}</small></td>`;for(let d=0;d<5;d++){if(!editMode&&fr[d]){const l=S.tt[d][e];h+=`<td class="fr" title="${esc(fr[d])}">${l?`<b>${esc(l.s)}</b><small>frei</small>`:'frei'}</td>`;continue}const l=S.tt[d][e],c=l&&findChg(iso(wd[d]),e+1,l.s,l.t),cl=l?(c?(CH[c.x]||['','l'])[1]:'l'):'f';
 h+=`<td class="${cl}${editMode?' ed':''}" ${editMode?`onclick="editCell(${d},${e})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();editCell(${d},${e})}" tabindex="0" role="button" aria-label="${DN[d]}, ${e+1}. Einheit bearbeiten"`:''}>${l?`<b>${esc(l.s)}</b><small>${esc(l.t)} / ${esc(c&&c.r?c.r:l.r)}</small>${c?`<span class="tag">${esc(chTxt(c))}</span>`:''}`:(editMode?'+':'–')}</td>`}h+='</tr>';if(e<TM.length-1&&TM[e+1][0]>TM[e][1]){const a=[TM[e][1],TM[e+1][0]];h+=`<tr><td colspan="6" class="dim" style="padding:3px">Pause ${a[0]}–${a[1]}</td></tr>`}}
 $('#tt').innerHTML=h+'</table>';}
 /* Schmale Bildschirme: Tagesliste statt Tabelle, Änderungen ausgeschrieben */
 function rPlanList(wd){const t=iso(new Date());$('#tt').innerHTML=wd.map((d,di)=>{const b=blocks(di,iso(d)),today=iso(d)==t;
-return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(b.length?b.map(blkHtml).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
+return `<div class="day-h" ${today?'style="color:var(--acc)"':''}>${DN[di]}, ${d.getDate()}.${d.getMonth()+1}.${today?' · heute':''}</div>`+(freeDay(iso(d))?`<p class="grn" style="margin-bottom:6px">Frei: ${esc(freeDay(iso(d)))}</p>`:b.length?b.map(blkHtml).join(''):'<p class="dim" style="margin-bottom:6px">Kein Unterricht</p>')}).join('')}
 /* Dashboard */
 /* Jetzt / als Nächstes */
 function rNow(){const el=$('#d-now');if(!el)return;const n=new Date(),wd=(n.getDay()+6)%7,mins=n.getHours()*60+n.getMinutes(),tm=s=>{const p=s.split(':');return +p[0]*60+ +p[1]};
@@ -902,12 +904,12 @@ dur=m=>m>=60?Math.floor(m/60)+' Std.'+(m%60?' '+m%60+' Min.':''):m+' Min.';let t
 if(cur)t+=`<p class="${cur.c&&cur.c.x=='E'?'red':'dim'}" style="margin-bottom:6px">${cur.c&&cur.c.x=='E'?'Entfällt':'Läuft gerade'} · noch ${dur(cur.e-mins)}</p>`+blkHtml(cur);
 else if(nxt)t+=`<p class="dim" style="margin-bottom:6px">${b.some(x=>x.e<=mins)?'Pause':'Unterricht beginnt'} · nächste Stunde in ${dur(nxt.s-mins)}</p>`;
 if(nxt)t+=`<p class="dim" style="margin:8px 0 6px">${cur?'Danach':'Als Nächstes'}</p>`+blkHtml(nxt);
-if(!cur&&!nxt)t=`<p class="grn">${wd>=nDays()?'Wochenende – kein Unterricht':b.length?'Für heute ist Schluss':'Heute kein Unterricht'}</p>`;
+const fd=freeDay(iso(n));if(!cur&&!nxt)t=`<p class="grn">${wd>=nDays()?'Wochenende – kein Unterricht':fd?'Heute frei: '+esc(fd):b.length?'Für heute ist Schluss':'Heute kein Unterricht'}</p>`;
 el.innerHTML=t}
 function rDash(){rNow();const h=new Date().getHours();$('#hello').textContent=(h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend')+(S.me?', '+S.me:'');bkHint();applyDash();
-let found=0;for(let i=0;i<8&&!found;i++){const d=new Date(today0());d.setDate(d.getDate()+i);const wd=(d.getDay()+6)%7;if(wd>=nDays())continue;const b=blocks(wd,iso(d));
+let found=0;for(let i=0;i<40&&!found;i++){const d=new Date(today0());d.setDate(d.getDate()+i);const wd=(d.getDay()+6)%7;if(wd>=nDays())continue;const b=blocks(wd,iso(d));
 if(b.length){found=1;$('#d-day').textContent=(i==0?'Heute':i==1?'Morgen':DN[wd])+' · '+d.getDate()+'.'+(d.getMonth()+1)+'.';$('#d-lessons').innerHTML=b.map(blkHtml).join('')}}
-if(!found){$('#d-day').textContent='Nächster Schultag';$('#d-lessons').innerHTML='<p class="dim">Kein Unterricht eingetragen.</p>'}
+if(!found){$('#d-day').textContent='Nächster Schultag';$('#d-lessons').innerHTML='<p class="dim">Kein Unterricht eingetragen.</p>'}else{const fd=freeDay(iso(new Date()));if(fd)$('#d-day').textContent='Heute frei ('+fd+') · nächster Schultag: '+$('#d-day').textContent}
 const ch=[];for(let i=0;i<14;i++){const d=new Date(today0());d.setDate(d.getDate()+i);const di=(d.getDay()+6)%7;if(di>4)continue;blocks(di,iso(d)).forEach(b=>{if(b.c)ch.push(`<div class="blk ${(CH[b.c.x]||['','x'])[1]}"><div><b>${esc(b.l.s)}</b>${supNew(b.c)?'<span class="new">neu</span>':''} <span class="dim">${i==0?'heute':i==1?'morgen':fmtD(iso(d))} · ${b.from}.${b.to>b.from?'–'+b.to+'.':''} EH, ${TM[b.from-1][0]}–${TM[b.to-1][1]}</span><div class="${b.c.x=='E'?'red':'yel'}" style="font-size:var(--fs-sm)">${esc(chTxt(b.c))}</div></div></div>`)})}
 $('#d-chg').innerHTML=ch.length?ch.join(''):'<p class="grn">Keine Ausfälle oder Änderungen in den nächsten 14 Tagen.</p>';
 const ts=S.tests.filter(t=>dUntil(t.date)>=0).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
@@ -1157,6 +1159,10 @@ const CAL_COLORS=['#89b4fa','#a6e3a1','#fab387','#cba6f7','#f9e2af','#f38ba8','#
 const colOk=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#89b4fa';
 function migCal(){if(!Array.isArray(S.cals)){S.cals=[];const o=S.cal;if(o&&(o.url||(o.ev||[]).length))S.cals.push({id:uid(),name:'Kalender',url:o.url||'',color:CAL_COLORS[0],ev:o.ev||[],ts:o.ts||0,home:true})}delete S.cal}
 const calEv=f=>S.cals.filter(c=>!f||f(c)).flatMap(c=>c.ev.map(e=>({...e,_col:c.color,_nm:c.name}))).sort((a,b)=>a.d.localeCompare(b.d)||(a.t||'').localeCompare(b.t||''));
+/* Freie Tage (Ferien, schulfrei, unterrichtsfrei) aus Kalendern mit „Freie Tage im Stundenplan“ */
+const FREE_RE=/ferien|schulfrei|unterrichtsfrei|schulautonom\s+frei|\bfrei\b/i;
+function freeDay(d){if(!Array.isArray(S.cals))return '';for(const c of S.cals){if(!c.free)continue;const e=c.ev.find(x=>x.d==d&&!x.t&&FREE_RE.test(x.n));if(e)return e.n.replace(/\s*[-–]\s*schulfrei$/i,'').replace(/\s*&\s*(ev\.\s*)?schulautonom(e)?\s+frei(e|er)?\s+(Tage?)/i,'').trim()||'frei'}return ''}
+function calFree(id,on){const c=S.cals.find(x=>x.id==id);if(c){c.free=on;save();render()}}
 let calNote='';const calBusy={},calErr={};
 const nextColor=()=>CAL_COLORS.find(c=>!S.cals.some(x=>x.color==c))||CAL_COLORS[S.cals.length%CAL_COLORS.length];
 const nwTxt=n=>n?n+(n==1?' neue Abgabe':' neue Abgaben')+' als To-Do übernommen.':'';
@@ -1177,7 +1183,7 @@ function calHome(id,on){const c=S.cals.find(x=>x.id==id);if(c){c.home=on;save();
 const calLi=a=>a.map(x=>`<div class="blk" style="border-color:${colOk(x._col)}"><div><b>${esc(x.n)}</b>${x.l?` <span class="dim">${esc(x.l)}</span>`:''}${S.cals.length>1&&x._nm?` <span class="bd">${esc(x._nm)}</span>`:''}</div><span class="dim" style="text-align:right">${fmtD(x.d)}<br>${x.t?x.t+(x.e?'–'+x.e:''):'ganztägig'}</span></div>`).join('');
 function rCal(){$('#cal-hw').checked=S.autoHw!==false;$('#cal-tst').checked=S.autoTest!==false;$('#cal-st').textContent=calNote||(S.cals.length?'':'Noch kein Kalender hinzugefügt.');
 $('#cal-all').innerHTML=S.cals.map(c=>{const col=colOk(c.color),st=calBusy[c.id]?'lädt…':calErr[c.id]||(c.ts?`${c.ev.length} Termine · zuletzt ${new Date(c.ts).toLocaleString('de-AT',{weekday:'short',hour:'2-digit',minute:'2-digit'})}${c.url?'':' · aus Datei'}`:'noch nicht geladen');
-return `<li class="it" style="border-color:${col}"><input type="color" value="${col}" title="Farbe" aria-label="Farbe von ${esc(c.name)}" onchange="calColor(${c.id},this.value)" style="width:34px;height:34px;padding:2px;margin:0;flex:none;cursor:pointer"><div><b>${esc(c.name)}</b><br><span class="${calErr[c.id]?'red':'dim'}">${esc(st)}</span><label class="dim" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" ${c.home!==false?'checked':''} onchange="calHome(${c.id},this.checked)"> Auf Start zeigen</label></div><div class="acts">${c.url?bt('calFetch('+c.id+')','Aktualisieren'):''}${bt('calRename('+c.id+')','Umbenennen')}${bt('calDel('+c.id+')','Entfernen','r')}</div></li>`}).join('');
+return `<li class="it" style="border-color:${col}"><input type="color" value="${col}" title="Farbe" aria-label="Farbe von ${esc(c.name)}" onchange="calColor(${c.id},this.value)" style="width:34px;height:34px;padding:2px;margin:0;flex:none;cursor:pointer"><div><b>${esc(c.name)}</b><br><span class="${calErr[c.id]?'red':'dim'}">${esc(st)}</span><label class="dim" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" ${c.home!==false?'checked':''} onchange="calHome(${c.id},this.checked)"> Auf Start zeigen</label><label class="dim" style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" ${c.free?'checked':''} onchange="calFree(${c.id},this.checked)"> Freie Tage im Stundenplan zeigen</label></div><div class="acts">${c.url?bt('calFetch('+c.id+')','Aktualisieren'):''}${bt('calRename('+c.id+')','Umbenennen')}${bt('calDel('+c.id+')','Entfernen','r')}</div></li>`}).join('');
 const up=calEv().filter(x=>dUntil(x.d)>=0&&dUntil(x.d)<=30);$('#cal-list').innerHTML=up.length?calLi(up):'<p class="dim">Keine Termine in den nächsten 30 Tagen.</p>'}
 /* ===== Startseite anpassen ===== */
 const TILES=[['now','Jetzt'],['exam','Prüfungs-Countdown und Lernplan'],['day','Heute / Nächster Schultag'],['chg','Änderungen für dich'],['cal','Kalender'],['tests','Nächste Tests'],['todos','Offene To-Dos'],['streak','Lern-Streak und Fokus'],['study','Lernzeit diese Woche'],['review','Wochenrückblick']];
