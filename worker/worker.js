@@ -194,7 +194,7 @@ async function findStops(q) {
   return (j.locations || []).filter(l => l.type === 'stop').slice(0, 8).map(l => ({ id: l.id, name: l.name }));
 }
 async function departures(stop, date, time) {
-  const j = await efa('XML_DM_REQUEST?locationServerActive=1&type_dm=any&mode=direct&outputFormat=rapidJSON&useRealtime=1&limit=20&name_dm=' + encodeURIComponent(stop) +
+  const j = await efa('XML_DM_REQUEST?locationServerActive=1&type_dm=any&mode=direct&outputFormat=rapidJSON&useRealtime=1&limit=60&name_dm=' + encodeURIComponent(stop) +
     '&itdDateDayMonthYear=' + date + '&itdTime=' + time, 30);
   return (j.stopEvents || []).map(e => {
     const t = e.transportation || {};
